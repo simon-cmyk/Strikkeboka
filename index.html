@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-version" content="2.0.0">
+<meta name="app-version" content="2.2.0">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Spøte mitt</title>
 <style>
@@ -216,6 +216,11 @@ details.full .zoom{margin-top:10px}
 .winsc canvas{display:block}
 .gprev{display:block;width:100%;image-rendering:pixelated;border:1px solid var(--ln);border-radius:12px;background:#fff;margin:8px 0}
 .wz .ib.on{background:var(--ad);color:#fff}
+.winin{position:relative}
+.vline{position:absolute;top:0;bottom:0;width:36px;margin-left:-18px;touch-action:none;cursor:ew-resize;z-index:1}
+.vline::before{content:'';position:absolute;left:16.5px;top:0;bottom:0;width:3px;background:#1565c0;opacity:.9;border-radius:2px}
+.vline span{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:#1565c0;color:#fff;font-size:11px;line-height:1.5;padding:0 7px;border-radius:9px;white-space:nowrap}
+.pct{font:500 17px ui-serif,Georgia,serif;color:var(--ad);padding:0 4px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:40;max-width:90vw;text-align:center;animation:fade .2s;transition:opacity .35s}
 .toast.out{opacity:0}
 </style>
@@ -230,8 +235,11 @@ details.full .zoom{margin-top:10px}
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const SEED=(()=>{try{return JSON.parse(document.getElementById('seed').textContent)}catch(e){return null}})();
 const KEY='strikkeboka.v1';
-const VERSION='2.0.0',BUILD='2026-12-12';
+const VERSION='2.2.0',BUILD='2026-12-12';
 const CHANGELOG=[
+ ['2.2.0','2026-12-12','Utrekninga i «Rekn ut» kan gjerast om til ei oppskrift du følgjer steg for steg i teljaren. Ny knapp for å ønskje seg funksjonar (GitHub eller del som tekst).'],
+ ['2.1.0','2026-12-12','Heile diagrammet er tilbake under teljaren, prosent ferdig står oppe til høgre, og ei loddrett fokusline kan dragast sidelengs.'],
+ ['2.0.1','2026-12-12','Retta feil der endringsloggen og felta i oppskrifta vart viste som «[object …]».'],
  ['2.0.0','2026-12-12','Ny automatisk digitalisering: appen finn dei fylte rutene i fotoet, reknar ut rutenettet (også på skeive og bøygde ark) og lagar digitalt diagram direkte. Eksport av diagram som fil.'],
  ['1.9.1','2026-12-12','Ferdig digitaliserte diagram kan importerast som fil.'],
  ['1.9.0','2026-12-12','Digital versjon: skanninga les av rutene og lagar eit reint, digitalt diagram som teljaren viser rad for rad. Du kan rette ruter som er lesne feil og byte mellom digital og foto.'],
@@ -275,7 +283,7 @@ const IC={
  x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
  undo:'<path d="M9 5L4 10l5 5"/><path d="M4 10h10a6 6 0 0 1 0 12h-3"/>',
- check:'<path d="M5 12l5 5L20 7"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/>'
+ check:'<path d="M5 12l5 5L20 7"/>',vline:'<path d="M12 3v18M8 8l-3 4 3 4M16 8l3 4-3 4"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/>'
 };
 const ic=(n,s=22)=>{const e=document.createElement('span');e.className='ic';e.innerHTML='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>';return e};
 const btn=(l,fn,cls)=>h('button',{class:'btn '+(cls||''),type:'button',onclick:fn},l);
@@ -875,7 +883,7 @@ const Store={
 
 /* ---------- data ---------- */
 const DEF=()=>({v:1,
-  settings:{appName:'Spøte mitt',accent:'#e8a0b0',theme:'light',themeV:1,unit:'Runde',haptics:true,wake:true,dir:'up',extra:false,extraLabel:'Rapport',
+  settings:{appName:'Spøte mitt',accent:'#e8a0b0',theme:'light',themeV:1,unit:'Runde',haptics:true,wake:true,dir:'up',extra:false,extraLabel:'Rapport',repo:'simon-cmyk/Strikkeboka',
     fields:[
       {id:'garn',label:'Garn',type:'text',card:true},
       {id:'pinner',label:'Pinnestorleik',type:'text',card:true},
@@ -884,7 +892,7 @@ const DEF=()=>({v:1,
       {id:'notater',label:'Notat',type:'longtext',card:false}],
     statuses:[{id:'pagar',label:'Held på',done:false},{id:'planlagt',label:'Planlagd',done:false},{id:'ferdig',label:'Ferdig',done:true}],
     categories:['Genser','Lue','Votter','Sokker','Skjerf','Annet']},
-  patterns:[],projects:[],activeId:null,imported:[]});
+  patterns:[],projects:[],activeId:null,imported:[],wishes:[]});
 let S=DEF();
 let META={profiles:[{id:'p1',name:'Meg'}],cur:'p1'};
 const skey=id=>'state:'+id;
@@ -954,6 +962,7 @@ async function sendApp(seed,name){await sendFile(slug(S.settings.appName)+'-'+sl
 function sheet(build){
   const back=h('div',{class:'back',onclick:e=>{if(e.target===back)close()}});
   const box=h('div',{class:'sheet'});back.append(box);
+  const ap=box.append.bind(box);box.append=(...k)=>ap(...k.flat(Infinity).filter(c=>c!=null&&c!==false));
   const close=()=>{back.classList.add('out');setTimeout(()=>back.remove(),160);if(box._c){const f=box._c;box._c=null;f()}};
   build(box,close);document.body.append(back);return close;
 }
@@ -1183,8 +1192,9 @@ function vCounter(){
   }
   const pat=patOf(P),cs=chartsOf(pat),ch=chartOf(P);
   if(ch&&P.chartId!==ch.id)P.chartId=ch.id;
-  const lines=linesOf(pat),unit=S.settings.unit||'Runde',dir=(ch&&ch.dir)||S.settings.dir,SZ=S.settings.sz||1,RH=Math.round(40*SZ),HS=7*RH,BT=3*RH;
-  v.append(head(P.title,ibtn('yarn',projectPicker,'','Vel prosjekt'),true));
+  const lines=linesOf(pat),unit=(pat&&pat.unit)||S.settings.unit||'Runde',dir=(ch&&ch.dir)||S.settings.dir,SZ=S.settings.sz||1,RH=Math.round(40*SZ),HS=7*RH,BT=3*RH;
+  const pct=h('span',{class:'pct'});
+  v.append(head(P.title,h('div',{class:'frow'},pct,ibtn('yarn',projectPicker,'','Vel prosjekt')),true));
   if(cs.length>1)v.append(h('div',{class:'chips'},cs.map(c=>h('button',{class:'chip'+(c.id===ch.id?' on':''),type:'button',onclick:()=>{if(c.id!==ch.id)setChart(P,c.id)}},c.name))));
   const scroll=h('div',{class:'cscroll'});
   const num=h('button',{class:'cnum',type:'button',onclick:jump,'aria-label':'Hopp til runde'});
@@ -1201,14 +1211,23 @@ function vCounter(){
     for(let i=1;i<ks.length;i++)if(r<=ks[i]){const f=(r-ks[i-1])/(ks[i]-ks[i-1]);return a[ks[i-1]]*(1-f)+a[ks[i]]*f}return 0};
   const pos=()=>{const t=totalOf(P),mt=+ch.mt||0,mb=+ch.mb||0,c=(100-mt-mb)/t,r=Math.min(Math.max(P.row,1),t),up=dir==='up';return{t,mt,mb,c,up,top:mt+(up?t-r:r-1)*c-offAt(r)*c}};
   let place=()=>{},placeStrip=()=>{};
+  const mkLine=(inn,get,set,label)=>{const tag=h('span',{}),vl=h('div',{class:'vline','aria-label':'Fokusline'},tag);
+    const lay=()=>{vl.style.left=get().css;tag.textContent=label?label():'';tag.style.display=label?'':'none'};
+    const mv=e=>{const r=inn.getBoundingClientRect();set(e.clientX-r.left,r.width);lay()};
+    vl.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();try{vl.setPointerCapture(e.pointerId)}catch(_){}
+      const up=()=>{vl.removeEventListener('pointermove',mv);vl.removeEventListener('pointerup',up);vl.removeEventListener('pointercancel',up);save()};
+      vl.addEventListener('pointermove',mv);vl.addEventListener('pointerup',up);vl.addEventListener('pointercancel',up)});
+    vl.addEventListener('click',e=>e.stopPropagation());inn.append(vl);lay();return lay};
   if(ch&&ch.grid&&!ch.photo){
-    const G=ch.grid,cvs=h('canvas',{}),sc=h('div',{class:'winsc'},cvs),dA=h('div',{class:'wdim'}),band=h('div',{class:'wband',style:'top:'+BT+'px;height:'+RH+'px'});
+    const G=ch.grid,cvs=h('canvas',{}),inn=h('div',{class:'winin',style:'width:'+G.m*RH+'px;height:'+HS+'px'},cvs),sc=h('div',{class:'winsc'},inn),dA=h('div',{class:'wdim'}),band=h('div',{class:'wband',style:'top:'+BT+'px;height:'+RH+'px'});
     const zs=z=>{S.settings.sz=Math.min(2.5,Math.max(.5,+(SZ+z).toFixed(2)));save();render()};
     const eb=ibtn('check',()=>{EDIT=!EDIT;eb.classList.toggle('on',EDIT);hint.textContent=htxt()},'s'+(EDIT?' on':''),'Rett ruter');
-    const win=h('div',{class:'win',style:'height:'+HS+'px'},sc,dA,band,h('div',{class:'wz'},ch.image?h('button',{class:'ib s',type:'button',style:'width:auto;padding:0 10px;font-size:12px',onclick:()=>{ch.photo=true;save();render()}},'Foto'):null,eb,ibtn('minus',()=>zs(-.25),'s','Mindre'),ibtn('plus',()=>zs(.25),'s','Større')));
+    const win=h('div',{class:'win',style:'height:'+HS+'px'},sc,dA,band,h('div',{class:'wz'},ch.image?h('button',{class:'ib s',type:'button',style:'width:auto;padding:0 10px;font-size:12px',onclick:()=>{ch.photo=true;save();render()}},'Foto'):null,eb,ibtn('vline',()=>{P.vc[ch.id]=Math.max(0,Math.min(G.m,Math.round((sc.scrollLeft+sc.clientWidth/2)/RH)));save();layV()},'s','Hent fokuslina'),ibtn('minus',()=>zs(-.25),'s','Mindre'),ibtn('plus',()=>zs(.25),'s','Større')));
     const htxt=()=>EDIT?'Rettemodus: trykk på ei rute for å byte mellom fylt og tom':'Trykk på ei rad for å gjere ho aktiv · dra sidelengs for å sjå heile rada';
     const hint=h('p',{class:'whint'},htxt());
     scroll.append(win,hint);
+    P.vc=P.vc||{};if(P.vc[ch.id]==null)P.vc[ch.id]=Math.max(0,G.m-4);
+    const layV=mkLine(inn,()=>({css:P.vc[ch.id]*RH+'px'}),(x)=>{P.vc[ch.id]=Math.max(0,Math.min(G.m,Math.round(x/RH)))},()=>{const r=Math.min(Math.max(P.row,1),G.n),s=G.rows[dir==='up'?G.n-r:r-1].slice(P.vc[ch.id]);return String(s.replace(/ /g,'').length)});
     const dpr=Math.min(window.devicePixelRatio||1,8000/(G.m*RH));let first=true;
     const idx=()=>{const t=G.n,r=Math.min(Math.max(P.row,1),t);return dir==='up'?t-r:r-1};
     placeStrip=()=>{
@@ -1220,15 +1239,16 @@ function vCounter(){
           x.strokeStyle='#cfc6d1';x.lineWidth=1;x.strokeRect(q*RH+.5,y+.5,RH-1,RH-1)}}
       x.strokeStyle='#8f8494';x.lineWidth=2;for(let q=G.m;q>=0;q-=10){x.beginPath();x.moveTo(q*RH,0);x.lineTo(q*RH,HS);x.stroke()}
       if(dir==='up'){dA.style.top=(BT+RH)+'px';dA.style.height=(HS-BT-RH)+'px'}else{dA.style.top='0';dA.style.height=BT+'px'}
+      layV();
       if(first){first=false;requestAnimationFrame(()=>{sc.scrollLeft=sc.scrollWidth})}
     };
     sc.addEventListener('click',e=>{const r0=cvs.getBoundingClientRect(),k=Math.round((e.clientY-r0.top-BT-RH/2)/RH),q=Math.floor((e.clientX-r0.left)/RH);
       if(EDIT){const r=idx()+k;if(r<0||r>=G.n||q<0||q>=G.m)return;const s=G.rows[r],v=s[q]==='1'?'0':'1';G.rows[r]=s.slice(0,q)+v+s.slice(q+1);save();placeStrip();return}
       if(!k)return;P.row=Math.min(G.n,Math.max(1,P.row+(dir==='up'?-k:k)));P.updated=Date.now();if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(10);save();upd(true)});
   }else if(ch&&ch.image){
-    const simg=h('img',{src:ch.image,alt:'Diagram',draggable:false}),sc=h('div',{class:'winsc'},simg),dA=h('div',{class:'wdim'}),band=h('div',{class:'wband',style:'top:'+BT+'px;height:'+RH+'px'});
+    const simg=h('img',{src:ch.image,alt:'Diagram',draggable:false}),inn=h('div',{class:'winin',style:'height:'+HS+'px'},simg),sc=h('div',{class:'winsc'},inn),dA=h('div',{class:'wdim'}),band=h('div',{class:'wband',style:'top:'+BT+'px;height:'+RH+'px'});
     const zs=z=>{S.settings.sz=Math.min(2.5,Math.max(.5,+(SZ+z).toFixed(2)));save();render()};
-    const win=h('div',{class:'win',style:'height:'+HS+'px'},sc,dA,band,h('div',{class:'wz'},ch.grid?h('button',{class:'ib s',type:'button',style:'width:auto;padding:0 10px;font-size:12px',onclick:()=>{ch.photo=false;save();render()}},'Digital'):null,ibtn('minus',()=>zs(-.25),'s','Mindre'),ibtn('plus',()=>zs(.25),'s','Større')));
+    const win=h('div',{class:'win',style:'height:'+HS+'px'},sc,dA,band,h('div',{class:'wz'},ch.grid?h('button',{class:'ib s',type:'button',style:'width:auto;padding:0 10px;font-size:12px',onclick:()=>{ch.photo=false;save();render()}},'Digital'):null,ibtn('vline',()=>{const w=inn.getBoundingClientRect().width||1;P.vf[ch.id]=Math.max(0,Math.min(1,(sc.scrollLeft+sc.clientWidth/2)/w));save();layV()},'s','Hent fokuslina'),ibtn('minus',()=>zs(-.25),'s','Mindre'),ibtn('plus',()=>zs(.25),'s','Større')));
     const hint=h('p',{class:'whint'},'Trykk på ei rad for å gjere ho aktiv · dra opp/ned for å rette inn mot streken');
     scroll.append(win,hint);
     let first=true,sK=1,baseY=0;
@@ -1236,11 +1256,13 @@ function vCounter(){
       const t=totalOf(P);win.style.display=hint.style.display=t?'':'none';
       if(!t||!simg.naturalWidth)return;
       const p=pos(),nat=simg.naturalHeight*p.c/100;sK=RH/nat;if(simg.naturalWidth*sK>12000)sK=12000/simg.naturalWidth;
-      simg.style.width=simg.naturalWidth*sK+'px';simg.style.height=simg.naturalHeight*sK+'px';
+      simg.style.width=inn.style.width=simg.naturalWidth*sK+'px';simg.style.height=simg.naturalHeight*sK+'px';
       const rh=nat*sK;baseY=BT+(RH-rh)/2-p.top/100*simg.naturalHeight*sK;simg.style.transition='transform .18s';simg.style.transform='translateY('+baseY+'px)';
       if(p.up){dA.style.top=(BT+RH)+'px';dA.style.height=(HS-BT-RH)+'px'}else{dA.style.top='0';dA.style.height=BT+'px'}
       if(first){first=false;requestAnimationFrame(()=>{sc.scrollLeft=sc.scrollWidth})}
     };
+    P.vf=P.vf||{};if(P.vf[ch.id]==null)P.vf[ch.id]=.95;
+    const layV=mkLine(inn,()=>({css:P.vf[ch.id]*100+'%'}),(x,w)=>{P.vf[ch.id]=Math.max(0,Math.min(1,x/w))},null);
     simg.addEventListener('load',placeStrip);
     let st=null;
     sc.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,drag:false,id:e.pointerId}});
@@ -1254,15 +1276,31 @@ function vCounter(){
         P.row=Math.min(t,Math.max(1,P.row+(pos().up?-k:k)));P.updated=Date.now();if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(10);save();upd(true)}};
     sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',()=>{if(st&&st.drag)placeStrip();st=null});
   }
+  if(ch&&(ch.grid||ch.image)&&totalOf(P)){
+    const useG=!!(ch.grid&&!ch.photo),inner=h('div',{class:'chartin'}),el=useG?gridPreview(ch.grid,6):h('img',{src:ch.image,alt:'Heile diagrammet'});
+    if(useG)el.style.cssText='display:block;width:100%;image-rendering:pixelated';
+    const band=h('div',{class:'band'}),done=h('div',{class:'doneov'});inner.append(el,done,band);
+    const box=h('div',{class:'chartbox'},inner);inner.style.width=ZOOM*100+'%';
+    const setZ=z=>{ZOOM=Math.min(6,Math.max(1,z));inner.style.width=ZOOM*100+'%';place(true)};
+    const geo=()=>{if(useG){const t=ch.grid.n,r=Math.min(Math.max(P.row,1),t),up=dir==='up',c=100/t;return{t,mt:0,mb:0,c,up,top:(up?t-r:r-1)*c}}return pos()};
+    scroll.append(h('div',{class:'zoom',style:'justify-content:space-between;margin-top:16px'},h('span',{class:'lbl',style:'margin:0'},'Heile diagrammet'),h('span',{class:'frow'},ibtn('minus',()=>setZ(ZOOM-.5),'s','Zoom ut'),ibtn('plus',()=>setZ(ZOOM+.5),'s','Zoom inn'))),box,h('p',{class:'whint'},'Trykk på ei rad for å flytte markøren dit'));
+    place=sc2=>{const p=geo();band.style.top=p.top+'%';band.style.height=p.c+'%';
+      if(p.up){done.style.top=(p.top+p.c)+'%';done.style.height=Math.max(0,100-p.mb-p.top-p.c)+'%'}else{done.style.top=p.mt+'%';done.style.height=Math.max(0,p.top-p.mt)+'%'}
+      if(sc2)requestAnimationFrame(()=>{box.scrollTop=Math.max(0,band.offsetTop+band.offsetHeight/2-box.clientHeight/2)})};
+    inner.addEventListener('click',e=>{const r0=el.getBoundingClientRect(),p=geo(),k=Math.floor(((e.clientY-r0.top)/r0.height*100-p.mt)/p.c),r=Math.min(p.t,Math.max(1,p.up?p.t-k:k+1));P.row=r;P.updated=Date.now();if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(10);save();upd(true)});
+    if(!useG)el.addEventListener('load',()=>place(true));
+    setTimeout(()=>place(true),80);
+  }
   const pi=ic('plus',36),pt=h('span',{},'Ferdig'),plus=h('button',{class:'plus',type:'button',onclick:()=>step(1),'aria-label':'Neste runde'},pi,pt);
   const minus=h('button',{class:'minus',type:'button',onclick:()=>step(-1),'aria-label':'Førre runde'},ic('minus',32));
   v.append(scroll,h('div',{class:'controls'},minus,plus));
   function upd(sc){
     const t=totalOf(P),rp=ch&&P.reps&&P.reps[ch.id];
+    pct.textContent=t?Math.round(Math.min(1,(P.row-1)/t)*100)+' %':'';
     num.textContent=P.row;sub.textContent=unit+(t?' av '+t:'')+(rp?' · gjentak '+(rp+1):'');
     bar.style.width=t?Math.min(100,P.row/t*100)+'%':'0%';
     const cur=lines[P.row-1],nxt=lines[P.row];
-    line.style.display=cur?'':'none';line.replaceChildren(cur?h('b',{},cur):'',nxt?h('small',{},'Neste: '+nxt):'');
+    line.style.display=cur?'':'none';if(!ch){line.style.fontSize='20px';line.style.padding='18px 16px'}line.replaceChildren(cur?h('b',{},cur):'',nxt?h('small',{},'Neste: '+nxt):'');
     const fin=t&&P.row>=t;pi.style.display=fin?'none':'';pt.style.display=fin?'':'none';
     if(ev)ev.textContent=P.extra||0;
     place(sc);placeStrip();
@@ -1375,6 +1413,13 @@ function calcResult(){
   const plain=inc?n:n-2*k,g=gaps(plain,k,CALC.flat),verb=inc?'auk 1':'strikk 2 saman';
   return{k,inc,n,to:n+d,text:seqText(g,k,verb,CALC.flat),g,plain};
 }
+function calcToPattern(r){
+  const mk=n=>'Strikk '+n+(n===1?' maske':' masker'),lines=[];
+  for(let i=0;i<r.k;i++){if(r.g[i]>0)lines.push(mk(r.g[i]));lines.push((r.inc?'Auk 1 maske':'Strikk 2 saman')+' ('+(i+1)+' av '+r.k+')')}
+  if(CALC.flat&&r.g[r.k]>0)lines.push(mk(r.g[r.k]));
+  const p={id:uid(),title:(r.inc?'Auke ':'Felling ')+r.n+' → '+r.to+' masker',category:'',image:'',instructions:lines.join('\n'),values:{},pages:[],charts:[],unit:'Steg',created:Date.now()};
+  S.patterns.unshift(p);createProject(p.id);toast('Lagra som oppskrift – følg steg for steg');
+}
 function vCalc(){
   const v=h('div',{class:'view'});
   v.append(head('Rekn ut'));
@@ -1387,7 +1432,7 @@ function vCalc(){
     const dots=h('div',{class:'dots'});
     if(r.n<=200){r.g.forEach((x,i)=>{for(let a=0;a<x;a++)dots.append(h('i'));if(i<r.k)for(let a=0;a<(r.inc?1:2);a++)dots.append(h('i',{class:'m'}))})}
     out.append(h('div',{class:'calc'},h('small',{},(r.inc?'Auk ':'Fell ')+r.k+' maskar jamt – '+r.n+' → '+r.to+' maskar'),h('div',{class:'big'},r.text),r.n<=200?dots:null,
-      h('div',{class:'btnrow tight'},btn('Kopier',()=>{const done=()=>toast('Kopiert');try{navigator.clipboard.writeText(r.text).then(done,()=>toast('Kunne ikkje kopiere'))}catch(e){toast('Kunne ikkje kopiere')}}))));
+      h('div',{class:'btnrow tight'},btn('Følg i teljaren',()=>calcToPattern(r),'primary'),btn('Kopier',()=>{const done=()=>toast('Kopiert');try{navigator.clipboard.writeText(r.text).then(done,()=>toast('Kunne ikkje kopiere'))}catch(e){toast('Kunne ikkje kopiere')}}))));
   };
   nIn.addEventListener('input',()=>{CALC.n=clean(nIn.value);const n=parseInt(CALC.n);if(CALC.src==='t'&&CALC.t!==''&&n>0){CALC.d=String(parseInt(CALC.t)-n);dIn.value=CALC.d}else if(CALC.d!==''&&n>0){CALC.t=String(n+parseInt(CALC.d));tIn.value=CALC.t}upd()});
   tIn.addEventListener('input',()=>{CALC.t=clean(tIn.value);CALC.src='t';const n=parseInt(CALC.n),tt=parseInt(CALC.t);if(n>0&&!isNaN(tt)){CALC.d=String(tt-n);dIn.value=CALC.d}else{CALC.d='';dIn.value=''}upd()});
@@ -1467,6 +1512,20 @@ function pasteImport(){
     },'primary')));
   });
 }
+function openWish(){
+  sheet((box,close)=>{
+    const ti=h('input',{placeholder:'Kort tittel'}),bo=h('textarea',{rows:4,placeholder:'Kva ønskjer du deg, og kvifor?'}),s=S.settings;
+    const grab2=()=>{const t=ti.value.trim();if(!t){ti.focus();toast('Skriv ein tittel');return null}const w={t,b:bo.value.trim(),d:today(),v:VERSION};S.wishes=S.wishes||[];S.wishes.unshift(w);save();return w};
+    const text=w=>'Ønske: '+w.t+(w.b?'\n\n'+w.b:'')+'\n\n— '+s.appName+' v'+w.v+', '+w.d;
+    const old=(S.wishes||[]).slice(0,20);
+    box.append(grab(),shead('Ønsk deg ny funksjon',close),
+      h('label',{class:'fld'},h('span',{},'Tittel'),ti),h('label',{class:'fld'},h('span',{},'Skildring'),bo),
+      h('p',{class:'hint'},'«Send til GitHub» opnar eit ferdig utfylt ønske på github.com/'+s.repo+'. Du må vere innlogga på GitHub og trykkje «Submit» der. Utan GitHub-konto kan du dele ønsket som tekst.'),
+      h('div',{class:'btnrow'},btn('Send til GitHub',()=>{const w=grab2();if(!w)return;const a=h('a',{href:'https://github.com/'+s.repo+'/issues/new?title='+encodeURIComponent(w.t)+'&body='+encodeURIComponent((w.b||'')+'\n\n— Sendt frå '+s.appName+' v'+w.v),target:'_blank',rel:'noopener'});document.body.append(a);a.click();a.remove();close()},'primary'),
+        btn('Del som tekst',async()=>{const w=grab2();if(!w)return;const tx=text(w);close();try{if(navigator.share){await navigator.share({text:tx});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(tx);toast('Kopiert – lim inn i ei melding')}catch(e){toast('Ønsket er lagra i appen')}})),
+      old.length?[h('div',{class:'sub'},'Tidlegare ønske (lagra i appen)'),old.map(w=>h('div',{class:'srow col',style:'border-top:0;padding:8px 0'},h('div',{},h('b',{},w.t),' ',h('small',{style:'color:var(--mut)'},fmtDate(w.d))),w.b?h('div',{style:'color:var(--mut);font-size:14px;white-space:pre-wrap'},w.b):null))]:null);
+  });
+}
 function openInstall(){
   sheet((box,close)=>{
     box.append(grab(),shead('Bruk som app',close),
@@ -1540,7 +1599,7 @@ function vSettings(){
     h('div',{class:'srow'},btn('Eksporter tryggingskopi',()=>sendFile(slug(s.appName)+'-backup-'+today()+'.json','application/json',JSON.stringify(Object.assign(buildSeed({projects:true}),{exported:today()})),s.appName)),btn('Importer',pickImport)),
     h('div',{class:'srow'},btn('Lim inn frå tekst',pasteImport)),
     h('div',{class:'srow'},btn('Slett alle data for brukaren',async()=>{if(await ask('Slette alt – oppskrifter, prosjekt og oppsett? Dette kan ikkje angrast.','Slett alt')){S=DEF();save();tab='patterns';render()}},'danger'))));
-  v.append(sec('Om appen',h('div',{class:'srow'},h('span',{},'Versjon'),h('b',{},VERSION+' · '+fmtDate(BUILD))),h('div',{class:'srow'},btn('Sjå endringslogg',openChangelog))));
+  v.append(sec('Om appen',h('div',{class:'srow'},h('span',{},'Versjon'),h('b',{},VERSION+' · '+fmtDate(BUILD))),h('div',{class:'srow'},btn('Sjå endringslogg',openChangelog)),h('div',{class:'srow'},btn('Ønsk deg ny funksjon',openWish,'primary')),h('div',{class:'srow col'},h('span',{},'GitHub-repo for ønske'),h('input',{value:s.repo||'',onchange:e=>{s.repo=e.target.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'')||'simon-cmyk/Strikkeboka';save()}}))));
   return v;
 }
 

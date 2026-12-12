@@ -1,12 +1,1567 @@
-<!doctype html>
-<html lang="nn">
+<!DOCTYPE html>
+<html lang="nn" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=./">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Strikkeboka</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="app-version" content="2.0.0">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Spøte mitt</title>
+<style>
+:root{--bg:#fdf8f6;--sf:#ffffff;--ink:#4a4350;--mut:#a097a6;--ln:#f0e8ee;--accent:#e8a0b0;--ai:#3b2f3c;--ad:color-mix(in srgb,var(--accent) 55%,#4a4350);--r:20px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1a21;--sf:#27232c;--ink:#efe9f1;--mut:#9b92a3;--ln:#38323e;--ad:color-mix(in srgb,var(--accent) 75%,#fff);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d1a21;--sf:#27232c;--ink:#efe9f1;--mut:#9b92a3;--ln:#38323e;--ad:color-mix(in srgb,var(--accent) 75%,#fff);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input,select{touch-action:manipulation}
+.view,.sheet{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
+.view{flex:1;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 20px 28px;-webkit-overflow-scrolling:touch}
+.ic{display:inline-grid;place-items:center;line-height:0}
+/* header */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+h1,h2{font:500 32px/1.1 ui-serif,Georgia,"Times New Roman",serif;margin:2px 0 0;letter-spacing:-.01em}
+h1.sm{font-size:26px}
+h2{font-size:26px}
+.ib{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center}
+.ib.ac{background:var(--accent);color:var(--ai);border-color:transparent}
+.ib.s{width:38px;height:38px}
+/* nav */
+nav{display:flex;border-top:1px solid var(--ln);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:10px 0 9px;display:grid;justify-items:center;gap:3px;color:var(--mut);font-size:11px}
+nav button.on{color:var(--ad)}
+/* chips, search */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 16px;padding:0 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:99px;border:1px solid var(--ln);background:transparent;color:var(--mut);font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* inputs */
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;outline:none;appearance:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+textarea{resize:vertical;min-height:84px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent);height:28px}
+input[type=color]{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--ln);overflow:hidden}
+input.inl{width:auto;max-width:55%;text-align:right;border:0;background:none;padding:6px 0}
+.fld{display:block;margin-bottom:14px}
+.fld>span{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.hint{font-size:13px;color:var(--mut);margin:-6px 0 14px}
+.search{margin-bottom:14px}
+/* buttons */
+.btn{font-weight:600;padding:13px 20px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--ai)}
+.btn.danger{color:#c0392b}
+.btnrow{display:flex;gap:10px;margin-top:18px}
+.btnrow.tight{margin-top:10px}
+.btnrow .btn{flex:1;padding-left:8px;padding-right:8px}
+.drop{width:100%;border:1.5px dashed var(--ln);background:transparent;border-radius:var(--r);padding:26px;color:var(--mut);display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:14px}
+/* pattern grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcard{text-align:left;padding:0;overflow:hidden;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r)}
+.thumb{aspect-ratio:1;background:color-mix(in srgb,var(--accent) 22%,var(--sf));display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{font:500 44px ui-serif,Georgia,serif;color:var(--ad)}
+.ct{padding:10px 12px 0;font-weight:600;line-height:1.25}
+.cs{padding:2px 12px 12px;color:var(--mut);font-size:13px}
+/* list */
+.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.item .th{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none;background:color-mix(in srgb,var(--accent) 22%,var(--sf));display:grid;place-items:center}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item .th .ph{font-size:24px}
+.item .tx{flex:1;min-width:0}
+.item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{color:var(--mut);font-size:13px}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 28%,transparent);color:var(--ad);white-space:nowrap}
+.mini{height:3px;background:var(--ln);border-radius:3px;margin-top:7px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px}
+.stat b{display:block;font:500 28px ui-serif,Georgia,serif}
+.stat span{font-size:12px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:56px 12px}
+.empty h2{color:var(--ink);margin-bottom:8px}
+.empty .btnrow{justify-content:center}
+.empty .btn{flex:none}
+/* counter */
+.cview{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+.cscroll{flex:1;overflow-y:auto;min-height:0;padding-bottom:10px}
+.cnum{display:block;width:100%;border:0;background:none;font:500 60px/1 ui-serif,Georgia,serif;text-align:center;font-variant-numeric:tabular-nums;padding:6px 0 0}
+.cunit{text-align:center;color:var(--mut);margin-bottom:10px;font-size:14px}
+.bar{height:4px;background:var(--ln);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.cline{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.cline b{display:block;font-weight:500}
+.cline small{color:var(--mut)}
+.extra{display:flex;align-items:center;justify-content:space-between;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:8px 8px 8px 14px;margin-bottom:14px}
+.extra .ex{display:flex;align-items:center;gap:8px}
+.extra b{min-width:28px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
+.zoom{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-bottom:8px;color:var(--mut);font-size:13px}
+.chartbox{border:1px solid var(--ln);border-radius:var(--r);overflow:auto;max-height:44dvh;background:#fff;-webkit-overflow-scrolling:touch}
+.chartin{position:relative}
+.chartin img{display:block;width:100%}
+.band{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--accent) 35%,transparent);border-top:2px solid var(--ad);border-bottom:2px solid var(--ad);transition:top .2s;pointer-events:none}
+.doneov{position:absolute;left:0;right:0;background:rgba(255,255,255,.62);pointer-events:none;transition:top .2s,height .2s}
+.controls{flex:none;display:flex;gap:14px;padding:12px 0 14px}
+.plus{flex:1;height:84px;border-radius:26px;border:0;background:var(--accent);color:var(--ai);display:grid;place-items:center;font-weight:600;font-size:20px;transition:transform .06s}
+.plus:active{transform:scale(.975)}
+.minus{width:84px;height:84px;border-radius:26px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center}
+.minus:active{transform:scale(.96)}
+/* sheets */
+.back{position:fixed;inset:0;background:rgba(20,16,12,.42);display:flex;align-items:flex-end;justify-content:center;z-index:20;animation:fade .15s}
+.back.out{opacity:0;transition:opacity .15s}
+.sheet{background:var(--bg);box-shadow:0 -8px 40px rgba(120,90,120,.12);width:min(100%,600px);max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));animation:up .22s cubic-bezier(.2,.8,.2,1)}
+.sheet.small{padding-top:22px}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--ln);margin:0 auto 12px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ask{font-size:17px;margin:0 0 4px}
+@keyframes up{from{transform:translateY(40px);opacity:.6}}
+@keyframes fade{from{opacity:0}}
+.cover{width:100%;border-radius:var(--r);display:block;margin-bottom:14px;border:1px solid var(--ln);background:#fff}
+dl{margin:14px 0}
+dt{font-size:12px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-top:10px}
+dd{margin:2px 0 0;white-space:pre-wrap}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;margin:12px 0}
+details pre{white-space:pre-wrap;font:inherit;margin:10px 0 0}
+.sub{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+.imgwrap{position:relative;margin-bottom:6px;border-radius:var(--r);overflow:hidden;border:1px solid var(--ln);background:#fff}
+.imgwrap img{display:block;width:100%}
+.gridov{position:absolute;left:0;right:0;border-top:1px solid var(--ad);border-bottom:1px solid var(--ad);background-image:linear-gradient(color-mix(in srgb,var(--ad) 75%,transparent) 1px,transparent 1px);pointer-events:none}
+.stars{display:flex;gap:2px}
+.stars button{background:none;border:0;font-size:30px;line-height:1;color:var(--ln);padding:2px}
+.stars button.on{color:var(--accent)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.gi{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--ln)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.gi button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#4a4350;display:grid;place-items:center;padding:0}
+.ana{background:color-mix(in srgb,var(--accent) 14%,var(--sf));border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;margin:10px 0 14px;font-size:14px}
+.ana p{margin:0 0 8px}
+.scan{display:block;width:100%;border-radius:16px;border:1px solid var(--ln);background:#fff;margin-bottom:12px}
+.pages img{margin-bottom:10px}
+/* settings */
+.sec{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:2px 16px;margin-bottom:16px}
+.sec h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px;font-weight:600}
+.sec p{font-size:13px;color:var(--mut);margin:0 0 6px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ln)}
+.sec h3+.srow,.sec p+.srow{border-top:0}
+.srow.col{flex-direction:column;align-items:stretch}
+.srow>span{flex:none}
+.srow .btn{flex:1}
+.tg{width:48px;height:28px;border-radius:99px;background:var(--ln);border:0;position:relative;flex:none;padding:0}
+.tg::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tg.on{background:var(--accent)}
+.tg.on::after{transform:translateX(20px)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--mut);padding:7px 12px;border-radius:9px;font-size:14px;white-space:nowrap}
+.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.sws{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:0;box-shadow:0 0 0 1px var(--ln)}
+.sw.on{box-shadow:0 0 0 2px var(--sf),0 0 0 4px var(--ink)}
+.fitem{padding:12px 0;border-top:1px solid var(--ln);display:grid;gap:8px}
+.frow{display:flex;gap:8px;align-items:center}
+.frow select{flex:1;min-width:0}
+.frow .sp{flex:1}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 6px;border-top:1px solid var(--ln)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--ln);font-size:14px}
+.tag button{border:0;background:none;padding:0;color:var(--mut);display:grid}
+.addrow{display:flex;gap:8px;padding:8px 0 12px}
+body{background-image:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent)}
+.recent{display:flex;gap:12px;overflow-x:auto;margin:0 -20px 18px;padding:0 20px;scrollbar-width:none}
+.rec{flex:none;width:92px;text-align:left;background:none;border:0;padding:0}
+.rec .rt{width:92px;height:92px;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--accent) 22%,var(--sf));display:grid;place-items:center}
+.rec img{width:100%;height:100%;object-fit:cover}
+.rec span.n{display:block;font-size:12px;margin-top:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.steps{padding-left:20px;margin:0 0 12px}.steps li{margin-bottom:6px}
+.calc{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:14px 16px;margin-top:6px}
+.calc .big{font:500 22px/1.3 ui-serif,Georgia,serif;margin:4px 0 10px}
+.calc small{color:var(--mut)}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin:12px 0 4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--ln)}
+.dots i.m{background:var(--accent)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.strip{position:relative;height:138px;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:#fff;margin-bottom:12px}
+.stripsc{height:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.stripsc img{display:block;max-width:none;transition:transform .2s}
+.sdim{position:absolute;left:0;right:0;height:46px;background:rgba(255,255,255,.62);pointer-events:none}.sdim.top{top:0}.sdim.bot{bottom:0}
+.sband{position:absolute;left:0;right:0;top:46px;height:46px;border-top:2px solid var(--ad);border-bottom:2px solid var(--ad);background:color-mix(in srgb,var(--accent) 14%,transparent);pointer-events:none}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.cview .chips{margin-bottom:6px}
+details.full{padding:10px 12px}
+details.full .zoom{margin-top:10px}
+.cropw{position:relative;margin-bottom:12px;touch-action:none;user-select:none;-webkit-user-select:none}
+.cropw canvas.scan{margin:0;border-radius:6px}
+.hd{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #c2185b;background:rgba(255,255,255,.45);touch-action:none;z-index:2}
+.loupe{position:absolute;top:8px;left:50%;margin-left:-55px;width:110px;height:110px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.3);display:none;z-index:3;pointer-events:none;background:#fff}
+.hd.t{border-color:#1565c0}
+.key{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.win{position:relative;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:#fff}
+.winsc{height:100%;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:pointer}
+.winsc img{display:block;max-width:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.wband{position:absolute;left:0;right:0;border-top:3px solid var(--ad);border-bottom:3px solid var(--ad);background:color-mix(in srgb,var(--accent) 22%,transparent);pointer-events:none;box-sizing:content-box;margin-top:-3px}
+.wdim{position:absolute;left:0;right:0;background:rgba(255,255,255,.45);pointer-events:none}
+.wz{position:absolute;right:8px;top:8px;display:flex;gap:6px}
+.wz .ib{background:rgba(255,255,255,.9);color:#4a4350;border-color:#e6dfe6}
+.whint{font-size:12px;color:var(--mut);text-align:center;margin:8px 0 0}
+.hl{position:absolute;left:0;right:0;height:44px;margin-top:-22px;touch-action:none;z-index:2;cursor:ns-resize}
+.hl::before{content:'';position:absolute;left:0;right:0;top:20px;height:4px;background:#c2185b;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.hl::after{content:'';position:absolute;right:6px;top:4px;width:36px;height:36px;border-radius:50%;border:3px solid #c2185b;background:rgba(255,255,255,.7);box-sizing:border-box}
+.hl.t::before{background:#1565c0}.hl.t::after{border-color:#1565c0}
+.winsc canvas{display:block}
+.gprev{display:block;width:100%;image-rendering:pixelated;border:1px solid var(--ln);border-radius:12px;background:#fff;margin:8px 0}
+.wz .ib.on{background:var(--ad);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:40;max-width:90vw;text-align:center;animation:fade .2s;transition:opacity .35s}
+.toast.out{opacity:0}
+</style>
 </head>
 <body>
-  <p>Opnar <a href="./">Strikkeboka</a> …</p>
+<div id="app"></div>
+<script id="seed" type="application/json">null</script>
+<script>
+(()=>{
+'use strict';
+/* Kopi av appens egen kildekode (før noe endres) – brukes når appen deles. */
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const SEED=(()=>{try{return JSON.parse(document.getElementById('seed').textContent)}catch(e){return null}})();
+const KEY='strikkeboka.v1';
+const VERSION='2.0.0',BUILD='2026-12-12';
+const CHANGELOG=[
+ ['2.0.0','2026-12-12','Ny automatisk digitalisering: appen finn dei fylte rutene i fotoet, reknar ut rutenettet (også på skeive og bøygde ark) og lagar digitalt diagram direkte. Eksport av diagram som fil.'],
+ ['1.9.1','2026-12-12','Ferdig digitaliserte diagram kan importerast som fil.'],
+ ['1.9.0','2026-12-12','Digital versjon: skanninga les av rutene og lagar eit reint, digitalt diagram som teljaren viser rad for rad. Du kan rette ruter som er lesne feil og byte mellom digital og foto.'],
+ ['1.8.1','2026-12-12','Mindre minnebruk ved skanning (for iPhone), sida kan ikkje lenger zoomast eller gli sidelengs ved eit uhell, og feil blir viste på skjermen.'],
+ ['1.8.0','2026-12-12','Automatisk oppretting: appen finn strekane i rutenettet og gjer dei vassrette, finn topp og botn og tel radene.'],
+ ['1.7.0','2026-12-12','Enklare teljar: eitt diagramvindauge med aktiv rad i midten og tre rader over og under. Trykk på ei rad for å gjere ho aktiv, dra opp/ned for å rette inn mot streken.'],
+ ['1.6.0','2026-12-12','Ny skanning: merk øvste og nedste rad med to liner, så blir diagrammet retta opp – også diagram med skrå kantar (erme). Zoom på rada i teljaren, finjuster markøren, og trykk i heile diagrammet for å flytte.'],
+ ['1.5.0','2026-12-12','Betre skanning: dra dei fire hjørna til kanten av rutenettet, så blir diagrammet retta opp. Sikrare teljing av rader og ruter, også i store diagram.'],
+ ['1.4.0','2026-12-12','Fleire diagram per oppskrift (bol, erme, storleikar). Teljaren viser rada du er på, forstørra, og flyttar seg for kvar runde. Gjenta diagram eller gå vidare til neste.'],
+ ['1.3.1','2026-12-12','Lyst tema er standard.'],
+ ['1.3.0','2026-12-12','Del og importer som tekst – verkar på iPhone utan nett og utan filnedlasting.'],
+ ['1.2.0','2026-12-12','Versjonsnummer og endringslogg. Versjon følgjer med i deling og tryggingskopi.'],
+ ['1.1.0','2026-12-12','Pastellfargar og nynorsk. Skanning og analyse av diagram. Bilete på prosjekt. Rekn ut jamn auke/felling. Lokale brukarar. Favorittar og «Sist brukt».'],
+ ['1.0.0','2026-12-12','Første versjon: oppskrifter, teljar med diagramsporing, oversikt, oppsett og deling.']];
+
+/* ---------- små hjelpere ---------- */
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:'numeric'}):'';
+const slug=s=>(s||'').toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'app';
+function h(tag,a,...k){
+  const e=document.createElement(tag);
+  for(const [key,v] of Object.entries(a||{})){
+    if(v==null||v===false)continue;
+    if(key==='class')e.className=v;
+    else if(key.startsWith('on'))e.addEventListener(key.slice(2),v);
+    else if(key in e)e[key]=v;
+    else e.setAttribute(key,v===true?'':v);
+  }
+  k.flat(Infinity).forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))});
+  return e;
+}
+const IC={
+ book:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/>',
+ count:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+ yarn:'<circle cx="12" cy="12" r="9"/><path d="M4 9c5 3 11 3 16 0M3.5 14c6 3 11 3 17 0M9 3.5c-1 6 0 11 4 17"/>',
+ sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ share:'<path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ undo:'<path d="M9 5L4 10l5 5"/><path d="M4 10h10a6 6 0 0 1 0 12h-3"/>',
+ check:'<path d="M5 12l5 5L20 7"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/>'
+};
+const ic=(n,s=22)=>{const e=document.createElement('span');e.className='ic';e.innerHTML='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>';return e};
+const btn=(l,fn,cls)=>h('button',{class:'btn '+(cls||''),type:'button',onclick:fn},l);
+const ibtn=(n,fn,cls,label)=>h('button',{class:'ib '+(cls||''),type:'button',onclick:fn,'aria-label':label||n},ic(n,cls&&cls.includes('s')?18:22));
+function sel(opts,val,on){const s=h('select',{onchange:e=>on&&on(e.target.value)});opts.forEach(([k,l])=>s.append(h('option',{value:k},l)));s.value=val;return s}
+function tg(val,on){const b=h('button',{class:'tg'+(val?' on':''),type:'button',role:'switch',onclick:()=>{const n=!b.classList.contains('on');b.classList.toggle('on',n);on(n)}});return b}
+function seg(opts,val,on){const w=h('div',{class:'seg'});opts.forEach(([k,l])=>{const b=h('button',{type:'button',class:k===val?'on':'',onclick:()=>{[...w.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');on(k)}},l);w.append(b)});return w}
+function toast(m){const t=h('div',{class:'toast'},m);document.body.append(t);setTimeout(()=>t.classList.add('out'),2300);setTimeout(()=>t.remove(),2700)}
+function download(name,blob){const u=URL.createObjectURL(blob);const a=h('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+async function sendFile(name,mime,content,title){
+  const file=new File([content],name,{type:mime});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});return}}catch(e){if(e&&e.name==='AbortError')return}
+  download(name,file);toast('Fila er lagra på eininga');
+}
+function compress(file,max=1600,q=.8){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q))};img.onerror=rej;img.src=url})}
+
+/* ---------- bilete: skanning, analyse, kamera ---------- */
+function readImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=rej;i.src=u})}
+function rotCanvas(img,max,rot){
+  const W=img.naturalWidth,H=img.naturalHeight,s=Math.min(1,max/Math.max(W,H)),w=Math.round(W*s),h2=Math.round(H*s),sw=rot%2?h2:w,sh=rot%2?w:h2;
+  const c=document.createElement('canvas');c.width=sw;c.height=sh;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,sw,sh);x.translate(sw/2,sh/2);x.rotate(rot*Math.PI/2);x.drawImage(img,-w/2,-h2/2,w,h2);return c;
+}
+function cropCanvas(c,cr){
+  const x0=Math.round(c.width*cr.l/100),y0=Math.round(c.height*cr.t/100),w=Math.max(8,Math.round(c.width*(1-(cr.l+cr.r)/100))),h2=Math.max(8,Math.round(c.height*(1-(cr.t+cr.b)/100)));
+  const o=document.createElement('canvas');o.width=w;o.height=h2;o.getContext('2d').drawImage(c,x0,y0,w,h2,0,0,w,h2);return o;
+}
+function otsu(hist,tot){
+  let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];
+  let wb=0,sb=0,best=-1,t=128;
+  for(let i=0;i<256;i++){wb+=hist[i];if(!wb)continue;const wf=tot-wb;if(!wf)break;sb+=i*hist[i];const m1=sb/wb,m2=(sum-sb)/wf,v=wb*wf*(m1-m2)*(m1-m2);if(v>best){best=v;t=i}}
+  return t;
+}
+/* Rettar opp lys (deler på lokal bakgrunn), strekkjer kontrast, valfritt svart-kvitt */
+function enhance(c,mode){
+  if(mode==='orig')return c;
+  const w=c.width,hh=c.height,x=c.getContext('2d'),id=x.getImageData(0,0,w,hh),d=id.data;
+  const B=Math.max(16,Math.round(Math.max(w,hh)/14)),bw=Math.ceil(w/B),bh=Math.ceil(hh/B),bg=new Float32Array(bw*bh*3);
+  for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){
+    let mr=1,mg=1,mb=1;
+    for(let y=by*B;y<Math.min(hh,by*B+B);y+=2)for(let xx=bx*B;xx<Math.min(w,bx*B+B);xx+=2){const i=(y*w+xx)*4;if(d[i]>mr)mr=d[i];if(d[i+1]>mg)mg=d[i+1];if(d[i+2]>mb)mb=d[i+2]}
+    const o=(by*bw+bx)*3;bg[o]=mr;bg[o+1]=mg;bg[o+2]=mb;
+  }
+  const hist=new Uint32Array(256);
+  for(let y=0;y<hh;y++){
+    const fy=Math.min(bh-1,Math.max(0,y/B-.5)),y0=Math.floor(fy),y1=Math.min(bh-1,y0+1),ty=fy-y0;
+    for(let xx=0;xx<w;xx++){
+      const fx=Math.min(bw-1,Math.max(0,xx/B-.5)),x0=Math.floor(fx),x1=Math.min(bw-1,x0+1),tx=fx-x0,i=(y*w+xx)*4;
+      for(let k=0;k<3;k++){
+        const a=bg[(y0*bw+x0)*3+k]*(1-tx)+bg[(y0*bw+x1)*3+k]*tx,b=bg[(y1*bw+x0)*3+k]*(1-tx)+bg[(y1*bw+x1)*3+k]*tx,bb=a*(1-ty)+b*ty;
+        d[i+k]=Math.min(255,d[i+k]/Math.max(60,bb)*255);
+      }
+      hist[(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0]++;
+    }
+  }
+  let acc=0,lo=0;for(let i=0;i<256;i++){acc+=hist[i];if(acc>=w*hh*.01){lo=i;break}}
+  const t=otsu(hist,w*hh);
+  for(let i=0;i<d.length;i+=4){
+    if(mode==='bw'){const l=d[i]*.299+d[i+1]*.587+d[i+2]*.114,v=255/(1+Math.exp(-(l-t)/10));d[i]=d[i+1]=d[i+2]=v}
+    else for(let k=0;k<3;k++){const v=(d[i+k]-lo)/Math.max(1,255-lo);d[i+k]=Math.max(0,Math.min(255,255*Math.pow(Math.max(0,v),1.15)))}
+  }
+  x.putImageData(id,0,0);return c;
+}
+/* ---------- automatisk oppretting av rutenett ---------- */
+const free=c=>{try{if(c&&c.getContext){c.width=0;c.height=0}}catch(e){}};
+function grayOf(c,maxW){
+  const s=Math.min(1,maxW/c.width),w=Math.max(8,Math.round(c.width*s)),hh=Math.max(8,Math.round(c.height*s)),o=document.createElement('canvas');o.width=w;o.height=hh;
+  const x=o.getContext('2d');x.drawImage(c,0,0,w,hh);const d=x.getImageData(0,0,w,hh).data,g=new Float32Array(w*hh);
+  for(let i=0;i<w*hh;i++)g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;
+  free(o);return{w,h:hh,g};
+}
+function coarseAngle(G){
+  const{w,h:hh,g}=G,NB=160,hist=new Float64Array(NB);
+  for(let y=1;y<hh-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gx=g[i+1]-g[i-1],gy=g[i+w]-g[i-w],m=gx*gx+gy*gy;if(m<400)continue;
+    let a=Math.atan2(gy,gx)*180/Math.PI;if(a<0)a+=180;let dv;
+    if(a>=70&&a<110)dv=a-90;else if(a<20)dv=a;else if(a>=160)dv=a-180;else continue;
+    const b=Math.floor((dv+20)*4);if(b>=0&&b<NB)hist[b]+=m}
+  let best=80,bv=-1;for(let b=2;b<NB-2;b++){const v=hist[b-2]+hist[b-1]+hist[b]+hist[b+1]+hist[b+2];if(v>bv){bv=v;best=b}}
+  return((best+.5)/4-20)*Math.PI/180;
+}
+function rotBy(c,ang){
+  const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);
+  x.translate(o.width/2,o.height/2);x.rotate(ang);x.drawImage(c,-c.width/2,-c.height/2);return o;
+}
+function solve4(A,b){
+  const n=4,M=A.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;if(Math.abs(M[p][i])<1e-12)return null;[M[i],M[p]]=[M[p],M[i]];
+    for(let r=0;r<n;r++){if(r===i)continue;const f=M[r][i]/M[i][i];for(let k=i;k<=n;k++)M[r][k]-=f*M[i][k]}}
+  return M.map((r,i)=>r[n]/r[i]);
+}
+/* Hallinga på dei vassrette strekane som funksjon av posisjon: s = a + bY + cX + eXY */
+function slopeFit(G){
+  const{w,h:hh,g}=G,BX=8,BY=10,A=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],b=[0,0,0,0];let tot=0;
+  for(let by=0;by<BY;by++)for(let bx=0;bx<BX;bx++){
+    let sa=0,sb=0;const x0=Math.max(1,Math.floor(bx*w/BX)),x1=Math.min(w-1,Math.floor((bx+1)*w/BX)),y0=Math.max(1,Math.floor(by*hh/BY)),y1=Math.min(hh-1,Math.floor((by+1)*hh/BY));
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*w+x,gx=g[i+1]-g[i-1],gy=g[i+w]-g[i-w];if(gy*gy<225||Math.abs(gy)<1.5*Math.abs(gx))continue;sa+=gx*gy;sb+=gy*gy}
+    if(sb<=0)continue;
+    const s=-sa/sb,X=((bx+.5)/BX)*2-1,Y=((by+.5)/BY)*2-1,f=[1,Y,X,X*Y];tot+=sb;
+    for(let i=0;i<4;i++){b[i]+=sb*f[i]*s;for(let j=0;j<4;j++)A[i][j]+=sb*f[i]*f[j]}
+  }
+  if(!tot)return null;for(let i=0;i<4;i++)A[i][i]+=tot*1e-4;
+  return solve4(A,b);
+}
+function dewarp(c,co){
+  const W=c.width,H=c.height,src=c.getContext('2d').getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=W;o.height=H;
+  const ox=o.getContext('2d'),id=ox.createImageData(W,H),od=id.data,[a,b,cc,e]=co,hw=W/2;
+  for(let x=0;x<W;x++){const X=(x-hw)/hw,p1=hw*(a*X+cc*X*X/2),p2=hw*(b*X+e*X*X/2);
+    for(let y=0;y<H;y++){const Y=y/(H-1)*2-1,fy=y+p1+p2*Y,q=(y*W+x)*4;od[q+3]=255;
+      if(fy<0||fy>H-1.001){od[q]=od[q+1]=od[q+2]=255;continue}
+      const iy=fy|0,ty=fy-iy,p=(iy*W+x)*4,p2i=p+W*4;
+      od[q]=src[p]*(1-ty)+src[p2i]*ty;od[q+1]=src[p+1]*(1-ty)+src[p2i+1]*ty;od[q+2]=src[p+2]*(1-ty)+src[p2i+2]*ty}}
+  ox.putImageData(id,0,0);return o;
+}
+function autoStraighten(c){
+  const th=coarseAngle(grayOf(c,700));if(Math.abs(th)>.002){const o=rotBy(c,-th);free(c);c=o}
+  for(let it=0;it<4;it++){const co=slopeFit(grayOf(c,900));if(!co)break;const o=dewarp(c,co);free(c);c=o;if(Math.abs(co[0])+Math.abs(co[1])+Math.abs(co[2])+Math.abs(co[3])<.002)break}
+  return c;
+}
+/* Finn kvar rutenettet ligg (topp, botn, venstre, høgre) som delar av biletet */
+function gridExtent(c,fr,sf){fr=fr||.35;sf=sf||.3;
+  const{w,h:hh,g}=grayOf(c,700),row=new Float32Array(hh),col=new Float32Array(w);
+  for(let y=1;y<hh-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gy=Math.abs(g[i+w]-g[i-w]),gx=Math.abs(g[i+1]-g[i-1]);if(gy>18&&gy>1.5*gx)row[y]+=1}
+  const run=(arr,n,win,frac)=>{const sm=new Float32Array(n);let acc=0;const cs=new Float64Array(n+1);for(let i=0;i<n;i++)cs[i+1]=cs[i]+arr[i];
+    for(let i=0;i<n;i++){const a=Math.max(0,i-win),b=Math.min(n,i+win+1);sm[i]=(cs[b]-cs[a])/(b-a)}
+    const so=[...sm].sort((p,q)=>p-q),thr=frac*so[Math.floor(n*.8)];let best=[0,n-1],bl=0,s=-1;
+    for(let i=0;i<=n;i++){const on=i<n&&sm[i]>thr;if(on&&s<0)s=i;if(!on&&s>=0){if(i-s>bl){bl=i-s;best=[s,i-1]}s=-1}}
+    return best};
+  let[t0,b0]=run(row,hh,Math.round(hh/50),fr);
+  const R=Math.round(hh/25),ins=[...row.subarray(t0,b0+1)].sort((p,q)=>p-q),thr=sf*(ins[Math.floor(ins.length*.85)]||1);
+  for(let y=Math.max(1,t0-R);y<=t0+R&&y<hh;y++)if(row[y]>thr){t0=y+1;break}
+  for(let y=Math.min(hh-2,b0+R);y>=b0-R&&y>0;y--)if(row[y]>thr){b0=y-1;break}
+  for(let y=t0;y<=b0;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gy=Math.abs(g[i+w]-g[i-w]);if(gy>18)col[x]+=1}
+  const[l0,r0]=run(col,w,Math.round(w/60),.12);
+  return{t:t0/hh,b:(b0+1)/hh,l:Math.max(0,l0/w-.02),r:Math.min(1,(r0+1)/w+.02)};
+}
+function rot90(c,dir){
+  const o=document.createElement('canvas');o.width=c.height;o.height=c.width;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);
+  x.translate(o.width/2,o.height/2);x.rotate(dir*Math.PI/2);x.drawImage(c,-c.width/2,-c.height/2);return o;
+}
+/* Les av rutene i eit oppretta diagram: ' ' utanfor, '0' tom, '1' fylt. rows[0] er øvste rad. */
+function digitize(c,N,M){
+  const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,cw=W/M,chh=H/N;
+  const lum=(x,y)=>{const i=((y|0)*W+(x|0))*4;return d[i]*.299+d[i+1]*.587+d[i+2]*.114};
+  const L=[],hl=[],vl=[];
+  for(let r=0;r<N;r++){L.push(new Float32Array(M));for(let q=0;q<M;q++){let s=0,k=0;
+    for(let y=(r+.3)*chh;y<=(r+.7)*chh;y+=1)for(let x=(q+.3)*cw;x<=(q+.7)*cw;x+=1){s+=lum(Math.min(W-1,x),Math.min(H-1,y));k++}L[r][q]=k?s/k:255}}
+  /* strek mellom ruter: mørkaste line i eit smalt band samanlikna med det lysaste */
+  for(let r=0;r<=N;r++){hl.push(new Uint8Array(M));for(let q=0;q<M;q++){let mn=255,mx=0;
+    for(let y=Math.max(0,r*chh-.22*chh);y<=Math.min(H-1,r*chh+.22*chh);y+=1){let s=0,k=0;for(let x=(q+.2)*cw;x<=(q+.8)*cw;x+=1){s+=lum(Math.min(W-1,x),y);k++}s/=k||1;if(s<mn)mn=s;if(s>mx)mx=s}
+    hl[r][q]=mx-mn>28?1:0}}
+  for(let r=0;r<N;r++){vl.push(new Uint8Array(M+1));for(let q=0;q<=M;q++){let mn=255,mx=0;
+    for(let x=Math.max(0,q*cw-.22*cw);x<=Math.min(W-1,q*cw+.22*cw);x+=1){let s=0,k=0;for(let y=(r+.2)*chh;y<=(r+.8)*chh;y+=1){s+=lum(x,Math.min(H-1,y));k++}s/=k||1;if(s<mn)mn=s;if(s>mx)mx=s}
+    vl[r][q]=mx-mn>28?1:0}}
+  const ins=[],vals=[],all=[];for(let r=0;r<N;r++)for(let q=0;q<M;q++)all.push(L[r][q]);all.sort((a,b)=>a-b);const dk=all[Math.floor(all.length*.9)]-70;
+  for(let r=0;r<N;r++){ins.push(new Uint8Array(M));for(let q=0;q<M;q++){const b=(r===0?1:hl[r][q])+(r===N-1?1:hl[r+1][q])+vl[r][q]+vl[r][q+1];if(b>=3||(b>=2&&L[r][q]<dk)){ins[r][q]=1}}
+    let a=-1,b=-1;for(let q=0;q<M;q++)if(ins[r][q]){if(a<0)a=q;b=q}
+    if(a>=0)for(let q=a;q<=b;q++){ins[r][q]=1;vals.push(L[r][q])}}
+  const hist=new Uint32Array(256);vals.forEach(v=>hist[Math.max(0,Math.min(255,v|0))]++);
+  let thr=otsu(hist,vals.length);const lo=vals.filter(v=>v<thr),hi=vals.filter(v=>v>=thr),mean=a=>a.reduce((p,q)=>p+q,0)/(a.length||1);
+  if(!lo.length||!hi.length||mean(hi)-mean(lo)<50)thr=-1;
+  const rows=[];for(let r=0;r<N;r++){let s='';for(let q=0;q<M;q++)s+=!ins[r][q]?' ':(L[r][q]<thr?'1':'0');rows.push(s)}
+  return{n:N,m:M,rows};
+}
+/* Legg eit jamt rutenett over biletet langs y: kjernen [y0,y1] har Nc ruter; utvid til kanten av biletet. */
+function lattice(c,y0,y1,Nc,k){
+  const H=c.height,W=c.width,pos=j=>{const V=j/Nc,den=1+k*V;return den<.25?NaN:y0+V*(1+k)/den*(y1-y0)};
+  let eL=0,eR=0;while(eL<80&&pos(-eL-1)>=0)eL++;while(eR<80&&pos(Nc+eR+1)<=H-1)eR++;
+  const M=Nc+eL+eR,cell=(y1-y0)/Nc,oh=Math.max(8,Math.round(cell*M)),src=c.getContext('2d').getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=W;o.height=oh;
+  const ox=o.getContext('2d'),id=ox.createImageData(W,oh),od=id.data;
+  for(let j=0;j<oh;j++){const fy=Math.min(H-1.001,Math.max(0,pos(j/oh*M-eL))),iy=fy|0,ty=fy-iy;
+    for(let i=0;i<W;i++){const q=(j*W+i)*4,p=(iy*W+i)*4,p2=p+W*4;od[q]=src[p]*(1-ty)+src[p2]*ty;od[q+1]=src[p+1]*(1-ty)+src[p2+1]*ty;od[q+2]=src[p+2]*(1-ty)+src[p2+2]*ty;od[q+3]=255}}
+  ox.putImageData(id,0,0);return{c:o,M};
+}
+function gridPreview(g,px){
+  const c=document.createElement('canvas');c.width=g.m*px;c.height=g.n*px;const x=c.getContext('2d');x.fillStyle='#f3eef2';x.fillRect(0,0,c.width,c.height);
+  for(let r=0;r<g.n;r++)for(let q=0;q<g.m;q++){const v=g.rows[r][q];if(v===' ')continue;x.fillStyle=v==='1'?'#3b2f3c':'#fff';x.fillRect(q*px,r*px,px,px)}
+  return c;
+}
+/* ---------- digitalisering frå foto: finn fylte ruter -> rutenett -> digitalt diagram ---------- */
+function solveN(A,b){
+  const n=b.length,M=A.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;if(Math.abs(M[p][i])<1e-12)return null;[M[i],M[p]]=[M[p],M[i]];
+    for(let r=0;r<n;r++){if(r===i)continue;const f=M[r][i]/M[i][i];if(f)for(let k=i;k<=n;k++)M[r][k]-=f*M[i][k]}}
+  return M.map((r,i)=>r[n]/r[i]);
+}
+function fitHomog(S,D,idx){
+  const A=[],b=[];for(let i=0;i<8;i++){A.push([0,0,0,0,0,0,0,0]);b.push(0)}
+  for(const k of idx){const x=S[k][0]/50,y=S[k][1]/50,X=D[k][0]/1000,Y=D[k][1]/1000,r1=[x,y,1,0,0,0,-x*X,-y*X],r2=[0,0,0,x,y,1,-x*Y,-y*Y];
+    for(let i=0;i<8;i++){b[i]+=r1[i]*X+r2[i]*Y;for(let j=0;j<8;j++)A[i][j]+=r1[i]*r1[j]+r2[i]*r2[j]}}
+  return solveN(A,b);
+}
+const applyH=(h,i,j)=>{const x=i/50,y=j/50,w=h[6]*x+h[7]*y+1;return[(h[0]*x+h[1]*y+h[2])/w*1000,(h[3]*x+h[4]*y+h[5])/w*1000]};
+const medianOf=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[s.length>>1]:0};
+function morph(a,W,H,r,isMin){
+  const t=new Uint8Array(W*H),o=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=isMin?1:0;for(let k=-r;k<=r;k++){const xx=x+k,q=xx<0||xx>=W?0:a[y*W+xx];if(isMin){if(!q){v=0;break}}else if(q){v=1;break}}t[y*W+x]=v}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=isMin?1:0;for(let k=-r;k<=r;k++){const yy=y+k,q=yy<0||yy>=H?0:t[yy*W+x];if(isMin){if(!q){v=0;break}}else if(q){v=1;break}}o[y*W+x]=v}
+  return o;
+}
+function normGray(g,W,H,B){
+  const bw=Math.ceil(W/B),bh=Math.ceil(H/B),bm=new Float32Array(bw*bh);
+  for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let m=1;for(let y=by*B;y<Math.min(H,by*B+B);y++)for(let x=bx*B;x<Math.min(W,bx*B+B);x++){const v=g[y*W+x];if(v>m)m=v}bm[by*bw+bx]=m}
+  const bgAt=(x,y)=>{const fx=Math.min(bw-1,Math.max(0,x/B-.5)),fy=Math.min(bh-1,Math.max(0,y/B-.5)),x0=fx|0,y0=fy|0,x1=Math.min(bw-1,x0+1),y1=Math.min(bh-1,y0+1),tx=fx-x0,ty=fy-y0;
+    return(bm[y0*bw+x0]*(1-tx)+bm[y0*bw+x1]*tx)*(1-ty)+(bm[y1*bw+x0]*(1-tx)+bm[y1*bw+x1]*tx)*ty};
+  return{bm,bgAt};
+}
+function readCells(c,NI,NJ,C){
+  const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,g=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++)g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;
+  const{bgAt}=normGray(g,W,H,3*C),nv=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)nv[y*W+x]=Math.min(255,g[y*W+x]/Math.max(60,bgAt(x,y))*255);
+  const a=Math.round(.3*C),b=Math.round(.7*C),e0=Math.round(.2*C),e1=Math.round(.8*C),hw=Math.max(2,Math.round(.15*C)),T=12;
+  const L=new Float32Array(NI*NJ);
+  for(let j=0;j<NJ;j++)for(let i=0;i<NI;i++){let s=0,k=0;for(let y=j*C+a;y<j*C+b;y++)for(let x=i*C+a;x<i*C+b;x++){s+=nv[y*W+x];k++}L[j*NI+i]=s/k}
+  const hl=(j,i)=>{const y=j*C;if(y<hw||y>H-hw-1)return 0;let mn=255,mx=0;for(let yy=y-hw;yy<=y+hw;yy++){let s=0;for(let x=i*C+e0;x<i*C+e1;x++)s+=nv[yy*W+x];s/=(e1-e0);if(s<mn)mn=s;if(s>mx)mx=s}return mx-mn>T?1:0};
+  const vl=(j,i)=>{const x=i*C;if(x<hw||x>W-hw-1)return 0;let mn=255,mx=0;for(let xx=x-hw;xx<=x+hw;xx++){let s=0;for(let y=j*C+e0;y<j*C+e1;y++)s+=nv[y*W+xx];s/=(e1-e0);if(s<mn)mn=s;if(s>mx)mx=s}return mx-mn>T?1:0};
+  const HL=new Uint8Array((NJ+1)*NI),VL=new Uint8Array(NJ*(NI+1));
+  for(let j=0;j<=NJ;j++)for(let i=0;i<NI;i++)HL[j*NI+i]=hl(j,i);
+  for(let j=0;j<NJ;j++)for(let i=0;i<=NI;i++)VL[j*(NI+1)+i]=vl(j,i);
+  let ins=new Uint8Array(NI*NJ);
+  for(let j=0;j<NJ;j++)for(let i=0;i<NI;i++){const q=HL[j*NI+i]+HL[(j+1)*NI+i]+VL[j*(NI+1)+i]+VL[j*(NI+1)+i+1];ins[j*NI+i]=q>=3||(q>=2&&L[j*NI+i]<120)?1:0}
+  /* største samanhengande område */
+  const lab=new Int32Array(NI*NJ);let nl=0,best=0,bn=0;
+  for(let s=0;s<NI*NJ;s++){if(!ins[s]||lab[s])continue;nl++;let cnt=0;const st=[s];lab[s]=nl;
+    while(st.length){const p=st.pop();cnt++;const x=p%NI,y=(p/NI)|0;for(const[q,ok]of[[p-1,x>0],[p+1,x<NI-1],[p-NI,y>0],[p+NI,y<NJ-1]])if(ok&&ins[q]&&!lab[q]){lab[q]=nl;st.push(q)}}
+    if(cnt>bn){bn=cnt;best=nl}}
+  if(bn<12)return null;
+  for(let s=0;s<NI*NJ;s++)ins[s]=lab[s]===best?1:0;
+  const span=j=>{let a2=-1,b2=-1;for(let i=0;i<NI;i++)if(ins[j*NI+i]){if(a2<0)a2=i;b2=i}return[a2,b2]};
+  for(let j=0;j<NJ;j++){const[a2,b2]=span(j);if(a2>=0)for(let i=a2;i<=b2;i++)ins[j*NI+i]=1}
+  const wid=j=>{const[a2,b2]=span(j);return a2<0?0:b2-a2+1};
+  let ja=0,jb=NJ-1;while(ja<NJ&&!wid(ja))ja++;while(jb>=0&&!wid(jb))jb--;
+  while(jb-ja>2&&wid(jb)<.6*wid(jb-1)){for(let i=0;i<NI;i++)ins[jb*NI+i]=0;jb--}
+  while(jb-ja>2&&wid(ja)<.6*wid(ja+1)){for(let i=0;i<NI;i++)ins[ja*NI+i]=0;ja++}
+  let ia=NI,ib=-1;for(let j=ja;j<=jb;j++){const[a2,b2]=span(j);if(a2>=0){if(a2<ia)ia=a2;if(b2>ib)ib=b2}}
+  if(ib<ia)return null;
+  const vals=[];for(let j=ja;j<=jb;j++)for(let i=ia;i<=ib;i++)if(ins[j*NI+i])vals.push(L[j*NI+i]);
+  const so=[...vals].sort((x,y)=>x-y);let lo=so[Math.floor(so.length*.1)],hi=so[Math.floor(so.length*.9)];
+  for(let k=0;k<10;k++){const m=(lo+hi)/2;let s1=0,n1=0,s2=0,n2=0;for(const v of vals){if(v<m){s1+=v;n1++}else{s2+=v;n2++}}if(n1)lo=s1/n1;if(n2)hi=s2/n2}
+  const thr=hi-lo<50?-1:(lo+hi)/2,rows=[];
+  for(let j=ja;j<=jb;j++){let s='';for(let i=ia;i<=ib;i++)s+=!ins[j*NI+i]?' ':(L[j*NI+i]<thr?'1':'0');rows.push(s)}
+  const o=document.createElement('canvas');o.width=(ib-ia+1)*C;o.height=(jb-ja+1)*C;o.getContext('2d').drawImage(c,ia*C,ja*C,o.width,o.height,0,0,o.width,o.height);
+  return{canvas:o,grid:{n:rows.length,m:ib-ia+1,rows}};
+}
+function digitizePhoto(c){
+  const W=c.width,H=c.height,src=c.getContext('2d').getImageData(0,0,W,H).data,g=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++)g[i]=src[i*4]*.299+src[i*4+1]*.587+src[i*4+2]*.114;
+  const{bm,bgAt}=normGray(g,W,H,32),pthr=.6*[...bm].sort((x,y)=>x-y)[Math.floor(bm.length*.95)];
+  let dk=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const bg=bgAt(x,y);if(bg>pthr&&g[y*W+x]/Math.max(60,bg)*255<110)dk[y*W+x]=1}
+  dk=morph(morph(dk,W,H,2,true),W,H,2,false);
+  /* samanhengande flekker */
+  const cand=[],st=new Int32Array(W*H);
+  for(let s=0;s<W*H;s++){if(dk[s]!==1)continue;let top=0;st[top++]=s;dk[s]=2;let x0=W,x1=0,y0=H,y1=0,ar=0,sx=0,sy=0;
+    while(top){const p=st[--top],x=p%W,y=(p/W)|0;ar++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      if(x>0&&dk[p-1]===1){dk[p-1]=2;st[top++]=p-1}if(x<W-1&&dk[p+1]===1){dk[p+1]=2;st[top++]=p+1}if(y>0&&dk[p-W]===1){dk[p-W]=2;st[top++]=p-W}if(y<H-1&&dk[p+W]===1){dk[p+W]=2;st[top++]=p+W}}
+    const w=x1-x0+1,hh=y1-y0+1;if(w>=4&&hh>=4&&w<=70&&hh<=70&&w/hh>.7&&w/hh<1.43&&ar>=.6*w*hh)cand.push([sx/ar,sy/ar,w,hh])}
+  if(cand.length<40)return null;
+  const s0=medianOf(cand.map(q=>q[2])),P=cand.filter(q=>q[2]>=.6*s0&&q[2]<=1.6*s0&&q[3]>=.6*s0&&q[3]<=1.6*s0).map(q=>[q[0],q[1]]),N=P.length;
+  if(N<40)return null;
+  /* romleg oppslag */
+  const BK=Math.max(8,Math.ceil(3*s0)),bw=Math.ceil(W/BK)+1,bh=Math.ceil(H/BK)+1,bk=Array.from({length:bw*bh},()=>[]);
+  P.forEach((p,i)=>bk[((p[1]/BK)|0)*bw+((p[0]/BK)|0)].push(i));
+  const near=(x,y,ex)=>{let bi=-1,bd=1e18;const cx=(x/BK)|0,cy=(y/BK)|0;for(let yy=cy-1;yy<=cy+1;yy++)for(let xx=cx-1;xx<=cx+1;xx++){if(xx<0||yy<0||xx>=bw||yy>=bh)continue;for(const k of bk[yy*bw+xx]){if(k===ex)continue;const d=(P[k][0]-x)**2+(P[k][1]-y)**2;if(d<bd){bd=d;bi=k}}}return[bi,Math.sqrt(bd)]};
+  const hv=[],vv=[];
+  for(let i=0;i<N;i++){const cx=(P[i][0]/BK)|0,cy=(P[i][1]/BK)|0,nb=[];for(let yy=cy-1;yy<=cy+1;yy++)for(let xx=cx-1;xx<=cx+1;xx++){if(xx<0||yy<0||xx>=bw||yy>=bh)continue;for(const k of bk[yy*bw+xx])if(k!==i)nb.push([(P[k][0]-P[i][0])**2+(P[k][1]-P[i][1])**2,k])}
+    nb.sort((a,b)=>a[0]-b[0]);for(const[,k]of nb.slice(0,4)){const dx=P[k][0]-P[i][0],dy=P[k][1]-P[i][1];if(Math.abs(dx)>3*Math.abs(dy)&&dx>0)hv.push([dx,dy]);if(Math.abs(dy)>3*Math.abs(dx)&&dy>0)vv.push([dx,dy])}}
+  const base=arr=>{if(arr.length<10)return null;const nr=arr.map(q=>Math.hypot(q[0],q[1])),lim=[...nr].sort((a,b)=>a-b)[Math.floor(nr.length*.4)],sel=arr.filter((q,i)=>nr[i]<=lim);return[medianOf(sel.map(q=>q[0])),medianOf(sel.map(q=>q[1]))]};
+  const u0=base(hv),v0=base(vv);if(!u0||!v0)return null;
+  /* gje kvar flekk heiltalskoordinatar ved å gå frå nabo til nabo */
+  const IJ=new Array(N).fill(null),LU=new Array(N),LV=new Array(N);let start=0,sd=1e18;
+  for(let i=0;i<N;i++){const d=(P[i][0]-W/2)**2+(P[i][1]-H/2)**2;if(d<sd){sd=d;start=i}}
+  IJ[start]=[0,0];LU[start]=u0;LV[start]=v0;const q=[start];const steps=[];
+  for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)if((a||b)&&Math.abs(a)+Math.abs(b)<=3)steps.push([a,b]);steps.sort((x,y)=>Math.abs(x[0])+Math.abs(x[1])-Math.abs(y[0])-Math.abs(y[1]));
+  for(let h0=0;h0<q.length;h0++){const i=q[h0],p=P[i],u=LU[i],v=LV[i],tol=.28*Math.min(Math.hypot(u[0],u[1]),Math.hypot(v[0],v[1]));
+    for(const[a,b]of steps){const[j,d]=near(p[0]+a*u[0]+b*v[0],p[1]+a*u[1]+b*v[1],i);if(j<0||d>=tol||IJ[j])continue;
+      IJ[j]=[IJ[i][0]+a,IJ[i][1]+b];const dx=P[j][0]-p[0],dy=P[j][1]-p[1];
+      if(b===0){LU[j]=[.7*u[0]+.3*dx/a,.7*u[1]+.3*dy/a];LV[j]=v}else if(a===0){LV[j]=[.7*v[0]+.3*dx/b,.7*v[1]+.3*dy/b];LU[j]=u}else{LU[j]=u;LV[j]=v}
+      q.push(j)}}
+  const ids=q;if(ids.length<40)return null;
+  /* homografi med RANSAC */
+  let seed=12345;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+  let bestIn=[],Hm=null;
+  for(let it=0;it<250;it++){const pick=[];while(pick.length<4){const k=ids[(rnd()*ids.length)|0];if(!pick.includes(k))pick.push(k)}
+    const h=fitHomog(IJ,P,pick);if(!h)continue;const inl=[];for(const k of ids){const r=applyH(h,IJ[k][0],IJ[k][1]);if(Math.hypot(r[0]-P[k][0],r[1]-P[k][1])<3)inl.push(k)}
+    if(inl.length>bestIn.length){bestIn=inl;Hm=h}}
+  if(bestIn.length<30)return null;
+  for(let it=0;it<2;it++){const h=fitHomog(IJ,P,bestIn);if(!h)break;Hm=h;bestIn=ids.filter(k=>{const r=applyH(h,IJ[k][0],IJ[k][1]);return Math.hypot(r[0]-P[k][0],r[1]-P[k][1])<3})}
+  /* lokal avvik frå homografien (bøygd ark): behald lokalt konsistente punkt */
+  const key=(i,j)=>(i+500)*2003+(j+500),mp=new Map(),RS={};
+  for(const k of ids){const r=applyH(Hm,IJ[k][0],IJ[k][1]);RS[k]=[P[k][0]-r[0],P[k][1]-r[1]];mp.set(key(IJ[k][0],IJ[k][1]),k)}
+  const good=[];
+  for(const k of ids){const xs=[],ys=[];for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){if(!a&&!b)continue;const m=mp.get(key(IJ[k][0]+a,IJ[k][1]+b));if(m!==undefined){xs.push(RS[m][0]);ys.push(RS[m][1])}}
+    if(xs.length<6)continue;if(Math.hypot(RS[k][0]-medianOf(xs),RS[k][1]-medianOf(ys))<3.5&&Math.hypot(RS[k][0],RS[k][1])<45)good.push(k)}
+  const gset=new Set(good),seen=new Set();let cl=[];
+  for(const s of good){if(seen.has(s))continue;const comp=[s];seen.add(s);for(let h0=0;h0<comp.length;h0++){const k=comp[h0];for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const m=mp.get(key(IJ[k][0]+a,IJ[k][1]+b));if(m!==undefined&&gset.has(m)&&!seen.has(m)){seen.add(m);comp.push(m)}}}if(comp.length>cl.length)cl=comp}
+  if(cl.length<30)return null;
+  let imin=1e9,imax=-1e9,jmin=1e9,jmax=-1e9;for(const k of cl){const[i,j]=IJ[k];if(i<imin)imin=i;if(i>imax)imax=i;if(j<jmin)jmin=j;if(j>jmax)jmax=j}
+  const Q=3,qw=Math.ceil((imax-imin+1)/Q),qh=Math.ceil((jmax-jmin+1)/Q);let fx=new Float32Array(qw*qh),fy=new Float32Array(qw*qh),fn=new Float32Array(qw*qh);
+  for(const k of cl){const b=((IJ[k][1]-jmin)/Q|0)*qw+((IJ[k][0]-imin)/Q|0);fx[b]+=RS[k][0];fy[b]+=RS[k][1];fn[b]++}
+  for(let b=0;b<qw*qh;b++)if(fn[b]){fx[b]/=fn[b];fy[b]/=fn[b]}
+  for(let it=0;it<60;it++){let ch=false;const n2=fn.slice();for(let y=0;y<qh;y++)for(let x=0;x<qw;x++){const b=y*qw+x;if(fn[b])continue;let s1=0,s2=0,c2=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=qw||yy>=qh)continue;const b2=yy*qw+xx;if(fn[b2]){s1+=fx[b2];s2+=fy[b2];c2++}}if(c2){fx[b]=s1/c2;fy[b]=s2/c2;n2[b]=1;ch=true}}fn=n2;if(!ch)break}
+  const blur=f=>{const o=new Float32Array(qw*qh);for(let y=0;y<qh;y++)for(let x=0;x<qw;x++){let s=0,c2=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=qw||yy>=qh)continue;s+=f[yy*qw+xx];c2++}o[y*qw+x]=s/c2}return o};
+  fx=blur(fx);fy=blur(fy);
+  const resAt=(gi,gj)=>{const ax=Math.min(qw-1,Math.max(0,(gi-imin+.5)/Q-.5)),ay=Math.min(qh-1,Math.max(0,(gj-jmin+.5)/Q-.5)),x0=ax|0,y0=ay|0,x1=Math.min(qw-1,x0+1),y1=Math.min(qh-1,y0+1),tx=ax-x0,ty=ay-y0,f=a=>(a[y0*qw+x0]*(1-tx)+a[y0*qw+x1]*tx)*(1-ty)+(a[y1*qw+x0]*(1-tx)+a[y1*qw+x1]*tx)*ty;return[f(fx),f(fy)]};
+  /* teikn opp det oppretta rutenettet */
+  const i0=imin-5,i1=imax+5,j0=jmin-4,j1=jmax+4,NI=i1-i0+1,NJ=j1-j0+1,C=Math.max(8,Math.min(20,Math.floor(2400/Math.max(NI,NJ)))),ow=NI*C,oh=NJ*C;
+  const o=document.createElement('canvas');o.width=ow;o.height=oh;const ox=o.getContext('2d'),id=ox.createImageData(ow,oh),od=id.data;
+  /* avviksfeltet er glatt: rekn det per halve rute og interpoler */
+  const GW=NI*2+1,GH=NJ*2+1,gxm=new Float32Array(GW*GH),gym=new Float32Array(GW*GH);
+  for(let b=0;b<GH;b++)for(let a=0;a<GW;a++){const gi=i0-.5+a*.5,gj=j0-.5+b*.5,p=applyH(Hm,gi,gj),r=resAt(gi,gj);gxm[b*GW+a]=p[0]+r[0];gym[b*GW+a]=p[1]+r[1]}
+  for(let y=0;y<oh;y++){const fb=Math.min(GH-1.001,((y+.5)/C)*2),b0=fb|0,tb=fb-b0;
+    for(let x=0;x<ow;x++){const fa=Math.min(GW-1.001,((x+.5)/C)*2),a0=fa|0,ta=fa-a0,k0=b0*GW+a0,k1=k0+GW;
+      const sx=(gxm[k0]*(1-ta)+gxm[k0+1]*ta)*(1-tb)+(gxm[k1]*(1-ta)+gxm[k1+1]*ta)*tb,sy=(gym[k0]*(1-ta)+gym[k0+1]*ta)*(1-tb)+(gym[k1]*(1-ta)+gym[k1+1]*ta)*tb,qo=(y*ow+x)*4;od[qo+3]=255;
+      if(sx<0||sy<0||sx>W-1.001||sy>H-1.001){od[qo]=od[qo+1]=od[qo+2]=255;continue}
+      const ix=sx|0,iy=sy|0,tx=sx-ix,ty=sy-iy,p=(iy*W+ix)*4,p2=p+W*4;
+      for(let ch=0;ch<3;ch++)od[qo+ch]=(src[p+ch]*(1-tx)+src[p+4+ch]*tx)*(1-ty)+(src[p2+ch]*(1-tx)+src[p2+4+ch]*tx)*ty}}
+  ox.putImageData(id,0,0);
+  const r=readCells(o,NI,NJ,C);free(o);return r;
+}
+/* Finn fargemarkerte storleikslinjer langs sidene i eit oppretta diagram */
+function findOutlines(c,G,C){
+  const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,minC=Math.max(5,Math.round(C*.4));
+  const cols=[['Oransje','#e08a3c',8,36,.2],['Grøn','#7cb342',52,116,.133],['Blå','#4a90c2',170,250,.133],['Lilla','#9c5fb5',290,360,.133]];
+  const cnt=(j,i,lo,hi,ms)=>{let n=0;const x=i*C;for(let y=j*C+2;y<j*C+C-2;y++)for(let xx=Math.max(0,x-4);xx<=Math.min(W-1,x+4);xx++){
+    const q=(y*W+xx)*4,r=d[q],g=d[q+1],b=d[q+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx<80||mx>215||mx-mn<ms*mx)continue;
+    const dl=mx-mn;let hh=mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4;hh=(hh*60+360)%360;if(hh>=lo&&hh<=hi)n++}return n};
+  const out=[];
+  for(const[name,color,lo,hi,ms]of cols){
+    const L=[],R=[];let okL=0,okR=0;
+    for(let j=0;j<G.n;j++){const row=G.rows[j],a=row.length-row.trimStart().length,b=row.trimEnd().length;let bl=-1,bn=0,br=-1,bm=0;
+      if(b>a){for(let i=a;i<=Math.min(a+9,G.m);i++){const n=cnt(j,i,lo,hi,ms);if(n>bn){bn=n;bl=i}}for(let i=Math.max(0,b-9);i<=b;i++){const n=cnt(j,i,lo,hi,ms);if(n>bm){bm=n;br=i}}}
+      L.push(bn>=minC?bl:-1);R.push(bm>=minC?br:-1);if(bn>=minC)okL++;if(bm>=minC)okR++}
+    if(okL<.6*G.n||okR<.6*G.n)continue;
+    /* manglande verdiar: spegl den andre sida (symmetrisk felling), elles næraste rad */
+    const both=[];for(let j=0;j<G.n;j++)if(L[j]>=0&&R[j]>=0)both.push(j);if(!both.length)continue;
+    for(let j=0;j<G.n;j++){if(L[j]>=0&&R[j]>=0)continue;let ref=both[0];for(const q of both)if(Math.abs(q-j)<Math.abs(ref-j))ref=q;
+      if(L[j]<0&&R[j]>=0)L[j]=L[ref]+(R[ref]-R[j]);else if(R[j]<0&&L[j]>=0)R[j]=R[ref]-(L[j]-L[ref]);else{L[j]=L[ref];R[j]=R[ref]}}
+    const med=A=>A.map((_,j)=>medianOf(A.slice(Math.max(0,j-2),j+3)));const L2=med(L),R2=med(R);
+    if(L2.some((v,j)=>R2[j]-v<2))continue;
+    out.push({name,color,L:L2,R:R2});
+  }
+  return out;
+}
+function cropOutline(c,G,C,o){
+  const a=Math.min(...o.L),b=Math.max(...o.R),rows=G.rows.map((s,j)=>' '.repeat(o.L[j]-a)+s.slice(o.L[j],o.R[j]).replace(/ /g,'0')+' '.repeat(b-o.R[j]));
+  const e=document.createElement('canvas');e.width=(b-a)*C;e.height=c.height;e.getContext('2d').drawImage(c,a*C,0,e.width,e.height,0,0,e.width,e.height);
+  return{canvas:e,grid:{n:G.n,m:b-a,rows}};
+}
+let LASTWARP=false,LASTROWS=0,LASTGRID=null;
+function warp(c,P,u0,u1){
+  const W=c.width,H=c.height,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  let ow=Math.max(dist(P[0],P[1]),dist(P[3],P[2]))*(u1-u0),oh=Math.max(dist(P[0],P[3]),dist(P[1],P[2]));
+  const sc=Math.min(1,2600/Math.max(ow,oh));ow=Math.max(8,Math.round(ow*sc));oh=Math.max(8,Math.round(oh*sc));
+  const [x0,y0]=P[0],[x1,y1]=P[1],[x2,y2]=P[2],[x3,y3]=P[3];
+  const dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1||1e-9;
+  const g=(sx*dy2-dx2*sy)/den,hh=(dx1*sy-sx*dy1)/den,a=x1-x0+g*x1,b=x3-x0+hh*x3,d=y1-y0+g*y1,e=y3-y0+hh*y3;
+  const src=c.getContext('2d').getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=ow;o.height=oh;
+  const ox=o.getContext('2d'),id=ox.createImageData(ow,oh),od=id.data;
+  for(let j=0;j<oh;j++){const v=j/(oh-1);for(let i=0;i<ow;i++){
+    const u=u0+(u1-u0)*i/(ow-1),w=g*u+hh*v+1,fx=(a*u+b*v+x0)/w,fy=(d*u+e*v+y0)/w,k=(j*ow+i)*4;
+    od[k+3]=255;
+    if(!(w>0)||fx<0||fy<0||fx>W-1.001||fy>H-1.001){od[k]=od[k+1]=od[k+2]=255;continue}
+    const ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,p=(iy*W+ix)*4,q=p+W*4;
+    for(let ch=0;ch<3;ch++)od[k+ch]=(src[p+ch]*(1-tx)+src[p+4+ch]*tx)*(1-ty)+(src[q+ch]*(1-tx)+src[q+4+ch]*tx)*ty;
+  }}
+  ox.putImageData(id,0,0);return o;
+}
+/* Rettar opp ut frå to liner: topplina (T0–T1) og botnlina (B0–B1). Radene blir vassrette og jamt fordelte. */
+function rectify(c,pts){
+  const W=c.width-1,H=c.height-1,[T0,T1,B1,B0]=pts.map(([x,y])=>[x*W,y*H]);
+  let bx=B1[0]-B0[0],by=B1[1]-B0[1];const bl=Math.hypot(bx,by);if(bl<4)return c;bx/=bl;by/=bl;
+  const nx=by,ny=-bx,tx=T1[0]-T0[0],ty=T1[1]-T0[1],det=-nx*ty+tx*ny;if(Math.abs(det)<1e-6)return c;
+  const hit=B=>{const rx=T0[0]-B[0],ry=T0[1]-B[1],s=(-rx*ty+tx*ry)/det;return[B[0]+s*nx,B[1]+s*ny]};
+  const Q0=hit(B0),Q1=hit(B1),qx=Q1[0]-Q0[0],qy=Q1[1]-Q0[1],ql=qx*qx+qy*qy||1,uo=T=>((T[0]-Q0[0])*qx+(T[1]-Q0[1])*qy)/ql;
+  if(Math.hypot(Q0[0]-B0[0],Q0[1]-B0[1])<4)return c;
+  const u0=Math.min(0,uo(T0),uo(T1))-.03,u1=Math.max(1,uo(T0),uo(T1))+.03;
+  const o=warp(c,[Q0,Q1,B1,B0],u0,u1);o._uc=(.5-u0)/(u1-u0)*(o.width-1);return o;
+}
+function scanSheet(file,chart){
+  return new Promise(async res=>{
+    let img;try{img=await readImg(file)}catch(e){toast('Kunne ikkje lese biletet');return res(null)}
+    sheet((box,close)=>{
+      box._c=()=>res(null);
+      let rot=0,mode='scan',busy=false,base=null,ext={t:.1,b:.9,l:0,r:1},auto=true,DG=null,OL=[],sel=-1;
+      const cv=h('canvas',{class:'scan'}),lp=h('canvas',{class:'loupe',width:110,height:110}),wrap=h('div',{class:'cropw'},cv),status=h('p',{class:'hint',style:'margin:0 0 8px'});
+      const mk=(k,cls)=>{const e=h('div',{class:'hl '+cls});
+        const mv=ev=>{const r=wrap.getBoundingClientRect();let v=Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height));if(k==='t')v=Math.min(v,ext.b-.02);else v=Math.max(v,ext.t+.02);ext[k]=v;lay();loupe(k,(ev.clientX-r.left)/r.width)};
+        e.addEventListener('pointerdown',ev=>{ev.preventDefault();try{e.setPointerCapture(ev.pointerId)}catch(_){}
+          const up=()=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',up);lp.style.display='none'};
+          e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)});
+        return e};
+      const hT=mk('t','t'),hB=mk('b','');
+      if(chart)wrap.append(hT,hB,lp);
+      function lay(){hT.style.top=ext.t*100+'%';hB.style.top=ext.b*100+'%'}
+      function loupe(k,fx){
+        const x=lp.getContext('2d'),px=Math.max(.1,Math.min(.9,fx))*cv.width,py=ext[k]*cv.height,R=20;
+        lp.style.display='block';lp.style.top=ext[k]<.4?'auto':'8px';lp.style.bottom=ext[k]<.4?'8px':'auto';
+        x.fillStyle='#fff';x.fillRect(0,0,110,110);x.drawImage(cv,px-R,py-R,2*R,2*R,0,0,110,110);
+        x.strokeStyle=k==='t'?'#1565c0':'#c2185b';x.lineWidth=2;x.beginPath();x.moveTo(0,55);x.lineTo(110,55);x.stroke();
+      }
+      const draw=()=>{if(busy||!base)return;busy=true;requestAnimationFrame(()=>{busy=false;const s=Math.min(1,1200/base.width),o=document.createElement('canvas');o.width=Math.round(base.width*s);o.height=Math.round(base.height*s);o.getContext('2d').drawImage(base,0,0,o.width,o.height);const c=enhance(o,mode);cv.width=c.width;cv.height=c.height;cv.getContext('2d').drawImage(c,0,0);free(o);lay()})};
+      function prep(){
+        free(base);base=null;status.textContent=chart&&auto?'Finn strekane og rettar opp …':'';
+        setTimeout(()=>{
+          let c=rotCanvas(img,chart?2600:2000,rot);DG=null;
+          if(chart&&auto){try{DG=digitizePhoto(c)}catch(e){DG=null}}
+          hT.style.display=hB.style.display=rowsFld.style.display=DG?'none':'';
+          OL=[];sel=-1;if(DG){try{OL=findOutlines(DG.canvas,DG.grid,DG.canvas.height/DG.grid.n)}catch(e){OL=[]}}drawSizes();
+          if(DG){free(c);c=DG.canvas;status.textContent='Fann rutenettet: '+DG.grid.n+' rader × '+DG.grid.m+' masker. Diagrammet er retta opp og lese av digitalt.'}
+          else if(chart&&auto){try{c=autoStraighten(c);ext=gridExtent(c);status.textContent='Strekane er retta opp. Sjekk at den blå lina ligg på øvste kant av øvste rad og den raude på nedste kant av rad 1 – dra dei om nødvendig.'}catch(e){status.textContent='Klarte ikkje å rette opp automatisk ('+(e&&e.message||e)+'). Set linene sjølv.'}}
+          else if(chart)status.textContent='Utan automatisk oppretting. Set linene sjølv.';
+          base=c;draw();
+        },30);
+      }
+      const rowsIn=h('input',{inputMode:'numeric',placeholder:'T.d. 97'});
+      const sizeRow=h('div',{style:'display:none'});
+      const drawSizes=()=>{sizeRow.replaceChildren();if(!DG||!OL.length){sizeRow.style.display='none';return}sizeRow.style.display='';
+        sizeRow.append(h('p',{class:'hint',style:'margin:0 0 6px'},'Diagrammet har storleikar markerte med farga liner. Vel fargen for din storleik:'),h('div',{class:'chips',style:'margin:0 0 12px;padding:0'},h('button',{class:'chip'+(sel<0?' on':''),type:'button',onclick:()=>{sel=-1;drawSizes()}},'Heile'),OL.map((o,k)=>h('button',{class:'chip'+(sel===k?' on':''),type:'button',onclick:()=>{sel=k;drawSizes()}},h('i',{class:'key',style:'background:'+o.color+';width:12px;height:12px;border-radius:50%'}),o.name+' ('+(o.R[o.R.length-1]-o.L[o.L.length-1])+' m)'))))};
+      const rowsFld=h('label',{class:'fld',style:chart?'':'display:none'},h('span',{},'Tal på rader (valfritt – elles tel appen sjølv)'),rowsIn);
+      box.append(grab(),shead(chart?'Skann diagram':'Skann side',close),status,wrap,
+        sizeRow,rowsFld,
+        seg([['scan','Forbetra'],['bw','Svart-kvitt'],['orig','Original']],mode,k=>{mode=k;draw()}),
+        h('div',{class:'btnrow tight'},btn('Roter',()=>{rot=(rot+1)%4;prep()}),chart?btn('Av/på automatisk',()=>{auto=!auto;ext={t:.1,b:.9,l:0,r:1};prep()}):null),
+        h('div',{class:'btnrow'},btn('Avbryt',close),btn('Bruk',()=>{
+          if(!base)return;let c=base;LASTWARP=false;LASTROWS=0;LASTGRID=null;
+          if(chart&&DG){let R=DG;if(sel>=0&&OL[sel])R=cropOutline(DG.canvas,DG.grid,DG.canvas.height/DG.grid.n,OL[sel]);LASTGRID=R.grid;LASTROWS=R.grid.n;LASTWARP=true;const e=document.createElement('canvas');e.width=R.canvas.width;e.height=R.canvas.height;e.getContext('2d').drawImage(R.canvas,0,0);c=e}
+          else if(chart){
+            const x0=Math.round(ext.l*c.width),y0=Math.round(ext.t*c.height),w=Math.max(8,Math.round((ext.r-ext.l)*c.width)),hh=Math.max(8,Math.round((ext.b-ext.t)*c.height)),o=document.createElement('canvas');o.width=w;o.height=hh;o.getContext('2d').drawImage(c,x0,y0,w,hh,0,0,w,hh);c=o;
+            const ks=[];for(let k=-.5;k<=.501;k+=.02)ks.push(k);const f=fitProfile(rowProfile(c,Math.min(1200,c.height)),parseInt(rowsIn.value)||0,ks);
+            LASTROWS=f.N;LASTWARP=true;c=unpersp(c,f.k,null);
+            try{
+              let r=rot90(c,1);
+              for(let it=0;it<4;it++){const co=slopeFit(grayOf(r,900));if(!co)break;const o2=dewarp(r,co);free(r);r=o2;if(Math.abs(co[0])+Math.abs(co[1])+Math.abs(co[2])+Math.abs(co[3])<.002)break}
+              const e2=gridExtent(r,.1,.1),y0=Math.round(e2.t*r.height),y1=Math.round(e2.b*r.height),core=document.createElement('canvas');core.width=r.width;core.height=Math.max(8,y1-y0);core.getContext('2d').drawImage(r,0,y0,r.width,core.height,0,0,r.width,core.height);
+              const f2=fitProfile(rowProfile(core,Math.min(1200,core.height)),0,ks);free(core);
+              const lt=lattice(r,y0,y1,f2.N,f2.k);free(r);
+              let full=rot90(lt.c,-1);free(lt.c);
+              const e=document.createElement('canvas');e.width=full.width;e.height=full.height;e.getContext('2d').drawImage(full,0,0);
+              const g=digitize(enhance(e,'scan'),f.N,lt.M);free(e);
+              let qa=g.m,qb=-1;for(let q=0;q<g.m;q++){let n=0;for(let rr=0;rr<g.n;rr++)if(g.rows[rr][q]!==' ')n++;if(n){if(q<qa)qa=q;qb=q}}
+              if(qb>=qa){const cw=full.width/g.m,o4=document.createElement('canvas');o4.width=Math.round((qb-qa+1)*cw);o4.height=full.height;o4.getContext('2d').drawImage(full,Math.round(qa*cw),0,o4.width,o4.height,0,0,o4.width,o4.height);free(full);full=o4;
+                LASTGRID={n:g.n,m:qb-qa+1,rows:g.rows.map(s=>s.slice(qa,qb+1))}}
+              c=full;
+            }catch(err){LASTGRID=null}
+          }
+          c=enhance(c,DG&&mode==='scan'?'orig':mode);box._c=null;const url=c.toDataURL('image/jpeg',.82);free(base);base=null;res(url);close();
+        },'primary')));
+      prep();
+    });
+  });
+}
+/* Finn radtal N og perspektiv k ut frå kor periodisk rad-profilen er. */
+function fitProfile(prof,N0,ks){
+  const n=prof.length,d=new Float32Array(n),R=Math.max(4,Math.round(n/16));
+  const cs=new Float64Array(n+1);for(let i=0;i<n;i++)cs[i+1]=cs[i]+prof[i];
+  for(let i=0;i<n;i++){const a=Math.max(0,i-R),b=Math.min(n,i+R+1);d[i]=prof[i]-(cs[b]-cs[a])/(b-a)}
+  const V=new Float64Array(n),wt=new Float64Array(n),maxN=Math.max(6,Math.floor(n/6));
+  const sc=N=>{let re=0,im=0;const f=2*Math.PI*N;for(let i=0;i<n;i++){const a=f*V[i];re+=wt[i]*Math.cos(a);im+=wt[i]*Math.sin(a)}return Math.hypot(re,im)};
+  const prep=k=>{for(let i=0;i<n;i++){const v=i/(n-1);V[i]=v/(1+k-k*v)}for(let i=0;i<n;i++)wt[i]=d[i]*((V[Math.min(n-1,i+1)]-V[Math.max(0,i-1)])/2)};
+  const med=a=>{if(!a.length)return 0;a.sort((x,y)=>x-y);return a[a.length>>1]};
+  let best={s:-1,k:0,N:N0||0},half=null;
+  for(const k of ks){prep(k);
+    if(N0){const s=sc(N0);if(s>best.s)best={s,k,N:N0};continue}
+    const S=[];for(let N=4;N<=maxN;N++)S[N]=sc(N);
+    const P=[];for(let N=4;N<=maxN;N++){const nb=[];for(let j=N-8;j<=N+8;j++)if(j>=4&&j<=maxN&&Math.abs(j-N)>=3)nb.push(S[j]);P[N]=S[N]/(med(nb)+1e-9)}
+    for(let N=6;N<=maxN;N++)if(P[N]>best.s){best={s:P[N],k,N};half=P}
+  }
+  if(!N0&&half){for(const dv of [2,3]){const m=Math.round(best.N/dv);let c=0,cv=0;for(const q of [m-1,m,m+1])if(q>=6&&(half[q]||0)>cv){cv=half[q];c=q}if(c&&cv>=.15*best.s&&cv>=3){best.N=c;break}}
+    let bk=best.k,bs=-1;for(const k of ks){prep(k);const s=sc(best.N);if(s>bs){bs=s;bk=k}}best.k=bk;best.s=bs}
+  if(ks.length>1){let bk=best.k,bs=-1;for(let k=best.k-.018;k<=best.k+.0181;k+=.004){prep(k);const s=sc(best.N);if(s>bs){bs=s;bk=k}}best.k=bk}
+  return best;
+}
+function rowProfile(c,n){
+  const w=240,o=document.createElement('canvas');o.width=w;o.height=n;const x=o.getContext('2d');x.drawImage(c,0,0,w,n);
+  const d=x.getImageData(0,0,w,n).data,p=new Float32Array(n);
+  for(let y=0;y<n;y++){let s=0;for(let i=0;i<w;i++){const q=(y*w+i)*4;s+=255-(d[q]*.299+d[q+1]*.587+d[q+2]*.114)}p[y]=s/w}
+  free(o);return p;
+}
+function unpersp(c,k,uc){
+  if(Math.abs(k)<.008)return c;
+  const W=c.width,H=c.height,src=c.getContext('2d').getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=W;o.height=H;
+  const ox=o.getContext('2d'),id=ox.createImageData(W,H),od=id.data;
+  for(let j=0;j<H;j++){const Vv=j/(H-1),den=1+k*Vv,fy=Math.min(H-1.001,Math.max(0,Vv*(1+k)/den*(H-1))),sx=uc==null?1:(1+k)/den,iy=fy|0,ty=fy-iy;
+    for(let i=0;i<W;i++){const fx=uc==null?i:uc+(i-uc)*sx,q=(j*W+i)*4;od[q+3]=255;
+      if(fx<0||fx>W-1.001){od[q]=od[q+1]=od[q+2]=255;continue}
+      const ix=fx|0,tx=fx-ix,p=(iy*W+ix)*4,p2=p+W*4;
+      for(let ch=0;ch<3;ch++)od[q+ch]=(src[p+ch]*(1-tx)+src[p+4+ch]*tx)*(1-ty)+(src[p2+ch]*(1-tx)+src[p2+4+ch]*tx)*ty;}}
+  ox.putImageData(id,0,0);return o;
+}
+function period(prof){
+  const n=prof.length,d=new Float32Array(n),R=12;
+  for(let i=0;i<n;i++){let s=0,k=0;for(let j=Math.max(0,i-R);j<=Math.min(n-1,i+R);j++){s+=prof[j];k++}d[i]=prof[i]-s/k}
+  const ac=l=>{let s=0;for(let i=0;i+l<n;i++)s+=d[i]*d[i+l];return s/(n-l)};
+  const maxL=Math.floor(n/4),r=new Float32Array(maxL+2);let mx=0,st=0;
+  for(let l=1;l<=maxL;l++){r[l]=ac(l);if(!st&&r[l]<=0)st=l}
+  if(!st)return 0;
+  for(let l=st;l<=maxL;l++)if(r[l]>mx)mx=r[l];
+  if(mx<=0)return 0;
+  let L=0;for(let l=st+1;l<maxL;l++)if(r[l]>=.75*mx&&r[l]>=r[l-1]&&r[l]>=r[l+1]){L=l;break}
+  if(!L)return 0;
+  let p=L;
+  for(const m of [4,10,24]){if(m*p>n*.6)break;const c=Math.round(m*p),w=Math.max(2,Math.round(m*.5));let b=c,bv=-1e9;for(let l=c-w;l<=c+w;l++){const v=ac(l);if(v>bv){bv=v;b=l}}p=b/m}
+  return p;
+}
+function findLines(prof){
+  const n=prof.length,c=new Float32Array(n),R=8;
+  for(let i=0;i<n;i++){let s=0,k=0;for(let j=i-R;j<=i+R;j++){if(j<0||j>=n||Math.abs(j-i)<3)continue;s+=prof[j];k++}c[i]=k?prof[i]-s/k:0}
+  const sorted=[...c].sort((a,b)=>a-b),p=sorted[Math.floor(n*.97)],t=Math.max(.04,p*.5),L=[];let s=-1;
+  for(let i=0;i<=n;i++){const on=i<n&&c[i]>t;if(on&&s<0)s=i;if(!on&&s>=0){L.push((s+i-1)/2);s=-1}}
+  return L;
+}
+function gridFrom(L){
+  if(L.length<4)return null;
+  const dd=[];for(let i=1;i<L.length;i++)dd.push(L[i]-L[i-1]);
+  const med=[...dd].sort((a,b)=>a-b)[Math.floor(dd.length/2)];if(med<4)return null;
+  let best=[],cur=[L[0]];
+  for(let i=1;i<L.length;i++){if(Math.abs(L[i]-L[i-1]-med)<.35*med)cur.push(L[i]);else{if(cur.length>best.length)best=cur;cur=[L[i]]}}
+  if(cur.length>best.length)best=cur;if(best.length<4)return null;
+  const first=best[0],last=best[best.length-1],n=Math.round((last-first)/med);
+  return{first,last,n,cell:(last-first)/n};
+}
+function analyze(img,full){
+  const W=Math.min(full?1500:900,img.naturalWidth),s=W/img.naturalWidth,H=Math.round(img.naturalHeight*s),c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,lum=new Uint8Array(W*H),hist=new Uint32Array(256);
+  for(let i=0;i<W*H;i++){const l=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;lum[i]=l;hist[l]++}
+  const T=Math.min(200,otsu(hist,W*H)+30),rowP=new Float32Array(H),colP=new Float32Array(W);
+  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const v=(255-lum[y*W+xx])/255;rowP[y]+=v;colP[xx]+=v}
+  for(let y=0;y<H;y++)rowP[y]/=W;for(let xx=0;xx<W;xx++)colP[xx]/=H;
+  let gr,gc;
+  if(full){const n=fitProfile(rowP,0,[0]).N;if(n)gr={first:0,last:H,n,cell:H/n}}
+  if(full&&gr)return{found:true,rows:gr.n,cols:gc?gc.n:0,mt:0,mb:0,text:'Fann '+gr.n+' rader.'};
+  if(!gr)gr=gridFrom(findLines(rowP));if(!gc)gc=gridFrom(findLines(colP));
+  if(!gr||!gc)return{found:false,text:'Fann ikkje eit tydeleg rutenett. Ta biletet på nytt og dra hjørna til kanten av rutenettet, eller skriv inn talet på rader sjølv.'};
+  const n=Math.min(gr.n,300),m=Math.min(gc.n,300),K=[];let colored=0,ink=0;
+  const hues=[];
+  for(let r=0;r<n;r++){K.push([]);for(let cc=0;cc<m;cc++){
+    const y0=Math.round(gr.first+r*gr.cell+gr.cell*.2),y1=Math.round(gr.first+(r+1)*gr.cell-gr.cell*.2),x0=Math.round(gc.first+cc*gc.cell+gc.cell*.2),x1=Math.round(gc.first+(cc+1)*gc.cell-gc.cell*.2);
+    let sr=0,sg=0,sb=0,dk=0,cnt=0;
+    for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++){const i=yy*W+xx;if(yy<0||yy>=H||xx<0||xx>=W)continue;sr+=d[i*4];sg+=d[i*4+1];sb+=d[i*4+2];cnt++;if(lum[i]<T)dk++}
+    if(!cnt){K[r].push(0);hues.push(-1);continue}
+    sr/=cnt;sg/=cnt;sb/=cnt;const mx=Math.max(sr,sg,sb),mn=Math.min(sr,sg,sb),sat=(mx-mn)/Math.max(1,mx);
+    let hue=-1;
+    if(sat>.28&&mx>70){colored++;const dl=mx-mn;let hh=mx===sr?((sg-sb)/dl)%6:mx===sg?(sb-sr)/dl+2:(sr-sg)/dl+4;hh=(hh*60+360)%360;hue=Math.floor(hh/30)}
+    const fill=dk/cnt>.12;if(fill)ink++;
+    hues.push(hue);K[r].push(hue>=0?hue:(((sr+sg+sb)/3)>170?20:21));
+  }}
+  const total=n*m;let kind,colors=0,keys;
+  if(colored/total>.15){
+    kind='color';const cnts={};K.forEach(r=>r.forEach(k=>{cnts[k]=(cnts[k]||0)+1}));
+    colors=Object.values(cnts).filter(v=>v>=total*.04).length;keys=K;
+  }else{kind='symbol';keys=K.map(r=>r.map(()=>0));let idx=0;
+    for(let r=0;r<n;r++)for(let cc=0;cc<m;cc++){const k=hues[idx++];keys[r][cc]=0;}
+    // symbolnøkkel = mørkleik
+    idx=0;
+    for(let r=0;r<n;r++)for(let cc=0;cc<m;cc++){keys[r][cc]=K[r][cc]===21?1:0}
+  }
+  const distinct=(()=>{const c={};keys.forEach(r=>r.forEach(k=>{c[k]=(c[k]||0)+1}));return Object.values(c).filter(v=>v>=total*.05).length})();
+  let repW=0,repH=0;
+  if(distinct>=2){
+    for(let p=2;p<=m/2;p++){let mis=0,tt=0;for(let r=0;r<n;r++)for(let cc=0;cc<m-p;cc++){tt++;if(keys[r][cc]!==keys[r][cc+p])mis++}if(tt&&mis/tt<.06){repW=p;break}}
+    for(let p=2;p<=n/2;p++){let mis=0,tt=0;for(let r=0;r<n-p;r++)for(let cc=0;cc<m;cc++){tt++;if(keys[r][cc]!==keys[r+p][cc])mis++}if(tt&&mis/tt<.06){repH=p;break}}
+  }
+  const parts=[n+' rader × '+m+' ruter'];
+  parts.push(kind==='color'?'fargemønster med '+colors+' fargar':'symboldiagram ('+Math.round(ink/total*100)+' % av rutene har symbol)');
+  if(repW)parts.push('mønsteret gjentek seg kvar '+repW+'. maske');
+  if(repH)parts.push('og kvar '+repH+'. rad');
+  return{found:true,rows:n,cols:m,mt:+Math.min(40,gr.first/H*100).toFixed(1),mb:+Math.min(40,(H-gr.last)/H*100).toFixed(1),kind,colors,repW,repH,text:parts.join(', ').replace(', og ',' og ')+'.'};
+}
+function analyzeChart(url,full){return new Promise(res=>{const img=new Image();img.onerror=()=>res(null);img.onload=()=>{try{res(analyze(img,full))}catch(e){res(null)}};img.src=url})}
+function photoPicker(arr,label,opt){
+  opt=opt||{};const gal=h('div',{class:'gal'});
+  const draw=()=>{gal.replaceChildren();arr.forEach((u,i)=>gal.append(h('div',{class:'gi'},h('img',{src:u,alt:''}),h('button',{type:'button','aria-label':'Fjern',onclick:()=>{arr.splice(i,1);draw()}},ic('x',14)))))};
+  const add=async files=>{for(const f of files){if(opt.scan){const u=await scanSheet(f);if(u)arr.push(u)}else{try{arr.push(await compress(f,1400,.8))}catch(e){toast('Kunne ikkje lese biletet')}}}draw()};
+  const cam=h('input',{type:'file',accept:'image/*',capture:'environment',hidden:true,onchange:e=>{add([...e.target.files]);e.target.value=''}});
+  const gl=h('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:e=>{add([...e.target.files]);e.target.value=''}});
+  draw();
+  return h('div',{class:'fld'},h('span',{},label),gal,cam,gl,h('div',{class:'btnrow tight'},btn('Ta bilete',()=>cam.click()),btn('Vel bilete',()=>gl.click())));
+}
+const inkOn=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return(.299*r+.587*g+.114*b)>150?'#3b2f3c':'#fff'};
+
+/* ---------- lagring (IndexedDB → localStorage → minne) ---------- */
+const Store={
+  db:null,
+  async init(){
+    try{this.db=await Promise.race([new Promise((res,rej)=>{const r=indexedDB.open('strikkeboka',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}),new Promise((_,rej)=>setTimeout(()=>rej(0),1500))])}catch(e){this.db=null}
+  },
+  async get(k){
+    if(this.db){try{const v=await new Promise((res,rej)=>{const r=this.db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});if(v)return v}catch(e){}}
+    try{let s=localStorage.getItem(KEY+':'+k);if(!s&&k==='state')s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}
+  },
+  async set(k,v){
+    if(this.db){try{await new Promise((res,rej)=>{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});return true}catch(e){}}
+    try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));return true}catch(e){return false}
+  }
+};
+
+/* ---------- data ---------- */
+const DEF=()=>({v:1,
+  settings:{appName:'Spøte mitt',accent:'#e8a0b0',theme:'light',themeV:1,unit:'Runde',haptics:true,wake:true,dir:'up',extra:false,extraLabel:'Rapport',
+    fields:[
+      {id:'garn',label:'Garn',type:'text',card:true},
+      {id:'pinner',label:'Pinnestorleik',type:'text',card:true},
+      {id:'storrelse',label:'Storleik',type:'text',card:false},
+      {id:'mengde',label:'Garnmengd (g)',type:'number',card:false},
+      {id:'notater',label:'Notat',type:'longtext',card:false}],
+    statuses:[{id:'pagar',label:'Held på',done:false},{id:'planlagt',label:'Planlagd',done:false},{id:'ferdig',label:'Ferdig',done:true}],
+    categories:['Genser','Lue','Votter','Sokker','Skjerf','Annet']},
+  patterns:[],projects:[],activeId:null,imported:[]});
+let S=DEF();
+let META={profiles:[{id:'p1',name:'Meg'}],cur:'p1'};
+const skey=id=>'state:'+id;
+const curName=()=>(META.profiles.find(u=>u.id===META.cur)||{}).name||'';
+let saveTimer,warned=false;
+function save(){clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,150)}
+async function saveNow(){const ok=await Store.set(skey(META.cur),S);if(!ok&&!warned){warned=true;toast('Kunne ikkje lagre – lagring er blokkert i denne nettlesaren')}}
+window.addEventListener('pagehide',()=>{clearTimeout(saveTimer);Store.set(skey(META.cur),S)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(saveTimer);Store.set(skey(META.cur),S)}});
+function migrate(d){const f=DEF(),s=Object.assign(f.settings,d.settings||{});if(s.accent==='#c2563a')s.accent='#e8a0b0';if(!(d.settings||{}).themeV){s.themeV=1;if(s.theme==='auto')s.theme='light'}const o=Object.assign(f,d,{settings:s});o.patterns.forEach(normPattern);return o}
+const firstActive=()=>S.settings.statuses.find(s=>!s.done)||S.settings.statuses[0];
+const firstDone=()=>S.settings.statuses.find(s=>s.done)||S.settings.statuses[S.settings.statuses.length-1];
+const stOf=id=>S.settings.statuses.find(s=>s.id===id)||{label:'–',done:false};
+const isDone=P=>stOf(P.status).done;
+const patOf=P=>S.patterns.find(x=>x.id===P.patternId);
+const cats=()=>[...new Set([...S.settings.categories,...S.patterns.map(p=>p.category).filter(Boolean)])];
+const chartsOf=p=>(p&&p.charts)||[];
+const coverOf=p=>p?((chartsOf(p).find(c=>c.image)||{}).image||p.image||''):'';
+const chartOf=P=>{const cs=chartsOf(patOf(P));return cs.find(c=>c.id===P.chartId)||cs[0]||null};
+function normPattern(p){
+  if(!Array.isArray(p.charts)){p.charts=p.image||p.totalRows?[{id:uid(),name:'Diagram',image:p.image||'',mt:+p.mt||0,mb:+p.mb||0,rows:p.totalRows||'',dir:p.dir||'',analysis:p.analysis||null}]:[];if(p.charts.length&&p.image)p.image=''}
+  return p;
+}
+function setChart(P,id){P.prog=P.prog||{};if(P.chartId)P.prog[P.chartId]=P.row;P.chartId=id;P.row=P.prog[id]||1;P.updated=Date.now();save();render()}
+const linesOf=p=>((p&&p.instructions)||'').split('\n').map(s=>s.trim()).filter(Boolean);
+const totalOf=P=>{const c=chartOf(P),p=patOf(P);return (c&&parseInt(c.rows))||parseInt(P.total)||linesOf(p).length||0};
+const knitted=P=>{const o=Object.entries(P.prog||{}).filter(([k])=>k!==P.chartId).reduce((a,[,v])=>a+Math.max(0,v-1),0);return o+(isDone(P)?Math.max(P.row||0,totalOf(P)):Math.max(0,(P.row||1)-1))};
+
+/* ---------- deling / import ---------- */
+function buildSeed({patternIds,projects}){
+  const s=S.settings,pats=S.patterns.filter(p=>!patternIds||patternIds.includes(p.id));
+  const prs=projects?S.projects:[];
+  return{kind:'strikkeboka',version:VERSION,id:uid()+uid(),
+    settings:{appName:s.appName,accent:s.accent,unit:s.unit,dir:s.dir,extra:s.extra,extraLabel:s.extraLabel,fields:s.fields,statuses:s.statuses,categories:s.categories},
+    patterns:pats,projects:prs};
+}
+function makeHtml(seed){
+  const json=JSON.stringify(seed).replace(/</g,'\\u003c');
+  return SRC.replace(/(<script id="seed" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+}
+function mergeSeed(sd){
+  if(!sd||!Array.isArray(sd.patterns))return 0;
+  const fresh=!S.patterns.length&&!S.projects.length,st=sd.settings||{},s=S.settings;
+  if(fresh){['appName','accent','unit','dir','extra','extraLabel'].forEach(k=>{if(st[k]!==undefined)s[k]=st[k]});['fields','statuses','categories'].forEach(k=>{if(Array.isArray(st[k])&&st[k].length)s[k]=st[k]})}
+  else{
+    (st.fields||[]).forEach(f=>{if(!s.fields.some(x=>x.id===f.id))s.fields.push(f)});
+    (st.statuses||[]).forEach(f=>{if(!s.statuses.some(x=>x.id===f.id))s.statuses.push(f)});
+    (st.categories||[]).forEach(c=>{if(!s.categories.includes(c))s.categories.push(c)});
+  }
+  const map={};
+  sd.patterns.forEach(p=>{const id=uid();map[p.id]=id;S.patterns.push(normPattern(Object.assign({},p,{id,created:p.created||Date.now()})))});
+  (sd.projects||[]).forEach(pr=>S.projects.push(Object.assign({},pr,{id:uid(),patternId:map[pr.patternId]||null})));
+  return sd.patterns.length+(sd.projects||[]).length;
+}
+async function importFile(file){
+  try{
+    const text=await file.text();let data;
+    if(/\.html?$/i.test(file.name)||text.trimStart().startsWith('<')){const m=text.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/);data=m?JSON.parse(m[1]):null}
+    else data=JSON.parse(text);
+    const n=mergeSeed(data);if(!n)throw 0;
+    save();tab='patterns';render();toast(n+' element importerte');
+  }catch(e){toast('Kunne ikkje lese fila')}
+}
+async function sendApp(seed,name){await sendFile(slug(S.settings.appName)+'-'+slug(name)+'-v'+VERSION+'.html','text/html',makeHtml(seed),S.settings.appName)}
+
+/* ---------- sheets / dialoger ---------- */
+function sheet(build){
+  const back=h('div',{class:'back',onclick:e=>{if(e.target===back)close()}});
+  const box=h('div',{class:'sheet'});back.append(box);
+  const close=()=>{back.classList.add('out');setTimeout(()=>back.remove(),160);if(box._c){const f=box._c;box._c=null;f()}};
+  build(box,close);document.body.append(back);return close;
+}
+const grab=()=>h('div',{class:'grab'});
+const shead=(t,close)=>h('div',{class:'shead'},h('h2',{},t),ibtn('x',close,'','Lukk'));
+function ask(msg,yes='Slett',danger=true){
+  return new Promise(res=>sheet((box,close)=>{
+    box.classList.add('small');
+    box.append(h('p',{class:'ask'},msg),h('div',{class:'btnrow'},btn('Avbryt',()=>{close();res(false)}),btn(yes,()=>{close();res(true)},danger?'danger':'primary')));
+  }));
+}
+
+/* ---------- visning ---------- */
+let tab='patterns',lastTab=null,q='',cat='',pf='all',ZOOM=1;
+const head=(t,right,small)=>h('header',{class:'head'},h('div',{},h('div',{class:'eyebrow'},S.settings.appName+(META.profiles.length>1?' · '+curName():'')+(tab==='settings'?' · v'+VERSION:'')),h('h1',{class:small?'sm':''},t)),right||null);
+const empty=(t,p,acts)=>h('div',{class:'empty'},h('h2',{},t),h('p',{},p),h('div',{class:'btnrow'},acts));
+const thumb=(src,title)=>h('div',{class:'th'},src?h('img',{src,alt:''}):h('span',{class:'ph'},(title||'?').slice(0,1).toUpperCase()));
+const projImg=P=>(P.photos&&P.photos[0])||coverOf(patOf(P));
+
+function applyTheme(){
+  const s=S.settings,r=document.documentElement;
+  if(s.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',s.theme);
+  r.style.setProperty('--accent',s.accent);r.style.setProperty('--ai',inkOn(s.accent));
+  document.title=s.appName;
+}
+let wl=null;
+async function wake(on){
+  try{
+    if(on&&S.settings.wake&&'wakeLock' in navigator){if(!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}
+    else if(!on&&wl){await wl.release();wl=null}
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&tab==='counter')wake(true)});
+
+function nav(){
+  const items=[['patterns','book','Oppskrifter'],['counter','count','Teljar'],['calc','calc','Rekn ut'],['done','yarn','Strikka'],['settings','sliders','Oppsett']];
+  return h('nav',{},items.map(([k,i,l])=>h('button',{class:k===tab?'on':'',type:'button',onclick:()=>{tab=k;render()}},ic(i),h('span',{},l))));
+}
+function render(){
+  const old=document.querySelector('#app .view');const st=old&&lastTab===tab?old.scrollTop:0;
+  applyTheme();
+  const v={patterns:vPatterns,counter:vCounter,calc:vCalc,done:vDone,settings:vSettings}[tab]();
+  const app=$('#app');app.replaceChildren(v,nav());v.scrollTop=st;lastTab=tab;
+  wake(tab==='counter');
+}
+
+/* ----- Oppskrifter ----- */
+function vPatterns(){
+  const v=h('div',{class:'view'});
+  v.append(head('Oppskrifter',ibtn('plus',()=>editPattern(),'ac','Ny oppskrift')));
+  if(!S.patterns.length){v.append(empty('Ingen oppskrifter enno','Legg inn ei oppskrift med diagram, garn og notat. Du kan òg importere frå ein ven.',[btn('Ny oppskrift',()=>editPattern(),'primary'),btn('Importer',pickImport)]));return v}
+  const list=h('div',{class:'grid'}),chips=h('div',{class:'chips'});
+  const rec=S.patterns.filter(p=>p.last).sort((a,b)=>b.last-a.last).slice(0,6);
+  const recWrap=h('div',{},h('div',{class:'sub',style:'margin-top:0'},'Sist brukt'),h('div',{class:'recent'},rec.map(p=>h('button',{class:'rec',type:'button',onclick:()=>openPattern(p.id)},h('div',{class:'rt'},coverOf(p)?h('img',{src:coverOf(p),alt:''}):h('span',{class:'ph'},(p.title||'?').slice(0,1).toUpperCase())),h('span',{class:'n'},(p.fav?'★ ':'')+p.title)))));
+  const fill=()=>{
+    list.replaceChildren();recWrap.style.display=(q||cat||!rec.length)?'none':'';
+    const ql=q.toLowerCase();
+    const items=S.patterns.filter(p=>(!cat||(cat==='*fav'?p.fav:p.category===cat))&&(!ql||(p.title+' '+(p.category||'')+' '+(p.instructions||'')+' '+Object.values(p.values||{}).join(' ')).toLowerCase().includes(ql)));
+    if(!items.length)list.append(h('p',{class:'hint'},'Ingen treff.'));
+    items.forEach(p=>{
+      const extra=S.settings.fields.filter(f=>f.card&&p.values&&p.values[f.id]).map(f=>p.values[f.id]);
+      list.append(h('button',{class:'pcard',type:'button',onclick:()=>openPattern(p.id)},
+        h('div',{class:'thumb'},coverOf(p)?h('img',{src:coverOf(p),alt:''}):h('span',{class:'ph'},(p.title||'?').slice(0,1).toUpperCase())),
+        h('div',{class:'ct'},(p.fav?'★ ':'')+p.title),h('div',{class:'cs'},[p.category,...extra].filter(Boolean).join(' · ')||' ')));
+    });
+  };
+  const drawChips=()=>{chips.replaceChildren();[['','Alle'],['*fav','★ Favorittar'],...cats().map(c=>[c,c])].forEach(([k,l])=>chips.append(h('button',{class:'chip'+(cat===k?' on':''),type:'button',onclick:()=>{cat=k;drawChips();fill()}},l)))};
+  v.append(h('input',{class:'search',type:'search',placeholder:'Søk i oppskrifter',value:q,oninput:e=>{q=e.target.value;fill()}}),chips,recWrap);
+  drawChips();fill();v.append(list);return v;
+}
+function openPattern(id){
+  const p=S.patterns.find(x=>x.id===id);if(!p)return;
+  sheet((box,close)=>{
+    p.last=Date.now();save();
+    const fav=btn(p.fav?'★ Favoritt':'☆ Favoritt',()=>{p.fav=!p.fav;fav.textContent=p.fav?'★ Favoritt':'☆ Favoritt';save();render()});
+    const prs=S.projects.filter(x=>x.patternId===id),vals=S.settings.fields.filter(f=>p.values&&p.values[f.id]),lines=linesOf(p);
+    box.append(grab(),shead(p.title,close),
+      chartsOf(p).map(c=>[h('div',{class:'sub'},c.name+(c.rows?' · '+c.rows+' rader':'')),c.image?h('img',{class:'cover',src:c.image,alt:''}):null,c.analysis&&c.analysis.found?h('div',{class:'ana'},c.analysis.text):null]),
+      p.category?h('span',{class:'pill'},p.category):null,
+      vals.length?h('dl',{},vals.map(f=>[h('dt',{},f.label),h('dd',{},f.type==='date'?fmtDate(p.values[f.id]):p.values[f.id])])):null,
+      lines.length?h('details',{},h('summary',{},'Mønsterbeskriving ('+lines.length+')'),h('pre',{},lines.map((l,i)=>(i+1)+'. '+l).join('\n'))):null,
+      p.pages&&p.pages.length?h('div',{class:'pages'},h('div',{class:'sub'},'Fleire sider'),p.pages.map(u=>h('img',{class:'cover',src:u,alt:''}))):null,
+      prs.length?[h('div',{class:'sub'},'Strikka av denne'),prs.map(P=>h('button',{class:'item',type:'button',onclick:()=>{close();openProject(P.id)}},thumb(projImg(P),P.title),h('div',{class:'tx'},h('b',{},P.title),h('small',{},P.started?fmtDate(P.started):'')),h('span',{class:'pill'},stOf(P.status).label)))]:null,
+      h('div',{class:'btnrow'},btn('Start strikking',()=>{close();createProject(id)},'primary')),
+      h('div',{class:'btnrow tight'},fav,btn('Rediger',()=>{close();editPattern(id)}),btn('Del',()=>{sendApp(buildSeed({patternIds:[id],projects:false}),p.title)})));
+  });
+}
+function editChart(c,onSave,onDelete){
+  const d=Object.assign({id:uid(),name:'',image:'',mt:0,mb:0,rows:'',dir:'',analysis:null},c||{});
+  d.mt=+d.mt||0;d.mb=+d.mb||0;
+  sheet((box,close)=>{
+    const name=h('input',{value:d.name,placeholder:'T.d. Bol – str. M'});
+    const sug=h('div',{class:'chips'},['Bol','Erme','Berestykke','Hals','Vrangbord','Lue'].map(s=>h('button',{class:'chip',type:'button',onclick:()=>{name.value=s;name.focus()}},s)));
+    const take=async files=>{const f=files[0];if(!f)return;const u=await scanSheet(f,true);if(u){d.image=u;d.full=LASTWARP;d.off=0;d.anc=null;d.grid=LASTGRID;d.analysis=null;if(d.full){d.mt=0;d.mb=0;mtIn.value=0;mbIn.value=0}
+      if(d.full&&LASTROWS){totalIn.value=LASTROWS;d.analysis={found:true,rows:LASTROWS,mt:0,mb:0,text:'Diagrammet er retta opp med '+LASTROWS+' rader'+(d.grid?' × '+d.grid.m+' masker, og lese av til ein digital versjon.':'.')};sync()}else{sync();runAna()}}};
+    const cam=h('input',{type:'file',accept:'image/*',capture:'environment',hidden:true,onchange:e=>{take(e.target.files);e.target.value=''}});
+    const gal=h('input',{type:'file',accept:'image/*',hidden:true,onchange:e=>{take(e.target.files);e.target.value=''}});
+    const pimg=h('img',{alt:''}),ov=h('div',{class:'gridov'}),wrap=h('div',{class:'imgwrap'},pimg,ov);
+    const rm=btn('Fjern',()=>{d.image='';d.analysis=null;d.grid=null;sync()},'danger');
+    const tools=h('div',{class:'btnrow tight',style:'margin-bottom:12px'},btn('Ta bilete',()=>cam.click(),'primary'),btn('Vel bilete',()=>gal.click()),rm);
+    const totalIn=h('input',{inputMode:'numeric',placeholder:'T.d. 48',value:d.rows||'',oninput:()=>paint()});
+    const mtIn=h('input',{type:'range',min:0,max:40,step:.5,value:d.mt,oninput:e=>{d.mt=+e.target.value;paint()}});
+    const mbIn=h('input',{type:'range',min:0,max:40,step:.5,value:d.mb,oninput:e=>{d.mb=+e.target.value;paint()}});
+    const marg=h('div',{},h('p',{class:'hint'},'Dra i glidebrytarane til rutenettet passar over radene i diagrammet. Då viser teljaren rett rad.'),
+      h('label',{class:'fld'},h('span',{},'Toppmarg'),mtIn),h('label',{class:'fld'},h('span',{},'Botnmarg'),mbIn));
+    const ana=h('div',{class:'ana'});
+    function paint(){const n=parseInt(totalIn.value)||0;ov.style.top=d.mt+'%';ov.style.bottom=d.mb+'%';ov.style.backgroundSize=n?'100% calc(100% / '+n+')':'0 0'}
+    function applyAna(a){totalIn.value=a.rows;d.mt=a.mt;d.mb=a.mb;mtIn.value=a.mt;mbIn.value=a.mb;paint()}
+    function showAna(){
+      ana.replaceChildren();if(!d.image){ana.style.display='none';return}
+      ana.style.display='';const a=d.analysis;
+      if(d.grid){const pc=gridPreview(d.grid,4);pc.className='gprev';ana.append(pc)}
+      ana.append(h('p',{},a?a.text+(a.found?' Stemmer ikkje talet på rader, skriv rett tal i feltet under.':''):'Ikkje analysert enno.'),h('div',{class:'btnrow tight'},btn('Analyser på nytt',()=>runAna())));
+    }
+    async function runAna(){
+      ana.style.display='';ana.replaceChildren(h('p',{},'Analyserer …'));
+      const a=await analyzeChart(d.image,d.full);d.analysis=a||{found:false,text:'Klarte ikkje å analysere biletet.'};
+      if(d.analysis.found)applyAna(d.analysis);showAna();
+    }
+    function sync(){const has=!!d.image;wrap.style.display=rm.style.display=has?'':'none';marg.style.display=has&&!d.full?'':'none';if(has)pimg.src=d.image;paint();showAna()}
+    const dirSel=sel([['','Som i innstillingar'],['up','Nedanfrå og opp'],['down','Ovanfrå og ned']],d.dir||'');
+    box.append(grab(),shead(c?'Rediger diagram':'Nytt diagram',close),
+      h('label',{class:'fld'},h('span',{},'Namn (del og storleik)'),name),sug,
+      h('p',{class:'hint'},'Ta bilete rett ovanfrå i godt lys. Appen finn strekane og rettar dei opp sjølv.'),
+      cam,gal,tools,wrap,ana,marg,
+      h('label',{class:'fld'},h('span',{},'Tal på rader i diagrammet'),totalIn),
+      h('label',{class:'fld'},h('span',{},'Les diagrammet'),dirSel),
+      h('div',{class:'btnrow'},
+        d.grid?btn('Eksporter',()=>{const nm=name.value.trim()||'Diagram';sendFile(slug(nm)+'-diagram.json','application/json',JSON.stringify({kind:'strikkeboka',version:VERSION,id:uid()+uid(),settings:{},patterns:[{id:uid(),title:nm,category:'',image:'',instructions:'',values:{},pages:[],charts:[Object.assign({},d,{name:nm,rows:d.grid.n})],created:Date.now()}],projects:[]}),nm)}):null,
+        onDelete?btn('Slett',async()=>{if(await ask('Slette diagrammet?')){close();onDelete()}},'danger'):null,
+        btn('Lagre',()=>{
+          d.name=name.value.trim()||'Diagram';d.rows=parseInt(totalIn.value)||'';if(d.grid&&d.rows!==d.grid.n)d.grid=null;d.dir=dirSel.value;
+          if(!d.image&&!d.rows){toast('Legg til eit bilete eller tal på rader');return}
+          close();onSave(d);
+        },'primary')));
+    sync();
+  });
+}
+function editPattern(id){
+  const p=id?S.patterns.find(x=>x.id===id):null;
+  const d=p?Object.assign({},p,{values:Object.assign({},p.values),pages:[...(p.pages||[])],charts:chartsOf(p).map(c=>Object.assign({},c))}):{id:uid(),title:'',category:'',image:'',instructions:'',values:{},pages:[],charts:[],created:Date.now()};
+  sheet((box,close)=>{
+    const title=h('input',{value:d.title,placeholder:'T.d. Enkel hals i riller'});
+    const catSel=sel([['','Ingen'],...cats().map(c=>[c,c])],d.category);
+    const cl=h('div',{});
+    const drawC=()=>{cl.replaceChildren();d.charts.forEach((c,i)=>cl.append(h('button',{class:'item',type:'button',onclick:()=>editChart(c,nc=>{Object.assign(c,nc);drawC()},()=>{d.charts.splice(i,1);drawC()})},thumb(c.image,c.name),h('div',{class:'tx'},h('b',{},c.name),h('small',{},c.rows?c.rows+' rader':'Ikkje sett opp')),h('span',{class:'pill'},'Rediger'))))};
+    drawC();
+    const ins=h('textarea',{rows:5,placeholder:'1. Strikk rett\n2. Vrang…',value:d.instructions||''});
+    const inputs={};
+    const dyn=S.settings.fields.map(f=>{
+      const val=d.values[f.id]||'';
+      const el=f.type==='longtext'?h('textarea',{rows:3,value:val}):h('input',{type:f.type==='date'?'date':'text',inputMode:f.type==='number'?'decimal':null,value:val});
+      inputs[f.id]=el;return h('label',{class:'fld'},h('span',{},f.label),el);
+    });
+    box.append(grab(),shead(id?'Rediger oppskrift':'Ny oppskrift',close),
+      h('label',{class:'fld'},h('span',{},'Namn'),title),
+      h('label',{class:'fld'},h('span',{},'Kategori'),catSel),
+      h('div',{class:'sub'},'Diagram'),
+      h('p',{class:'hint',style:'margin-top:0'},'Ei oppskrift kan ha fleire diagram – t.d. bol og erme, eller eitt per storleik. Du kan leggje til fleire seinare.'),
+      cl,h('button',{class:'drop',type:'button',onclick:()=>editChart(null,nc=>{d.charts.push(nc);drawC()})},ic('plus'),'Legg til diagram'),
+      dyn,
+      photoPicker(d.pages,'Sider frå oppskrifta (valfritt)',{scan:true}),
+      h('label',{class:'fld'},h('span',{},'Mønsterbeskriving (valfritt, éi line per runde)'),ins),
+      h('div',{class:'btnrow'},
+        id?btn('Slett',async()=>{if(await ask('Slette «'+d.title+'»? Prosjekt blir behaldne.')){S.patterns=S.patterns.filter(x=>x.id!==id);S.projects.forEach(P=>{if(P.patternId===id)P.patternId=null});save();close();render()}},'danger'):null,
+        btn('Lagre',()=>{
+          const t=title.value.trim();if(!t){title.focus();toast('Gjev oppskrifta eit namn');return}
+          d.title=t;d.category=catSel.value;d.instructions=ins.value;d.image='';
+          S.settings.fields.forEach(f=>{d.values[f.id]=inputs[f.id].value.trim()});
+          if(id)Object.assign(p,d);else S.patterns.unshift(d);
+          save();close();render();
+        },'primary')));
+  });
+}
+
+/* ----- Teller ----- */
+function createProject(patternId,title,x){
+  x=x||{};const pat=S.patterns.find(q=>q.id===patternId),st=x.status||firstActive().id,dn=stOf(st).done;
+  const P={id:uid(),patternId:pat?pat.id:null,title:title||(pat&&pat.title)||'Utan namn',status:st,chartId:(chartsOf(pat)[0]||{}).id||null,prog:{},reps:{},row:1,extra:0,total:'',started:x.started===undefined?today():x.started,finished:dn?(x.finished||today()):'',rating:0,notes:'',photos:x.photos||[],created:Date.now(),updated:Date.now()};
+  if(pat)pat.last=Date.now();
+  S.projects.push(P);
+  if(dn){P.row=Math.max(1,totalOf(P));save();tab='done';render();toast('Prosjekt lagt til');return}
+  S.activeId=P.id;save();tab='counter';render();
+}
+function newProject(){
+  sheet((box,close)=>{
+    const photos=[];
+    const ps=sel([['','Utan oppskrift'],...S.patterns.map(p=>[p.id,p.title])],'');
+    const t=h('input',{placeholder:'Namn på prosjektet'});
+    const status=sel(S.settings.statuses.map(s=>[s.id,s.label]),firstActive().id);
+    const started=h('input',{type:'date',value:today()}),finished=h('input',{type:'date',value:''});
+    box.append(grab(),shead('Ny strikking',close),
+      h('p',{class:'hint'},'Vil du leggje inn eit gamalt prosjekt? Vel status «Ferdig», set datoar og ta bilete av det du har strikka.'),
+      h('label',{class:'fld'},h('span',{},'Oppskrift'),ps),h('label',{class:'fld'},h('span',{},'Namn'),t),
+      h('label',{class:'fld'},h('span',{},'Status'),status),
+      h('label',{class:'fld'},h('span',{},'Starta'),started),h('label',{class:'fld'},h('span',{},'Ferdig (valfritt)'),finished),
+      photoPicker(photos,'Bilete av prosjektet'),
+      h('div',{class:'btnrow'},btn('Legg til',()=>{close();createProject(ps.value,t.value.trim(),{status:status.value,started:started.value,finished:finished.value,photos})},'primary')));
+  });
+}
+function projectPicker(){
+  sheet((box,close)=>{
+    const act=S.projects.filter(P=>!isDone(P));
+    box.append(grab(),shead('Vel prosjekt',close),
+      act.length?act.map(P=>h('button',{class:'item',type:'button',onclick:()=>{S.activeId=P.id;save();close();render()}},thumb(projImg(P),P.title),h('div',{class:'tx'},h('b',{},P.title),h('small',{},S.settings.unit+' '+P.row)),P.id===S.activeId?h('span',{class:'pill'},'Aktiv'):null)):h('p',{class:'hint'},'Ingen prosjekt på gang.'),
+      h('div',{class:'btnrow'},btn('Ny strikking',()=>{close();newProject()},'primary')),
+      (()=>{const P=S.projects.find(x=>x.id===S.activeId),pat=P&&!isDone(P)&&patOf(P);if(!pat)return null;const ch=chartOf(P);
+        return h('div',{class:'btnrow tight'},ch?btn('Rediger diagram',()=>{close();editChart(ch,nc=>{Object.assign(ch,nc);save();render()})}):null,btn('Legg til diagram',()=>{close();editChart(null,nc=>{pat.charts.push(nc);save();setChart(P,nc.id)})}))})());
+  });
+}
+async function finishProject(P){
+  if(await ask('Marker «'+P.title+'» som ferdig?','Ferdig',false)){
+    P.status=firstDone().id;P.finished=today();P.updated=Date.now();
+    const next=S.projects.find(x=>x.id!==P.id&&!isDone(x));S.activeId=next?next.id:null;
+    save();tab='done';render();toast('Gratulerer – ferdig strikka!');
+  }
+}
+let FULL=false,EDIT=false;
+function vCounter(){
+  const P=S.projects.find(x=>x.id===S.activeId);
+  const v=h('div',{class:'view cview'});
+  if(!P||isDone(P)){
+    v.append(head('Teljar'));
+    const act=S.projects.filter(x=>!isDone(x));
+    v.append(empty('Ingen aktiv strikking',act.length?'Vel eit prosjekt for å halde fram.':'Start eit prosjekt frå ei oppskrift, eller lag eit nytt her.',[act.length?btn('Vel prosjekt',projectPicker,'primary'):null,btn('Ny strikking',newProject,act.length?'':'primary')]));
+    return v;
+  }
+  const pat=patOf(P),cs=chartsOf(pat),ch=chartOf(P);
+  if(ch&&P.chartId!==ch.id)P.chartId=ch.id;
+  const lines=linesOf(pat),unit=S.settings.unit||'Runde',dir=(ch&&ch.dir)||S.settings.dir,SZ=S.settings.sz||1,RH=Math.round(40*SZ),HS=7*RH,BT=3*RH;
+  v.append(head(P.title,ibtn('yarn',projectPicker,'','Vel prosjekt'),true));
+  if(cs.length>1)v.append(h('div',{class:'chips'},cs.map(c=>h('button',{class:'chip'+(c.id===ch.id?' on':''),type:'button',onclick:()=>{if(c.id!==ch.id)setChart(P,c.id)}},c.name))));
+  const scroll=h('div',{class:'cscroll'});
+  const num=h('button',{class:'cnum',type:'button',onclick:jump,'aria-label':'Hopp til runde'});
+  const sub=h('div',{class:'cunit'}),bar=h('i'),line=h('div',{class:'cline'});
+  scroll.append(num,sub,h('div',{class:'bar'},bar),line);
+  let ev;
+  if(S.settings.extra){
+    ev=h('b');
+    const ex=d=>{P.extra=Math.max(0,(P.extra||0)+d);ev.textContent=P.extra;if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(8);save()};
+    scroll.append(h('div',{class:'extra'},h('span',{},S.settings.extraLabel||'Teljar'),h('div',{class:'ex'},ibtn('minus',()=>ex(-1),'s'),ev,ibtn('plus',()=>ex(1),'s'),ibtn('undo',()=>{P.extra=0;ev.textContent=0;save()},'s','Nullstill'))));
+  }
+  const offAt=r=>{const a=ch.anc;if(!a)return 0;const ks=Object.keys(a).map(Number).sort((x,y)=>x-y);if(!ks.length)return 0;
+    if(r<=ks[0])return a[ks[0]];if(r>=ks[ks.length-1])return a[ks[ks.length-1]];
+    for(let i=1;i<ks.length;i++)if(r<=ks[i]){const f=(r-ks[i-1])/(ks[i]-ks[i-1]);return a[ks[i-1]]*(1-f)+a[ks[i]]*f}return 0};
+  const pos=()=>{const t=totalOf(P),mt=+ch.mt||0,mb=+ch.mb||0,c=(100-mt-mb)/t,r=Math.min(Math.max(P.row,1),t),up=dir==='up';return{t,mt,mb,c,up,top:mt+(up?t-r:r-1)*c-offAt(r)*c}};
+  let place=()=>{},placeStrip=()=>{};
+  if(ch&&ch.grid&&!ch.photo){
+    const G=ch.grid,cvs=h('canvas',{}),sc=h('div',{class:'winsc'},cvs),dA=h('div',{class:'wdim'}),band=h('div',{class:'wband',style:'top:'+BT+'px;height:'+RH+'px'});
+    const zs=z=>{S.settings.sz=Math.min(2.5,Math.max(.5,+(SZ+z).toFixed(2)));save();render()};
+    const eb=ibtn('check',()=>{EDIT=!EDIT;eb.classList.toggle('on',EDIT);hint.textContent=htxt()},'s'+(EDIT?' on':''),'Rett ruter');
+    const win=h('div',{class:'win',style:'height:'+HS+'px'},sc,dA,band,h('div',{class:'wz'},ch.image?h('button',{class:'ib s',type:'button',style:'width:auto;padding:0 10px;font-size:12px',onclick:()=>{ch.photo=true;save();render()}},'Foto'):null,eb,ibtn('minus',()=>zs(-.25),'s','Mindre'),ibtn('plus',()=>zs(.25),'s','Større')));
+    const htxt=()=>EDIT?'Rettemodus: trykk på ei rute for å byte mellom fylt og tom':'Trykk på ei rad for å gjere ho aktiv · dra sidelengs for å sjå heile rada';
+    const hint=h('p',{class:'whint'},htxt());
+    scroll.append(win,hint);
+    const dpr=Math.min(window.devicePixelRatio||1,8000/(G.m*RH));let first=true;
+    const idx=()=>{const t=G.n,r=Math.min(Math.max(P.row,1),t);return dir==='up'?t-r:r-1};
+    placeStrip=()=>{
+      cvs.width=Math.round(G.m*RH*dpr);cvs.height=Math.round(HS*dpr);cvs.style.width=G.m*RH+'px';cvs.style.height=HS+'px';
+      const x=cvs.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#f6f1f5';x.fillRect(0,0,G.m*RH,HS);const i0=idx();
+      for(let k=-3;k<=3;k++){const r=i0+k;if(r<0||r>=G.n)continue;const y=(k+3)*RH,row=G.rows[r];
+        for(let q=0;q<G.m;q++){const v=row[q];if(v===' ')continue;x.fillStyle='#fff';x.fillRect(q*RH,y,RH,RH);
+          if(v==='1'){x.fillStyle='#3b2f3c';const p=RH*.14;x.fillRect(q*RH+p,y+p,RH-2*p,RH-2*p)}
+          x.strokeStyle='#cfc6d1';x.lineWidth=1;x.strokeRect(q*RH+.5,y+.5,RH-1,RH-1)}}
+      x.strokeStyle='#8f8494';x.lineWidth=2;for(let q=G.m;q>=0;q-=10){x.beginPath();x.moveTo(q*RH,0);x.lineTo(q*RH,HS);x.stroke()}
+      if(dir==='up'){dA.style.top=(BT+RH)+'px';dA.style.height=(HS-BT-RH)+'px'}else{dA.style.top='0';dA.style.height=BT+'px'}
+      if(first){first=false;requestAnimationFrame(()=>{sc.scrollLeft=sc.scrollWidth})}
+    };
+    sc.addEventListener('click',e=>{const r0=cvs.getBoundingClientRect(),k=Math.round((e.clientY-r0.top-BT-RH/2)/RH),q=Math.floor((e.clientX-r0.left)/RH);
+      if(EDIT){const r=idx()+k;if(r<0||r>=G.n||q<0||q>=G.m)return;const s=G.rows[r],v=s[q]==='1'?'0':'1';G.rows[r]=s.slice(0,q)+v+s.slice(q+1);save();placeStrip();return}
+      if(!k)return;P.row=Math.min(G.n,Math.max(1,P.row+(dir==='up'?-k:k)));P.updated=Date.now();if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(10);save();upd(true)});
+  }else if(ch&&ch.image){
+    const simg=h('img',{src:ch.image,alt:'Diagram',draggable:false}),sc=h('div',{class:'winsc'},simg),dA=h('div',{class:'wdim'}),band=h('div',{class:'wband',style:'top:'+BT+'px;height:'+RH+'px'});
+    const zs=z=>{S.settings.sz=Math.min(2.5,Math.max(.5,+(SZ+z).toFixed(2)));save();render()};
+    const win=h('div',{class:'win',style:'height:'+HS+'px'},sc,dA,band,h('div',{class:'wz'},ch.grid?h('button',{class:'ib s',type:'button',style:'width:auto;padding:0 10px;font-size:12px',onclick:()=>{ch.photo=false;save();render()}},'Digital'):null,ibtn('minus',()=>zs(-.25),'s','Mindre'),ibtn('plus',()=>zs(.25),'s','Større')));
+    const hint=h('p',{class:'whint'},'Trykk på ei rad for å gjere ho aktiv · dra opp/ned for å rette inn mot streken');
+    scroll.append(win,hint);
+    let first=true,sK=1,baseY=0;
+    placeStrip=()=>{
+      const t=totalOf(P);win.style.display=hint.style.display=t?'':'none';
+      if(!t||!simg.naturalWidth)return;
+      const p=pos(),nat=simg.naturalHeight*p.c/100;sK=RH/nat;if(simg.naturalWidth*sK>12000)sK=12000/simg.naturalWidth;
+      simg.style.width=simg.naturalWidth*sK+'px';simg.style.height=simg.naturalHeight*sK+'px';
+      const rh=nat*sK;baseY=BT+(RH-rh)/2-p.top/100*simg.naturalHeight*sK;simg.style.transition='transform .18s';simg.style.transform='translateY('+baseY+'px)';
+      if(p.up){dA.style.top=(BT+RH)+'px';dA.style.height=(HS-BT-RH)+'px'}else{dA.style.top='0';dA.style.height=BT+'px'}
+      if(first){first=false;requestAnimationFrame(()=>{sc.scrollLeft=sc.scrollWidth})}
+    };
+    simg.addEventListener('load',placeStrip);
+    let st=null;
+    sc.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,drag:false,id:e.pointerId}});
+    sc.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+      if(!st.drag&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){st.drag=true;try{sc.setPointerCapture(st.id)}catch(_){}}
+      if(st.drag){simg.style.transition='none';simg.style.transform='translateY('+(baseY+dy)+'px)'}});
+    const end=e=>{if(!st)return;const s0=st,dy=e.clientY-s0.y,dx=e.clientX-s0.x;st=null;
+      const t=totalOf(P);if(!t)return;
+      if(s0.drag){const r=Math.min(Math.max(P.row,1),t);ch.anc=ch.anc||{};ch.anc[r]=Math.max(-8,Math.min(8,offAt(r)+dy/RH));save();placeStrip();return}
+      if(e.type==='pointerup'&&Math.abs(dx)<6&&Math.abs(dy)<6){const r0=win.getBoundingClientRect(),k=Math.round((e.clientY-r0.top-BT-RH/2)/RH);if(!k)return;
+        P.row=Math.min(t,Math.max(1,P.row+(pos().up?-k:k)));P.updated=Date.now();if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(10);save();upd(true)}};
+    sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',()=>{if(st&&st.drag)placeStrip();st=null});
+  }
+  const pi=ic('plus',36),pt=h('span',{},'Ferdig'),plus=h('button',{class:'plus',type:'button',onclick:()=>step(1),'aria-label':'Neste runde'},pi,pt);
+  const minus=h('button',{class:'minus',type:'button',onclick:()=>step(-1),'aria-label':'Førre runde'},ic('minus',32));
+  v.append(scroll,h('div',{class:'controls'},minus,plus));
+  function upd(sc){
+    const t=totalOf(P),rp=ch&&P.reps&&P.reps[ch.id];
+    num.textContent=P.row;sub.textContent=unit+(t?' av '+t:'')+(rp?' · gjentak '+(rp+1):'');
+    bar.style.width=t?Math.min(100,P.row/t*100)+'%':'0%';
+    const cur=lines[P.row-1],nxt=lines[P.row];
+    line.style.display=cur?'':'none';line.replaceChildren(cur?h('b',{},cur):'',nxt?h('small',{},'Neste: '+nxt):'');
+    const fin=t&&P.row>=t;pi.style.display=fin?'none':'';pt.style.display=fin?'':'none';
+    if(ev)ev.textContent=P.extra||0;
+    place(sc);placeStrip();
+  }
+  function atEnd(){
+    sheet((bx,close)=>{
+      bx.append(grab(),shead('Diagrammet er ferdig',close),
+        h('div',{class:'btnrow tight'},btn('Gjenta diagrammet',()=>{close();P.reps=P.reps||{};P.reps[ch.id]=(P.reps[ch.id]||0)+1;P.row=1;P.updated=Date.now();save();upd(true)},'primary')),
+        ...cs.filter(c=>c.id!==ch.id).map(c=>h('div',{class:'btnrow tight'},btn('Gå til «'+c.name+'»',()=>{close();setChart(P,c.id)}))),
+        h('div',{class:'btnrow tight'},btn('Heile prosjektet er ferdig',()=>{close();finishProject(P)})));
+    });
+  }
+  function step(d){
+    const t=totalOf(P);
+    if(d>0&&t&&P.row>=t){if(ch)atEnd();else finishProject(P);return}
+    P.row=Math.max(1,P.row+d);P.updated=Date.now();
+    if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(12);
+    save();upd(true);
+  }
+  function jump(){
+    sheet((bx,close)=>{
+      const i=h('input',{inputMode:'numeric',value:P.row});
+      bx.classList.add('small');
+      bx.append(h('label',{class:'fld'},h('span',{},'Hopp til '+unit.toLowerCase()),i),h('div',{class:'btnrow'},btn('Avbryt',close),btn('Gå',()=>{const n=parseInt(i.value);if(n>0){P.row=n;P.updated=Date.now();save();upd(true)}close()},'primary')));
+      setTimeout(()=>{i.focus();i.select()},60);
+    });
+  }
+  upd(false);
+  return v;
+}
+
+/* ----- Strikket (oversikt) ----- */
+function vDone(){
+  const v=h('div',{class:'view'});
+  v.append(head('Strikka',ibtn('plus',newProject,'ac','Nytt prosjekt')));
+  const fin=S.projects.filter(isDone).length,run=S.projects.length-fin,rows=S.projects.reduce((a,P)=>a+knitted(P),0);
+  v.append(h('div',{class:'stats'},h('div',{class:'stat'},h('b',{},fin),h('span',{},'Ferdige')),h('div',{class:'stat'},h('b',{},run),h('span',{},'Held på')),h('div',{class:'stat'},h('b',{},rows),h('span',{},'Talt totalt'))));
+  if(!S.projects.length){v.append(empty('Ingenting her enno','Når du startar og fullfører prosjekt, samlar dei seg her.',[btn('Ny strikking',newProject,'primary')]));return v}
+  const chips=h('div',{class:'chips'}),list=h('div',{});
+  const fill=()=>{
+    chips.replaceChildren();[['all','Alle'],...S.settings.statuses.map(s=>[s.id,s.label])].forEach(([k,l])=>chips.append(h('button',{class:'chip'+(pf===k?' on':''),type:'button',onclick:()=>{pf=k;fill()}},l)));
+    list.replaceChildren();
+    const order=S.settings.statuses.map(s=>s.id);
+    S.projects.filter(P=>pf==='all'||P.status===pf).sort((a,b)=>(order.indexOf(a.status)-order.indexOf(b.status))||((b.finished||'').localeCompare(a.finished||''))||(b.updated-a.updated)).forEach(P=>{
+      const t=totalOf(P),dn=isDone(P),stars=P.rating?'★'.repeat(P.rating):'';
+      list.append(h('button',{class:'item',type:'button',onclick:()=>openProject(P.id)},thumb(projImg(P),P.title),
+        h('div',{class:'tx'},h('b',{},P.title),h('small',{},[dn&&P.finished?'Ferdig '+fmtDate(P.finished):P.started?'Starta '+fmtDate(P.started):'',stars].filter(Boolean).join(' · ')),
+          !dn&&t?h('div',{class:'mini'},h('i',{style:'width:'+Math.min(100,P.row/t*100)+'%'})):null),
+        h('span',{class:'pill'},stOf(P.status).label)));
+    });
+  };
+  fill();v.append(chips,list);return v;
+}
+function openProject(id){
+  const P=S.projects.find(x=>x.id===id);if(!P)return;
+  sheet((box,close)=>{
+    let rating=P.rating||0;const photos=[...(P.photos||[])];
+    const title=h('input',{value:P.title}),status=sel(S.settings.statuses.map(s=>[s.id,s.label]),P.status);
+    const started=h('input',{type:'date',value:P.started||''}),finished=h('input',{type:'date',value:P.finished||''});
+    const row=h('input',{inputMode:'numeric',value:P.row}),pat=patOf(P);
+    const total=h('input',{inputMode:'numeric',value:P.total||'',placeholder:String(totalOf(P)||'Ukjend')});
+    const notes=h('textarea',{rows:3,value:P.notes||'',placeholder:'Garn, justeringar, kven ho er til…'});
+    const stars=h('div',{class:'stars'});
+    const drawStars=()=>{stars.replaceChildren();for(let i=1;i<=5;i++)stars.append(h('button',{type:'button',class:i<=rating?'on':'','aria-label':i+' stjerner',onclick:()=>{rating=rating===i?0:i;drawStars()}},'★'))};
+    drawStars();
+    box.append(grab(),shead('Prosjekt',close),
+      h('label',{class:'fld'},h('span',{},'Namn'),title),h('label',{class:'fld'},h('span',{},'Status'),status),
+      photoPicker(photos,'Bilete'),
+      h('label',{class:'fld'},h('span',{},'Starta'),started),h('label',{class:'fld'},h('span',{},'Ferdig'),finished),
+      h('label',{class:'fld'},h('span',{},'Noverande '+(S.settings.unit||'runde').toLowerCase()),row),
+      h('label',{class:'fld'},h('span',{},'Tal på rundar til saman'),total),
+      h('div',{class:'fld'},h('span',{},'Vurdering'),stars),
+      h('label',{class:'fld'},h('span',{},'Notat'),notes),
+      h('div',{class:'btnrow'},btn('Lagre',()=>{
+        P.title=title.value.trim()||P.title;P.status=status.value;P.started=started.value;P.finished=finished.value;
+        P.row=Math.max(1,parseInt(row.value)||1);P.total=parseInt(total.value)||'';P.rating=rating;P.notes=notes.value;P.photos=photos;
+        if(stOf(P.status).done&&!P.finished)P.finished=today();
+        P.updated=Date.now();save();close();render();
+      },'primary')),
+      h('div',{class:'btnrow tight'},
+        btn('Opne i teljaren',()=>{if(isDone(P)){P.status=firstActive().id;P.finished=''}S.activeId=P.id;save();close();tab='counter';render()}),
+        btn('Slett',async()=>{if(await ask('Slette «'+P.title+'»?')){S.projects=S.projects.filter(x=>x!==P);if(S.activeId===P.id)S.activeId=null;save();close();render()}},'danger')));
+  });
+}
+
+/* ----- Rekn ut: jamn auke/felling ----- */
+const CALC={n:'',t:'',d:'',src:'t',flat:false};
+function gaps(total,k,flat){
+  const g=[];let prev=0;
+  if(!flat){for(let i=0;i<k;i++){const p=Math.round((i+1)*total/k);g.push(p-prev);prev=p}return g}
+  for(let i=0;i<k;i++){const p=Math.round((i+.5)*total/k);g.push(p-prev);prev=p}g.push(total-prev);return g;
+}
+function seqText(g,k,verb,flat){
+  const head=flat?g.slice(0,k):g,tail=flat?g[k]:0;
+  let p=k;for(let q2=1;q2<=k;q2++){if(k%q2)continue;let ok=true;for(let i=0;i<k;i++)if(head[i]!==head[i%q2]){ok=false;break}if(ok){p=q2;break}}
+  const unit=a=>a.map(x=>(x>0?'strikk '+x+', ':'')+verb).join(', ');
+  let txt;
+  if(p<k)txt='('+unit(head.slice(0,p))+') × '+(k/p);
+  else{const parts=[];let i=0;while(i<k){let j=i;while(j<k&&head[j]===head[i])j++;const r=j-i;parts.push(r>1?'('+unit([head[i]])+') × '+r:unit([head[i]]));i=j}txt=parts.join(', ')}
+  if(flat&&tail>0)txt+=', strikk '+tail;
+  return txt.charAt(0).toUpperCase()+txt.slice(1)+'.';
+}
+function calcResult(){
+  const n=parseInt(CALC.n),d=parseInt(CALC.d);
+  if(!(n>0))return{msg:'Fyll inn kor mange maskar du har no.'};
+  if(!d)return{msg:CALC.t!==''||CALC.d!==''?'Ingen endring – måltalet er likt som no.':'Fyll inn måltal eller kor mange du vil auke/felle.'};
+  const k=Math.abs(d),inc=d>0;
+  if(inc&&k>n)return{msg:'Maks '+n+' aukingar jamt fordelte (ein per maske).'};
+  if(!inc&&k>Math.floor(n/2))return{msg:'Maks '+Math.floor(n/2)+' fellingar jamt fordelte (kvar felling tek to maskar).'};
+  const plain=inc?n:n-2*k,g=gaps(plain,k,CALC.flat),verb=inc?'auk 1':'strikk 2 saman';
+  return{k,inc,n,to:n+d,text:seqText(g,k,verb,CALC.flat),g,plain};
+}
+function vCalc(){
+  const v=h('div',{class:'view'});
+  v.append(head('Rekn ut'));
+  const nIn=h('input',{inputMode:'numeric',placeholder:'T.d. 96',value:CALC.n}),tIn=h('input',{inputMode:'numeric',placeholder:'T.d. 108',value:CALC.t}),dIn=h('input',{inputMode:'numeric',placeholder:'+12 / −12',value:CALC.d});
+  const out=h('div',{});
+  const clean=s=>s.replace(/[−–]/g,'-').replace(/[^0-9+-]/g,'');
+  const upd=()=>{
+    out.replaceChildren();const r=calcResult();
+    if(r.msg){out.append(h('p',{class:'hint'},r.msg));return}
+    const dots=h('div',{class:'dots'});
+    if(r.n<=200){r.g.forEach((x,i)=>{for(let a=0;a<x;a++)dots.append(h('i'));if(i<r.k)for(let a=0;a<(r.inc?1:2);a++)dots.append(h('i',{class:'m'}))})}
+    out.append(h('div',{class:'calc'},h('small',{},(r.inc?'Auk ':'Fell ')+r.k+' maskar jamt – '+r.n+' → '+r.to+' maskar'),h('div',{class:'big'},r.text),r.n<=200?dots:null,
+      h('div',{class:'btnrow tight'},btn('Kopier',()=>{const done=()=>toast('Kopiert');try{navigator.clipboard.writeText(r.text).then(done,()=>toast('Kunne ikkje kopiere'))}catch(e){toast('Kunne ikkje kopiere')}}))));
+  };
+  nIn.addEventListener('input',()=>{CALC.n=clean(nIn.value);const n=parseInt(CALC.n);if(CALC.src==='t'&&CALC.t!==''&&n>0){CALC.d=String(parseInt(CALC.t)-n);dIn.value=CALC.d}else if(CALC.d!==''&&n>0){CALC.t=String(n+parseInt(CALC.d));tIn.value=CALC.t}upd()});
+  tIn.addEventListener('input',()=>{CALC.t=clean(tIn.value);CALC.src='t';const n=parseInt(CALC.n),tt=parseInt(CALC.t);if(n>0&&!isNaN(tt)){CALC.d=String(tt-n);dIn.value=CALC.d}else{CALC.d='';dIn.value=''}upd()});
+  dIn.addEventListener('input',()=>{CALC.d=clean(dIn.value);CALC.src='d';const n=parseInt(CALC.n),dd=parseInt(CALC.d);if(n>0&&!isNaN(dd)){CALC.t=String(n+dd);tIn.value=CALC.t}else{CALC.t='';tIn.value=''}upd()});
+  v.append(h('p',{class:'hint'},'Fordeler auking eller felling jamt utover ei omgang. Skriv inn maskane du har og anten måltal eller endring.'),
+    h('div',{class:'three'},h('label',{class:'fld'},h('span',{},'Maskar no'),nIn),h('label',{class:'fld'},h('span',{},'Måltal'),tIn),h('label',{class:'fld'},h('span',{},'Endring'),dIn)),
+    h('div',{class:'fld'},h('span',{},'Du strikkar'),seg([['r','I runde'],['f','Fram og tilbake']],CALC.flat?'f':'r',k=>{CALC.flat=k==='f';upd()})),
+    out);
+  upd();return v;
+}
+
+/* ----- Innstillinger ----- */
+const move=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+const sec=(t,...k)=>h('div',{class:'sec'},h('h3',{},t),k);
+const row=(l,c)=>h('div',{class:'srow'},h('span',{},l),c);
+function pickImport(){const f=h('input',{type:'file',accept:'.json,.html,.htm,application/json,text/html',hidden:true,onchange:e=>{if(e.target.files[0])importFile(e.target.files[0])}});document.body.append(f);f.click();setTimeout(()=>f.remove(),60000)}
+function openShare(){
+  sheet((box,close)=>{
+    let all=false;
+    box.append(grab(),shead('Del appen',close),
+      h('p',{class:'hint'},'Du sender ei komplett app-fil. Mottakaren opnar ho i nettlesaren og får appen med innhaldet ditt. Ingen server er involvert.'),
+      h('div',{class:'srow col'},seg([['pat','Oppskrifter og oppsett'],['all','Alt, òg prosjekt']],'pat',k=>{all=k==='all'})),
+      h('div',{class:'btnrow'},btn('Del som fil',async()=>{close();await sendApp(buildSeed({projects:all}),all?'alt':'oppskrifter')},'primary')),h('div',{class:'btnrow tight'},btn('Del som tekst',()=>{close();textShare(buildSeed({projects:all}))})));
+  });
+}
+async function switchProfile(id){
+  clearTimeout(saveTimer);await saveNow();META.cur=id;await Store.set('meta',META);
+  const d=await Store.get(skey(id));S=d?migrate(d):DEF();tab='patterns';cat='';q='';render();
+}
+function newProfile(){
+  sheet((box,close)=>{
+    const n=h('input',{placeholder:'T.d. Kari'});box.classList.add('small');
+    box.append(h('label',{class:'fld'},h('span',{},'Namn på ny brukar'),n),h('div',{class:'btnrow'},btn('Avbryt',close),btn('Lag brukar',async()=>{
+      const name=n.value.trim();if(!name){n.focus();return}
+      close();clearTimeout(saveTimer);await saveNow();
+      const id=uid(),f=DEF();f.settings=JSON.parse(JSON.stringify(S.settings));
+      META.profiles.push({id,name});META.cur=id;S=f;await Store.set('meta',META);await saveNow();tab='patterns';render();toast('Brukaren «'+name+'» er laga');
+    },'primary')));
+    setTimeout(()=>n.focus(),60);
+  });
+}
+async function delProfile(id){
+  const u=META.profiles.find(x=>x.id===id);if(!u||META.profiles.length<2)return;
+  if(!await ask('Slette brukaren «'+u.name+'» med alle oppskrifter og prosjekt?'))return;
+  clearTimeout(saveTimer);META.profiles=META.profiles.filter(x=>x.id!==id);await Store.set(skey(id),null);
+  if(META.cur===id){META.cur=META.profiles[0].id;const d=await Store.get(skey(META.cur));S=d?migrate(d):DEF()}
+  await Store.set('meta',META);render();
+}
+function userSec(){
+  const sc=sec('Brukar',h('p',{},'Lokale brukarar på denne eininga. Kvar brukar har eigne oppskrifter og prosjekt. Ikkje passordbeskytta.'));
+  META.profiles.forEach(u=>{
+    const cur=u.id===META.cur;
+    sc.append(h('div',{class:'srow'},
+      cur?h('input',{class:'inl',style:'text-align:left;max-width:50%',value:u.name,onchange:e=>{u.name=e.target.value.trim()||u.name;Store.set('meta',META);render()}}):h('span',{},u.name),
+      h('span',{class:'frow'},cur?h('span',{class:'pill'},'Aktiv'):btn('Byt til',()=>switchProfile(u.id)),META.profiles.length>1?ibtn('trash',()=>delProfile(u.id),'s','Slett brukar'):null)));
+  });
+  sc.append(h('div',{class:'srow'},btn('Ny brukar',newProfile)));
+  return sc;
+}
+function openChangelog(){
+  sheet((box,close)=>{
+    box.append(grab(),shead('Endringslogg',close),CHANGELOG.map(([v,d,tx])=>h('div',{class:'srow col',style:'border-top:0;padding:8px 0'},h('div',{},h('b',{},'Versjon '+v),' ',h('small',{style:'color:var(--mut)'},fmtDate(d))),h('div',{style:'color:var(--mut);font-size:14px'},tx))));
+  });
+}
+function textShare(seed){
+  sheet((box,close)=>{
+    const ta=h('textarea',{rows:6,readOnly:true,value:JSON.stringify(seed)});
+    box.append(grab(),shead('Del som tekst',close),h('p',{class:'hint'},'Kopier teksten og send han i ei melding eller e-post. Mottakaren limer han inn under Oppsett → «Lim inn frå tekst». Med mange bilete blir teksten lang.'),ta,
+      h('div',{class:'btnrow'},btn('Kopier',async()=>{try{await navigator.clipboard.writeText(ta.value);toast('Kopiert')}catch(e){ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}toast(ok?'Kopiert':'Teksten er markert – vel «Kopier»')}},'primary')));
+  });
+}
+function pasteImport(){
+  sheet((box,close)=>{
+    const ta=h('textarea',{rows:6,placeholder:'Lim inn teksten her'});
+    box.append(grab(),shead('Lim inn frå tekst',close),ta,h('div',{class:'btnrow'},btn('Importer',()=>{
+      try{const n=mergeSeed(JSON.parse(ta.value.trim()));if(!n)throw 0;save();close();tab='patterns';render();toast(n+' element importerte')}catch(e){toast('Kunne ikkje lese teksten')}
+    },'primary')));
+  });
+}
+function openInstall(){
+  sheet((box,close)=>{
+    box.append(grab(),shead('Bruk som app',close),
+      location.protocol==='file:'?h('div',{class:'ana'},'Du har opna fila direkte frå eininga. For å leggje appen på heimskjermen må fila liggje på ei nettadresse (https).'):null,
+      h('div',{class:'sub'},'iPhone (Safari)'),
+      h('ol',{class:'steps'},h('li',{},'Opne nettadressa til appen i Safari.'),h('li',{},'Trykk på Del-knappen.'),h('li',{},'Vel «Legg til på Heimskjerm».'),h('li',{},'Opne appen frå ikonet.')),
+      h('div',{class:'sub'},'Android (Chrome)'),
+      h('ol',{class:'steps'},h('li',{},'Opne nettadressa i Chrome.'),h('li',{},'Trykk på menyen ⋮ og vel «Installer app» eller «Legg til på startskjermen».')),
+      h('p',{class:'hint'},'Merk: Appen på iPhone-heimskjermen har eiga lagring, skild frå Safari. Lag ei tryggingskopi (Oppsett → Eksporter) og importer ho i appen etter at du har lagt han til.'));
+  });
+}
+function setupPwa(){
+  try{
+    const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+    x.fillStyle=S.settings.accent;x.fillRect(0,0,180,180);x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';
+    x.beginPath();x.arc(90,90,52,0,7);x.stroke();x.beginPath();x.moveTo(44,70);x.quadraticCurveTo(90,105,136,70);x.moveTo(40,100);x.quadraticCurveTo(90,135,140,100);x.moveTo(70,42);x.quadraticCurveTo(62,95,95,138);x.stroke();
+    const url=c.toDataURL('image/png'),link=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};
+    link('apple-touch-icon',url);link('icon',url);
+    const man={name:S.settings.appName,short_name:S.settings.appName,display:'standalone',background_color:'#fdf8f6',theme_color:'#fdf8f6',start_url:location.href.split('#')[0],icons:[{src:url,sizes:'180x180',type:'image/png'}]};
+    link('manifest',URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})));
+    const m=document.createElement('meta');m.name='apple-mobile-web-app-title';m.content=S.settings.appName;document.head.append(m);
+  }catch(e){}
+}
+
+function vSettings(){
+  const v=h('div',{class:'view'}),s=S.settings;
+  v.append(head('Oppsett'));
+  v.append(userSec());
+  const sws=h('div',{class:'sws'},['#e8a0b0','#a9cfb4','#a3c4e8','#c3b1e6','#f5bf9a','#efd98f'].map(c=>h('button',{class:'sw'+(s.accent.toLowerCase()===c?' on':''),type:'button',style:'background:'+c,'aria-label':c,onclick:()=>{s.accent=c;save();render()}})),
+    h('input',{type:'color',value:s.accent,onchange:e=>{s.accent=e.target.value;save();render()}}));
+  v.append(sec('Utsjånad',
+    row('Namn',h('input',{class:'inl',value:s.appName,onchange:e=>{s.appName=e.target.value.trim()||'Spøte mitt';save();applyTheme()}})),
+    row('Tema',seg([['auto','Auto'],['light','Lys'],['dark','Mørk']],s.theme,k=>{s.theme=k;save();applyTheme()})),
+    h('div',{class:'srow col'},h('span',{},'Aksentfarge'),sws)));
+  v.append(sec('Teljar',
+    row('Namn på eining',h('input',{class:'inl',value:s.unit,onchange:e=>{s.unit=e.target.value.trim()||'Runde';save()}})),
+    row('Les diagram',seg([['up','Nedanfrå'],['down','Ovanfrå']],s.dir,k=>{s.dir=k;save()})),
+    row('Vibrasjon',tg(s.haptics,x=>{s.haptics=x;save()})),
+    row('Hald skjermen på',tg(s.wake,x=>{s.wake=x;save()})),
+    row('Ekstra teljar',tg(s.extra,x=>{s.extra=x;save();render()})),
+    s.extra?row('Namn på ekstra teljar',h('input',{class:'inl',value:s.extraLabel,onchange:e=>{s.extraLabel=e.target.value.trim()||'Teljar';save()}})):null));
+  const fl=sec('Felt på oppskrifter',h('p',{},'Bestem sjølv kva opplysningar ei oppskrift skal ha.'));
+  s.fields.forEach((f,i)=>fl.append(h('div',{class:'fitem'},
+    h('div',{class:'frow'},h('input',{value:f.label,onchange:e=>{f.label=e.target.value.trim()||'Felt';save()}}),ibtn('trash',()=>{s.fields.splice(i,1);save();render()},'s','Slett felt')),
+    h('div',{class:'frow'},sel([['text','Tekst'],['longtext','Lang tekst'],['number','Tal'],['date','Dato']],f.type,k=>{f.type=k;save()}),
+      h('span',{class:'chk'},tg(f.card,x=>{f.card=x;save()}),'På kort'),
+      ibtn('up',()=>{move(s.fields,i,-1);save();render()},'s','Opp'),ibtn('down',()=>{move(s.fields,i,1);save();render()},'s','Ned')))));
+  fl.append(h('div',{class:'srow'},btn('Legg til felt',()=>{s.fields.push({id:uid(),label:'Nytt felt',type:'text',card:false});save();render()})));
+  v.append(fl);
+  const sl=sec('Statusar for prosjekt',h('p',{},'Første status utan «ferdig» blir brukt for nye prosjekt.'));
+  s.statuses.forEach((st,i)=>sl.append(h('div',{class:'fitem'},
+    h('div',{class:'frow'},h('input',{value:st.label,onchange:e=>{st.label=e.target.value.trim()||'Status';save()}}),
+      ibtn('trash',()=>{
+        const n=S.projects.filter(P=>P.status===st.id).length;
+        if(s.statuses.length<2)return toast('Du må ha minst éin status');
+        if(n)return toast('Brukt av '+n+' prosjekt');
+        s.statuses.splice(i,1);save();render();
+      },'s','Slett status')),
+    h('div',{class:'frow'},h('span',{class:'chk'},tg(st.done,x=>{st.done=x;save()}),'Tel som ferdig'),h('span',{class:'sp'}),
+      ibtn('up',()=>{move(s.statuses,i,-1);save();render()},'s','Opp'),ibtn('down',()=>{move(s.statuses,i,1);save();render()},'s','Ned')))));
+  sl.append(h('div',{class:'srow'},btn('Legg til status',()=>{s.statuses.push({id:uid(),label:'Ny status',done:false});save();render()})));
+  v.append(sl);
+  const cl=sec('Kategorier'),tags=h('div',{class:'tags'}),ci=h('input',{placeholder:'Ny kategori',onkeydown:e=>{if(e.key==='Enter')addC()}});
+  const addC=()=>{const t=ci.value.trim();if(t&&!s.categories.includes(t)){s.categories.push(t);save();render()}};
+  s.categories.forEach((c,i)=>tags.append(h('span',{class:'tag'},c,h('button',{type:'button','aria-label':'Fjern',onclick:()=>{s.categories.splice(i,1);save();render()}},ic('x',16)))));
+  cl.append(tags,h('div',{class:'addrow'},ci,btn('Legg til',addC)));
+  v.append(cl);
+  v.append(sec('Data og deling',
+    h('div',{class:'srow'},btn('Del appen med nokon',openShare,'primary')),
+    h('div',{class:'srow'},btn('Bruk som app på heimskjermen',openInstall)),
+    h('div',{class:'srow'},btn('Eksporter tryggingskopi',()=>sendFile(slug(s.appName)+'-backup-'+today()+'.json','application/json',JSON.stringify(Object.assign(buildSeed({projects:true}),{exported:today()})),s.appName)),btn('Importer',pickImport)),
+    h('div',{class:'srow'},btn('Lim inn frå tekst',pasteImport)),
+    h('div',{class:'srow'},btn('Slett alle data for brukaren',async()=>{if(await ask('Slette alt – oppskrifter, prosjekt og oppsett? Dette kan ikkje angrast.','Slett alt')){S=DEF();save();tab='patterns';render()}},'danger'))));
+  v.append(sec('Om appen',h('div',{class:'srow'},h('span',{},'Versjon'),h('b',{},VERSION+' · '+fmtDate(BUILD))),h('div',{class:'srow'},btn('Sjå endringslogg',openChangelog))));
+  return v;
+}
+
+window.addEventListener('error',e=>{try{toast('Feil: '+(e.message||'ukjend')+' (v'+VERSION+')')}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{toast('Feil: '+((e.reason&&e.reason.message)||e.reason||'ukjend')+' (v'+VERSION+')')}catch(_){}});
+/* ---------- oppstart ---------- */
+(async()=>{
+  await Store.init();
+  const m=await Store.get('meta');if(m&&Array.isArray(m.profiles)&&m.profiles.length)META=m;
+  let d=await Store.get(skey(META.cur));if(!d&&!m)d=await Store.get('state');
+  S=d?migrate(d):DEF();
+  let note='';
+  if(SEED&&SEED.id&&Array.isArray(SEED.patterns)&&!S.imported.includes(SEED.id)){
+    const n=mergeSeed(SEED);S.imported.push(SEED.id);tab='patterns';if(n)note=n+' element lagt til frå delt app';
+  }
+  await Store.set('meta',META);await saveNow();render();
+  if(note)toast(note);
+  setupPwa();
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+})();
+})();
+</script>
 </body>
 </html>

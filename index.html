@@ -2,12 +2,12 @@
 <html lang="nn" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-version" content="1.4.0">
+<meta name="app-version" content="2.0.0">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Spøte mitt</title>
 <style>
@@ -16,6 +16,9 @@
 :root[data-theme=dark]{--bg:#1d1a21;--sf:#27232c;--ink:#efe9f1;--mut:#9b92a3;--ln:#38323e;--ad:color-mix(in srgb,var(--accent) 75%,#fff);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input,select{touch-action:manipulation}
+.view,.sheet{overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
@@ -89,8 +92,8 @@ input.inl{width:auto;max-width:55%;text-align:right;border:0;background:none;pad
 /* counter */
 .cview{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
 .cscroll{flex:1;overflow-y:auto;min-height:0;padding-bottom:10px}
-.cnum{display:block;width:100%;border:0;background:none;font:500 96px/1 ui-serif,Georgia,serif;text-align:center;font-variant-numeric:tabular-nums;padding:6px 0 0}
-.cunit{text-align:center;color:var(--mut);margin-bottom:14px}
+.cnum{display:block;width:100%;border:0;background:none;font:500 60px/1 ui-serif,Georgia,serif;text-align:center;font-variant-numeric:tabular-nums;padding:6px 0 0}
+.cunit{text-align:center;color:var(--mut);margin-bottom:10px;font-size:14px}
 .bar{height:4px;background:var(--ln);border-radius:4px;overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
 .cline{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
@@ -192,6 +195,27 @@ body{background-image:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var
 .cview .chips{margin-bottom:6px}
 details.full{padding:10px 12px}
 details.full .zoom{margin-top:10px}
+.cropw{position:relative;margin-bottom:12px;touch-action:none;user-select:none;-webkit-user-select:none}
+.cropw canvas.scan{margin:0;border-radius:6px}
+.hd{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #c2185b;background:rgba(255,255,255,.45);touch-action:none;z-index:2}
+.loupe{position:absolute;top:8px;left:50%;margin-left:-55px;width:110px;height:110px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.3);display:none;z-index:3;pointer-events:none;background:#fff}
+.hd.t{border-color:#1565c0}
+.key{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.win{position:relative;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:#fff}
+.winsc{height:100%;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:pointer}
+.winsc img{display:block;max-width:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.wband{position:absolute;left:0;right:0;border-top:3px solid var(--ad);border-bottom:3px solid var(--ad);background:color-mix(in srgb,var(--accent) 22%,transparent);pointer-events:none;box-sizing:content-box;margin-top:-3px}
+.wdim{position:absolute;left:0;right:0;background:rgba(255,255,255,.45);pointer-events:none}
+.wz{position:absolute;right:8px;top:8px;display:flex;gap:6px}
+.wz .ib{background:rgba(255,255,255,.9);color:#4a4350;border-color:#e6dfe6}
+.whint{font-size:12px;color:var(--mut);text-align:center;margin:8px 0 0}
+.hl{position:absolute;left:0;right:0;height:44px;margin-top:-22px;touch-action:none;z-index:2;cursor:ns-resize}
+.hl::before{content:'';position:absolute;left:0;right:0;top:20px;height:4px;background:#c2185b;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.hl::after{content:'';position:absolute;right:6px;top:4px;width:36px;height:36px;border-radius:50%;border:3px solid #c2185b;background:rgba(255,255,255,.7);box-sizing:border-box}
+.hl.t::before{background:#1565c0}.hl.t::after{border-color:#1565c0}
+.winsc canvas{display:block}
+.gprev{display:block;width:100%;image-rendering:pixelated;border:1px solid var(--ln);border-radius:12px;background:#fff;margin:8px 0}
+.wz .ib.on{background:var(--ad);color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:40;max-width:90vw;text-align:center;animation:fade .2s;transition:opacity .35s}
 .toast.out{opacity:0}
 </style>
@@ -206,8 +230,16 @@ details.full .zoom{margin-top:10px}
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const SEED=(()=>{try{return JSON.parse(document.getElementById('seed').textContent)}catch(e){return null}})();
 const KEY='strikkeboka.v1';
-const VERSION='1.4.0',BUILD='2026-12-12';
+const VERSION='2.0.0',BUILD='2026-12-12';
 const CHANGELOG=[
+ ['2.0.0','2026-12-12','Ny automatisk digitalisering: appen finn dei fylte rutene i fotoet, reknar ut rutenettet (også på skeive og bøygde ark) og lagar digitalt diagram direkte. Eksport av diagram som fil.'],
+ ['1.9.1','2026-12-12','Ferdig digitaliserte diagram kan importerast som fil.'],
+ ['1.9.0','2026-12-12','Digital versjon: skanninga les av rutene og lagar eit reint, digitalt diagram som teljaren viser rad for rad. Du kan rette ruter som er lesne feil og byte mellom digital og foto.'],
+ ['1.8.1','2026-12-12','Mindre minnebruk ved skanning (for iPhone), sida kan ikkje lenger zoomast eller gli sidelengs ved eit uhell, og feil blir viste på skjermen.'],
+ ['1.8.0','2026-12-12','Automatisk oppretting: appen finn strekane i rutenettet og gjer dei vassrette, finn topp og botn og tel radene.'],
+ ['1.7.0','2026-12-12','Enklare teljar: eitt diagramvindauge med aktiv rad i midten og tre rader over og under. Trykk på ei rad for å gjere ho aktiv, dra opp/ned for å rette inn mot streken.'],
+ ['1.6.0','2026-12-12','Ny skanning: merk øvste og nedste rad med to liner, så blir diagrammet retta opp – også diagram med skrå kantar (erme). Zoom på rada i teljaren, finjuster markøren, og trykk i heile diagrammet for å flytte.'],
+ ['1.5.0','2026-12-12','Betre skanning: dra dei fire hjørna til kanten av rutenettet, så blir diagrammet retta opp. Sikrare teljing av rader og ruter, også i store diagram.'],
  ['1.4.0','2026-12-12','Fleire diagram per oppskrift (bol, erme, storleikar). Teljaren viser rada du er på, forstørra, og flyttar seg for kvar runde. Gjenta diagram eller gå vidare til neste.'],
  ['1.3.1','2026-12-12','Lyst tema er standard.'],
  ['1.3.0','2026-12-12','Del og importer som tekst – verkar på iPhone utan nett og utan filnedlasting.'],
@@ -306,24 +338,447 @@ function enhance(c,mode){
   }
   x.putImageData(id,0,0);return c;
 }
-function scanSheet(file){
+/* ---------- automatisk oppretting av rutenett ---------- */
+const free=c=>{try{if(c&&c.getContext){c.width=0;c.height=0}}catch(e){}};
+function grayOf(c,maxW){
+  const s=Math.min(1,maxW/c.width),w=Math.max(8,Math.round(c.width*s)),hh=Math.max(8,Math.round(c.height*s)),o=document.createElement('canvas');o.width=w;o.height=hh;
+  const x=o.getContext('2d');x.drawImage(c,0,0,w,hh);const d=x.getImageData(0,0,w,hh).data,g=new Float32Array(w*hh);
+  for(let i=0;i<w*hh;i++)g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;
+  free(o);return{w,h:hh,g};
+}
+function coarseAngle(G){
+  const{w,h:hh,g}=G,NB=160,hist=new Float64Array(NB);
+  for(let y=1;y<hh-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gx=g[i+1]-g[i-1],gy=g[i+w]-g[i-w],m=gx*gx+gy*gy;if(m<400)continue;
+    let a=Math.atan2(gy,gx)*180/Math.PI;if(a<0)a+=180;let dv;
+    if(a>=70&&a<110)dv=a-90;else if(a<20)dv=a;else if(a>=160)dv=a-180;else continue;
+    const b=Math.floor((dv+20)*4);if(b>=0&&b<NB)hist[b]+=m}
+  let best=80,bv=-1;for(let b=2;b<NB-2;b++){const v=hist[b-2]+hist[b-1]+hist[b]+hist[b+1]+hist[b+2];if(v>bv){bv=v;best=b}}
+  return((best+.5)/4-20)*Math.PI/180;
+}
+function rotBy(c,ang){
+  const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);
+  x.translate(o.width/2,o.height/2);x.rotate(ang);x.drawImage(c,-c.width/2,-c.height/2);return o;
+}
+function solve4(A,b){
+  const n=4,M=A.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;if(Math.abs(M[p][i])<1e-12)return null;[M[i],M[p]]=[M[p],M[i]];
+    for(let r=0;r<n;r++){if(r===i)continue;const f=M[r][i]/M[i][i];for(let k=i;k<=n;k++)M[r][k]-=f*M[i][k]}}
+  return M.map((r,i)=>r[n]/r[i]);
+}
+/* Hallinga på dei vassrette strekane som funksjon av posisjon: s = a + bY + cX + eXY */
+function slopeFit(G){
+  const{w,h:hh,g}=G,BX=8,BY=10,A=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],b=[0,0,0,0];let tot=0;
+  for(let by=0;by<BY;by++)for(let bx=0;bx<BX;bx++){
+    let sa=0,sb=0;const x0=Math.max(1,Math.floor(bx*w/BX)),x1=Math.min(w-1,Math.floor((bx+1)*w/BX)),y0=Math.max(1,Math.floor(by*hh/BY)),y1=Math.min(hh-1,Math.floor((by+1)*hh/BY));
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*w+x,gx=g[i+1]-g[i-1],gy=g[i+w]-g[i-w];if(gy*gy<225||Math.abs(gy)<1.5*Math.abs(gx))continue;sa+=gx*gy;sb+=gy*gy}
+    if(sb<=0)continue;
+    const s=-sa/sb,X=((bx+.5)/BX)*2-1,Y=((by+.5)/BY)*2-1,f=[1,Y,X,X*Y];tot+=sb;
+    for(let i=0;i<4;i++){b[i]+=sb*f[i]*s;for(let j=0;j<4;j++)A[i][j]+=sb*f[i]*f[j]}
+  }
+  if(!tot)return null;for(let i=0;i<4;i++)A[i][i]+=tot*1e-4;
+  return solve4(A,b);
+}
+function dewarp(c,co){
+  const W=c.width,H=c.height,src=c.getContext('2d').getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=W;o.height=H;
+  const ox=o.getContext('2d'),id=ox.createImageData(W,H),od=id.data,[a,b,cc,e]=co,hw=W/2;
+  for(let x=0;x<W;x++){const X=(x-hw)/hw,p1=hw*(a*X+cc*X*X/2),p2=hw*(b*X+e*X*X/2);
+    for(let y=0;y<H;y++){const Y=y/(H-1)*2-1,fy=y+p1+p2*Y,q=(y*W+x)*4;od[q+3]=255;
+      if(fy<0||fy>H-1.001){od[q]=od[q+1]=od[q+2]=255;continue}
+      const iy=fy|0,ty=fy-iy,p=(iy*W+x)*4,p2i=p+W*4;
+      od[q]=src[p]*(1-ty)+src[p2i]*ty;od[q+1]=src[p+1]*(1-ty)+src[p2i+1]*ty;od[q+2]=src[p+2]*(1-ty)+src[p2i+2]*ty}}
+  ox.putImageData(id,0,0);return o;
+}
+function autoStraighten(c){
+  const th=coarseAngle(grayOf(c,700));if(Math.abs(th)>.002){const o=rotBy(c,-th);free(c);c=o}
+  for(let it=0;it<4;it++){const co=slopeFit(grayOf(c,900));if(!co)break;const o=dewarp(c,co);free(c);c=o;if(Math.abs(co[0])+Math.abs(co[1])+Math.abs(co[2])+Math.abs(co[3])<.002)break}
+  return c;
+}
+/* Finn kvar rutenettet ligg (topp, botn, venstre, høgre) som delar av biletet */
+function gridExtent(c,fr,sf){fr=fr||.35;sf=sf||.3;
+  const{w,h:hh,g}=grayOf(c,700),row=new Float32Array(hh),col=new Float32Array(w);
+  for(let y=1;y<hh-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gy=Math.abs(g[i+w]-g[i-w]),gx=Math.abs(g[i+1]-g[i-1]);if(gy>18&&gy>1.5*gx)row[y]+=1}
+  const run=(arr,n,win,frac)=>{const sm=new Float32Array(n);let acc=0;const cs=new Float64Array(n+1);for(let i=0;i<n;i++)cs[i+1]=cs[i]+arr[i];
+    for(let i=0;i<n;i++){const a=Math.max(0,i-win),b=Math.min(n,i+win+1);sm[i]=(cs[b]-cs[a])/(b-a)}
+    const so=[...sm].sort((p,q)=>p-q),thr=frac*so[Math.floor(n*.8)];let best=[0,n-1],bl=0,s=-1;
+    for(let i=0;i<=n;i++){const on=i<n&&sm[i]>thr;if(on&&s<0)s=i;if(!on&&s>=0){if(i-s>bl){bl=i-s;best=[s,i-1]}s=-1}}
+    return best};
+  let[t0,b0]=run(row,hh,Math.round(hh/50),fr);
+  const R=Math.round(hh/25),ins=[...row.subarray(t0,b0+1)].sort((p,q)=>p-q),thr=sf*(ins[Math.floor(ins.length*.85)]||1);
+  for(let y=Math.max(1,t0-R);y<=t0+R&&y<hh;y++)if(row[y]>thr){t0=y+1;break}
+  for(let y=Math.min(hh-2,b0+R);y>=b0-R&&y>0;y--)if(row[y]>thr){b0=y-1;break}
+  for(let y=t0;y<=b0;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gy=Math.abs(g[i+w]-g[i-w]);if(gy>18)col[x]+=1}
+  const[l0,r0]=run(col,w,Math.round(w/60),.12);
+  return{t:t0/hh,b:(b0+1)/hh,l:Math.max(0,l0/w-.02),r:Math.min(1,(r0+1)/w+.02)};
+}
+function rot90(c,dir){
+  const o=document.createElement('canvas');o.width=c.height;o.height=c.width;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);
+  x.translate(o.width/2,o.height/2);x.rotate(dir*Math.PI/2);x.drawImage(c,-c.width/2,-c.height/2);return o;
+}
+/* Les av rutene i eit oppretta diagram: ' ' utanfor, '0' tom, '1' fylt. rows[0] er øvste rad. */
+function digitize(c,N,M){
+  const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,cw=W/M,chh=H/N;
+  const lum=(x,y)=>{const i=((y|0)*W+(x|0))*4;return d[i]*.299+d[i+1]*.587+d[i+2]*.114};
+  const L=[],hl=[],vl=[];
+  for(let r=0;r<N;r++){L.push(new Float32Array(M));for(let q=0;q<M;q++){let s=0,k=0;
+    for(let y=(r+.3)*chh;y<=(r+.7)*chh;y+=1)for(let x=(q+.3)*cw;x<=(q+.7)*cw;x+=1){s+=lum(Math.min(W-1,x),Math.min(H-1,y));k++}L[r][q]=k?s/k:255}}
+  /* strek mellom ruter: mørkaste line i eit smalt band samanlikna med det lysaste */
+  for(let r=0;r<=N;r++){hl.push(new Uint8Array(M));for(let q=0;q<M;q++){let mn=255,mx=0;
+    for(let y=Math.max(0,r*chh-.22*chh);y<=Math.min(H-1,r*chh+.22*chh);y+=1){let s=0,k=0;for(let x=(q+.2)*cw;x<=(q+.8)*cw;x+=1){s+=lum(Math.min(W-1,x),y);k++}s/=k||1;if(s<mn)mn=s;if(s>mx)mx=s}
+    hl[r][q]=mx-mn>28?1:0}}
+  for(let r=0;r<N;r++){vl.push(new Uint8Array(M+1));for(let q=0;q<=M;q++){let mn=255,mx=0;
+    for(let x=Math.max(0,q*cw-.22*cw);x<=Math.min(W-1,q*cw+.22*cw);x+=1){let s=0,k=0;for(let y=(r+.2)*chh;y<=(r+.8)*chh;y+=1){s+=lum(x,Math.min(H-1,y));k++}s/=k||1;if(s<mn)mn=s;if(s>mx)mx=s}
+    vl[r][q]=mx-mn>28?1:0}}
+  const ins=[],vals=[],all=[];for(let r=0;r<N;r++)for(let q=0;q<M;q++)all.push(L[r][q]);all.sort((a,b)=>a-b);const dk=all[Math.floor(all.length*.9)]-70;
+  for(let r=0;r<N;r++){ins.push(new Uint8Array(M));for(let q=0;q<M;q++){const b=(r===0?1:hl[r][q])+(r===N-1?1:hl[r+1][q])+vl[r][q]+vl[r][q+1];if(b>=3||(b>=2&&L[r][q]<dk)){ins[r][q]=1}}
+    let a=-1,b=-1;for(let q=0;q<M;q++)if(ins[r][q]){if(a<0)a=q;b=q}
+    if(a>=0)for(let q=a;q<=b;q++){ins[r][q]=1;vals.push(L[r][q])}}
+  const hist=new Uint32Array(256);vals.forEach(v=>hist[Math.max(0,Math.min(255,v|0))]++);
+  let thr=otsu(hist,vals.length);const lo=vals.filter(v=>v<thr),hi=vals.filter(v=>v>=thr),mean=a=>a.reduce((p,q)=>p+q,0)/(a.length||1);
+  if(!lo.length||!hi.length||mean(hi)-mean(lo)<50)thr=-1;
+  const rows=[];for(let r=0;r<N;r++){let s='';for(let q=0;q<M;q++)s+=!ins[r][q]?' ':(L[r][q]<thr?'1':'0');rows.push(s)}
+  return{n:N,m:M,rows};
+}
+/* Legg eit jamt rutenett over biletet langs y: kjernen [y0,y1] har Nc ruter; utvid til kanten av biletet. */
+function lattice(c,y0,y1,Nc,k){
+  const H=c.height,W=c.width,pos=j=>{const V=j/Nc,den=1+k*V;return den<.25?NaN:y0+V*(1+k)/den*(y1-y0)};
+  let eL=0,eR=0;while(eL<80&&pos(-eL-1)>=0)eL++;while(eR<80&&pos(Nc+eR+1)<=H-1)eR++;
+  const M=Nc+eL+eR,cell=(y1-y0)/Nc,oh=Math.max(8,Math.round(cell*M)),src=c.getContext('2d').getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=W;o.height=oh;
+  const ox=o.getContext('2d'),id=ox.createImageData(W,oh),od=id.data;
+  for(let j=0;j<oh;j++){const fy=Math.min(H-1.001,Math.max(0,pos(j/oh*M-eL))),iy=fy|0,ty=fy-iy;
+    for(let i=0;i<W;i++){const q=(j*W+i)*4,p=(iy*W+i)*4,p2=p+W*4;od[q]=src[p]*(1-ty)+src[p2]*ty;od[q+1]=src[p+1]*(1-ty)+src[p2+1]*ty;od[q+2]=src[p+2]*(1-ty)+src[p2+2]*ty;od[q+3]=255}}
+  ox.putImageData(id,0,0);return{c:o,M};
+}
+function gridPreview(g,px){
+  const c=document.createElement('canvas');c.width=g.m*px;c.height=g.n*px;const x=c.getContext('2d');x.fillStyle='#f3eef2';x.fillRect(0,0,c.width,c.height);
+  for(let r=0;r<g.n;r++)for(let q=0;q<g.m;q++){const v=g.rows[r][q];if(v===' ')continue;x.fillStyle=v==='1'?'#3b2f3c':'#fff';x.fillRect(q*px,r*px,px,px)}
+  return c;
+}
+/* ---------- digitalisering frå foto: finn fylte ruter -> rutenett -> digitalt diagram ---------- */
+function solveN(A,b){
+  const n=b.length,M=A.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;if(Math.abs(M[p][i])<1e-12)return null;[M[i],M[p]]=[M[p],M[i]];
+    for(let r=0;r<n;r++){if(r===i)continue;const f=M[r][i]/M[i][i];if(f)for(let k=i;k<=n;k++)M[r][k]-=f*M[i][k]}}
+  return M.map((r,i)=>r[n]/r[i]);
+}
+function fitHomog(S,D,idx){
+  const A=[],b=[];for(let i=0;i<8;i++){A.push([0,0,0,0,0,0,0,0]);b.push(0)}
+  for(const k of idx){const x=S[k][0]/50,y=S[k][1]/50,X=D[k][0]/1000,Y=D[k][1]/1000,r1=[x,y,1,0,0,0,-x*X,-y*X],r2=[0,0,0,x,y,1,-x*Y,-y*Y];
+    for(let i=0;i<8;i++){b[i]+=r1[i]*X+r2[i]*Y;for(let j=0;j<8;j++)A[i][j]+=r1[i]*r1[j]+r2[i]*r2[j]}}
+  return solveN(A,b);
+}
+const applyH=(h,i,j)=>{const x=i/50,y=j/50,w=h[6]*x+h[7]*y+1;return[(h[0]*x+h[1]*y+h[2])/w*1000,(h[3]*x+h[4]*y+h[5])/w*1000]};
+const medianOf=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[s.length>>1]:0};
+function morph(a,W,H,r,isMin){
+  const t=new Uint8Array(W*H),o=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=isMin?1:0;for(let k=-r;k<=r;k++){const xx=x+k,q=xx<0||xx>=W?0:a[y*W+xx];if(isMin){if(!q){v=0;break}}else if(q){v=1;break}}t[y*W+x]=v}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=isMin?1:0;for(let k=-r;k<=r;k++){const yy=y+k,q=yy<0||yy>=H?0:t[yy*W+x];if(isMin){if(!q){v=0;break}}else if(q){v=1;break}}o[y*W+x]=v}
+  return o;
+}
+function normGray(g,W,H,B){
+  const bw=Math.ceil(W/B),bh=Math.ceil(H/B),bm=new Float32Array(bw*bh);
+  for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let m=1;for(let y=by*B;y<Math.min(H,by*B+B);y++)for(let x=bx*B;x<Math.min(W,bx*B+B);x++){const v=g[y*W+x];if(v>m)m=v}bm[by*bw+bx]=m}
+  const bgAt=(x,y)=>{const fx=Math.min(bw-1,Math.max(0,x/B-.5)),fy=Math.min(bh-1,Math.max(0,y/B-.5)),x0=fx|0,y0=fy|0,x1=Math.min(bw-1,x0+1),y1=Math.min(bh-1,y0+1),tx=fx-x0,ty=fy-y0;
+    return(bm[y0*bw+x0]*(1-tx)+bm[y0*bw+x1]*tx)*(1-ty)+(bm[y1*bw+x0]*(1-tx)+bm[y1*bw+x1]*tx)*ty};
+  return{bm,bgAt};
+}
+function readCells(c,NI,NJ,C){
+  const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,g=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++)g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;
+  const{bgAt}=normGray(g,W,H,3*C),nv=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)nv[y*W+x]=Math.min(255,g[y*W+x]/Math.max(60,bgAt(x,y))*255);
+  const a=Math.round(.3*C),b=Math.round(.7*C),e0=Math.round(.2*C),e1=Math.round(.8*C),hw=Math.max(2,Math.round(.15*C)),T=12;
+  const L=new Float32Array(NI*NJ);
+  for(let j=0;j<NJ;j++)for(let i=0;i<NI;i++){let s=0,k=0;for(let y=j*C+a;y<j*C+b;y++)for(let x=i*C+a;x<i*C+b;x++){s+=nv[y*W+x];k++}L[j*NI+i]=s/k}
+  const hl=(j,i)=>{const y=j*C;if(y<hw||y>H-hw-1)return 0;let mn=255,mx=0;for(let yy=y-hw;yy<=y+hw;yy++){let s=0;for(let x=i*C+e0;x<i*C+e1;x++)s+=nv[yy*W+x];s/=(e1-e0);if(s<mn)mn=s;if(s>mx)mx=s}return mx-mn>T?1:0};
+  const vl=(j,i)=>{const x=i*C;if(x<hw||x>W-hw-1)return 0;let mn=255,mx=0;for(let xx=x-hw;xx<=x+hw;xx++){let s=0;for(let y=j*C+e0;y<j*C+e1;y++)s+=nv[y*W+xx];s/=(e1-e0);if(s<mn)mn=s;if(s>mx)mx=s}return mx-mn>T?1:0};
+  const HL=new Uint8Array((NJ+1)*NI),VL=new Uint8Array(NJ*(NI+1));
+  for(let j=0;j<=NJ;j++)for(let i=0;i<NI;i++)HL[j*NI+i]=hl(j,i);
+  for(let j=0;j<NJ;j++)for(let i=0;i<=NI;i++)VL[j*(NI+1)+i]=vl(j,i);
+  let ins=new Uint8Array(NI*NJ);
+  for(let j=0;j<NJ;j++)for(let i=0;i<NI;i++){const q=HL[j*NI+i]+HL[(j+1)*NI+i]+VL[j*(NI+1)+i]+VL[j*(NI+1)+i+1];ins[j*NI+i]=q>=3||(q>=2&&L[j*NI+i]<120)?1:0}
+  /* største samanhengande område */
+  const lab=new Int32Array(NI*NJ);let nl=0,best=0,bn=0;
+  for(let s=0;s<NI*NJ;s++){if(!ins[s]||lab[s])continue;nl++;let cnt=0;const st=[s];lab[s]=nl;
+    while(st.length){const p=st.pop();cnt++;const x=p%NI,y=(p/NI)|0;for(const[q,ok]of[[p-1,x>0],[p+1,x<NI-1],[p-NI,y>0],[p+NI,y<NJ-1]])if(ok&&ins[q]&&!lab[q]){lab[q]=nl;st.push(q)}}
+    if(cnt>bn){bn=cnt;best=nl}}
+  if(bn<12)return null;
+  for(let s=0;s<NI*NJ;s++)ins[s]=lab[s]===best?1:0;
+  const span=j=>{let a2=-1,b2=-1;for(let i=0;i<NI;i++)if(ins[j*NI+i]){if(a2<0)a2=i;b2=i}return[a2,b2]};
+  for(let j=0;j<NJ;j++){const[a2,b2]=span(j);if(a2>=0)for(let i=a2;i<=b2;i++)ins[j*NI+i]=1}
+  const wid=j=>{const[a2,b2]=span(j);return a2<0?0:b2-a2+1};
+  let ja=0,jb=NJ-1;while(ja<NJ&&!wid(ja))ja++;while(jb>=0&&!wid(jb))jb--;
+  while(jb-ja>2&&wid(jb)<.6*wid(jb-1)){for(let i=0;i<NI;i++)ins[jb*NI+i]=0;jb--}
+  while(jb-ja>2&&wid(ja)<.6*wid(ja+1)){for(let i=0;i<NI;i++)ins[ja*NI+i]=0;ja++}
+  let ia=NI,ib=-1;for(let j=ja;j<=jb;j++){const[a2,b2]=span(j);if(a2>=0){if(a2<ia)ia=a2;if(b2>ib)ib=b2}}
+  if(ib<ia)return null;
+  const vals=[];for(let j=ja;j<=jb;j++)for(let i=ia;i<=ib;i++)if(ins[j*NI+i])vals.push(L[j*NI+i]);
+  const so=[...vals].sort((x,y)=>x-y);let lo=so[Math.floor(so.length*.1)],hi=so[Math.floor(so.length*.9)];
+  for(let k=0;k<10;k++){const m=(lo+hi)/2;let s1=0,n1=0,s2=0,n2=0;for(const v of vals){if(v<m){s1+=v;n1++}else{s2+=v;n2++}}if(n1)lo=s1/n1;if(n2)hi=s2/n2}
+  const thr=hi-lo<50?-1:(lo+hi)/2,rows=[];
+  for(let j=ja;j<=jb;j++){let s='';for(let i=ia;i<=ib;i++)s+=!ins[j*NI+i]?' ':(L[j*NI+i]<thr?'1':'0');rows.push(s)}
+  const o=document.createElement('canvas');o.width=(ib-ia+1)*C;o.height=(jb-ja+1)*C;o.getContext('2d').drawImage(c,ia*C,ja*C,o.width,o.height,0,0,o.width,o.height);
+  return{canvas:o,grid:{n:rows.length,m:ib-ia+1,rows}};
+}
+function digitizePhoto(c){
+  const W=c.width,H=c.height,src=c.getContext('2d').getImageData(0,0,W,H).data,g=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++)g[i]=src[i*4]*.299+src[i*4+1]*.587+src[i*4+2]*.114;
+  const{bm,bgAt}=normGray(g,W,H,32),pthr=.6*[...bm].sort((x,y)=>x-y)[Math.floor(bm.length*.95)];
+  let dk=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const bg=bgAt(x,y);if(bg>pthr&&g[y*W+x]/Math.max(60,bg)*255<110)dk[y*W+x]=1}
+  dk=morph(morph(dk,W,H,2,true),W,H,2,false);
+  /* samanhengande flekker */
+  const cand=[],st=new Int32Array(W*H);
+  for(let s=0;s<W*H;s++){if(dk[s]!==1)continue;let top=0;st[top++]=s;dk[s]=2;let x0=W,x1=0,y0=H,y1=0,ar=0,sx=0,sy=0;
+    while(top){const p=st[--top],x=p%W,y=(p/W)|0;ar++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      if(x>0&&dk[p-1]===1){dk[p-1]=2;st[top++]=p-1}if(x<W-1&&dk[p+1]===1){dk[p+1]=2;st[top++]=p+1}if(y>0&&dk[p-W]===1){dk[p-W]=2;st[top++]=p-W}if(y<H-1&&dk[p+W]===1){dk[p+W]=2;st[top++]=p+W}}
+    const w=x1-x0+1,hh=y1-y0+1;if(w>=4&&hh>=4&&w<=70&&hh<=70&&w/hh>.7&&w/hh<1.43&&ar>=.6*w*hh)cand.push([sx/ar,sy/ar,w,hh])}
+  if(cand.length<40)return null;
+  const s0=medianOf(cand.map(q=>q[2])),P=cand.filter(q=>q[2]>=.6*s0&&q[2]<=1.6*s0&&q[3]>=.6*s0&&q[3]<=1.6*s0).map(q=>[q[0],q[1]]),N=P.length;
+  if(N<40)return null;
+  /* romleg oppslag */
+  const BK=Math.max(8,Math.ceil(3*s0)),bw=Math.ceil(W/BK)+1,bh=Math.ceil(H/BK)+1,bk=Array.from({length:bw*bh},()=>[]);
+  P.forEach((p,i)=>bk[((p[1]/BK)|0)*bw+((p[0]/BK)|0)].push(i));
+  const near=(x,y,ex)=>{let bi=-1,bd=1e18;const cx=(x/BK)|0,cy=(y/BK)|0;for(let yy=cy-1;yy<=cy+1;yy++)for(let xx=cx-1;xx<=cx+1;xx++){if(xx<0||yy<0||xx>=bw||yy>=bh)continue;for(const k of bk[yy*bw+xx]){if(k===ex)continue;const d=(P[k][0]-x)**2+(P[k][1]-y)**2;if(d<bd){bd=d;bi=k}}}return[bi,Math.sqrt(bd)]};
+  const hv=[],vv=[];
+  for(let i=0;i<N;i++){const cx=(P[i][0]/BK)|0,cy=(P[i][1]/BK)|0,nb=[];for(let yy=cy-1;yy<=cy+1;yy++)for(let xx=cx-1;xx<=cx+1;xx++){if(xx<0||yy<0||xx>=bw||yy>=bh)continue;for(const k of bk[yy*bw+xx])if(k!==i)nb.push([(P[k][0]-P[i][0])**2+(P[k][1]-P[i][1])**2,k])}
+    nb.sort((a,b)=>a[0]-b[0]);for(const[,k]of nb.slice(0,4)){const dx=P[k][0]-P[i][0],dy=P[k][1]-P[i][1];if(Math.abs(dx)>3*Math.abs(dy)&&dx>0)hv.push([dx,dy]);if(Math.abs(dy)>3*Math.abs(dx)&&dy>0)vv.push([dx,dy])}}
+  const base=arr=>{if(arr.length<10)return null;const nr=arr.map(q=>Math.hypot(q[0],q[1])),lim=[...nr].sort((a,b)=>a-b)[Math.floor(nr.length*.4)],sel=arr.filter((q,i)=>nr[i]<=lim);return[medianOf(sel.map(q=>q[0])),medianOf(sel.map(q=>q[1]))]};
+  const u0=base(hv),v0=base(vv);if(!u0||!v0)return null;
+  /* gje kvar flekk heiltalskoordinatar ved å gå frå nabo til nabo */
+  const IJ=new Array(N).fill(null),LU=new Array(N),LV=new Array(N);let start=0,sd=1e18;
+  for(let i=0;i<N;i++){const d=(P[i][0]-W/2)**2+(P[i][1]-H/2)**2;if(d<sd){sd=d;start=i}}
+  IJ[start]=[0,0];LU[start]=u0;LV[start]=v0;const q=[start];const steps=[];
+  for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)if((a||b)&&Math.abs(a)+Math.abs(b)<=3)steps.push([a,b]);steps.sort((x,y)=>Math.abs(x[0])+Math.abs(x[1])-Math.abs(y[0])-Math.abs(y[1]));
+  for(let h0=0;h0<q.length;h0++){const i=q[h0],p=P[i],u=LU[i],v=LV[i],tol=.28*Math.min(Math.hypot(u[0],u[1]),Math.hypot(v[0],v[1]));
+    for(const[a,b]of steps){const[j,d]=near(p[0]+a*u[0]+b*v[0],p[1]+a*u[1]+b*v[1],i);if(j<0||d>=tol||IJ[j])continue;
+      IJ[j]=[IJ[i][0]+a,IJ[i][1]+b];const dx=P[j][0]-p[0],dy=P[j][1]-p[1];
+      if(b===0){LU[j]=[.7*u[0]+.3*dx/a,.7*u[1]+.3*dy/a];LV[j]=v}else if(a===0){LV[j]=[.7*v[0]+.3*dx/b,.7*v[1]+.3*dy/b];LU[j]=u}else{LU[j]=u;LV[j]=v}
+      q.push(j)}}
+  const ids=q;if(ids.length<40)return null;
+  /* homografi med RANSAC */
+  let seed=12345;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+  let bestIn=[],Hm=null;
+  for(let it=0;it<250;it++){const pick=[];while(pick.length<4){const k=ids[(rnd()*ids.length)|0];if(!pick.includes(k))pick.push(k)}
+    const h=fitHomog(IJ,P,pick);if(!h)continue;const inl=[];for(const k of ids){const r=applyH(h,IJ[k][0],IJ[k][1]);if(Math.hypot(r[0]-P[k][0],r[1]-P[k][1])<3)inl.push(k)}
+    if(inl.length>bestIn.length){bestIn=inl;Hm=h}}
+  if(bestIn.length<30)return null;
+  for(let it=0;it<2;it++){const h=fitHomog(IJ,P,bestIn);if(!h)break;Hm=h;bestIn=ids.filter(k=>{const r=applyH(h,IJ[k][0],IJ[k][1]);return Math.hypot(r[0]-P[k][0],r[1]-P[k][1])<3})}
+  /* lokal avvik frå homografien (bøygd ark): behald lokalt konsistente punkt */
+  const key=(i,j)=>(i+500)*2003+(j+500),mp=new Map(),RS={};
+  for(const k of ids){const r=applyH(Hm,IJ[k][0],IJ[k][1]);RS[k]=[P[k][0]-r[0],P[k][1]-r[1]];mp.set(key(IJ[k][0],IJ[k][1]),k)}
+  const good=[];
+  for(const k of ids){const xs=[],ys=[];for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){if(!a&&!b)continue;const m=mp.get(key(IJ[k][0]+a,IJ[k][1]+b));if(m!==undefined){xs.push(RS[m][0]);ys.push(RS[m][1])}}
+    if(xs.length<6)continue;if(Math.hypot(RS[k][0]-medianOf(xs),RS[k][1]-medianOf(ys))<3.5&&Math.hypot(RS[k][0],RS[k][1])<45)good.push(k)}
+  const gset=new Set(good),seen=new Set();let cl=[];
+  for(const s of good){if(seen.has(s))continue;const comp=[s];seen.add(s);for(let h0=0;h0<comp.length;h0++){const k=comp[h0];for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const m=mp.get(key(IJ[k][0]+a,IJ[k][1]+b));if(m!==undefined&&gset.has(m)&&!seen.has(m)){seen.add(m);comp.push(m)}}}if(comp.length>cl.length)cl=comp}
+  if(cl.length<30)return null;
+  let imin=1e9,imax=-1e9,jmin=1e9,jmax=-1e9;for(const k of cl){const[i,j]=IJ[k];if(i<imin)imin=i;if(i>imax)imax=i;if(j<jmin)jmin=j;if(j>jmax)jmax=j}
+  const Q=3,qw=Math.ceil((imax-imin+1)/Q),qh=Math.ceil((jmax-jmin+1)/Q);let fx=new Float32Array(qw*qh),fy=new Float32Array(qw*qh),fn=new Float32Array(qw*qh);
+  for(const k of cl){const b=((IJ[k][1]-jmin)/Q|0)*qw+((IJ[k][0]-imin)/Q|0);fx[b]+=RS[k][0];fy[b]+=RS[k][1];fn[b]++}
+  for(let b=0;b<qw*qh;b++)if(fn[b]){fx[b]/=fn[b];fy[b]/=fn[b]}
+  for(let it=0;it<60;it++){let ch=false;const n2=fn.slice();for(let y=0;y<qh;y++)for(let x=0;x<qw;x++){const b=y*qw+x;if(fn[b])continue;let s1=0,s2=0,c2=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=qw||yy>=qh)continue;const b2=yy*qw+xx;if(fn[b2]){s1+=fx[b2];s2+=fy[b2];c2++}}if(c2){fx[b]=s1/c2;fy[b]=s2/c2;n2[b]=1;ch=true}}fn=n2;if(!ch)break}
+  const blur=f=>{const o=new Float32Array(qw*qh);for(let y=0;y<qh;y++)for(let x=0;x<qw;x++){let s=0,c2=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=qw||yy>=qh)continue;s+=f[yy*qw+xx];c2++}o[y*qw+x]=s/c2}return o};
+  fx=blur(fx);fy=blur(fy);
+  const resAt=(gi,gj)=>{const ax=Math.min(qw-1,Math.max(0,(gi-imin+.5)/Q-.5)),ay=Math.min(qh-1,Math.max(0,(gj-jmin+.5)/Q-.5)),x0=ax|0,y0=ay|0,x1=Math.min(qw-1,x0+1),y1=Math.min(qh-1,y0+1),tx=ax-x0,ty=ay-y0,f=a=>(a[y0*qw+x0]*(1-tx)+a[y0*qw+x1]*tx)*(1-ty)+(a[y1*qw+x0]*(1-tx)+a[y1*qw+x1]*tx)*ty;return[f(fx),f(fy)]};
+  /* teikn opp det oppretta rutenettet */
+  const i0=imin-5,i1=imax+5,j0=jmin-4,j1=jmax+4,NI=i1-i0+1,NJ=j1-j0+1,C=Math.max(8,Math.min(20,Math.floor(2400/Math.max(NI,NJ)))),ow=NI*C,oh=NJ*C;
+  const o=document.createElement('canvas');o.width=ow;o.height=oh;const ox=o.getContext('2d'),id=ox.createImageData(ow,oh),od=id.data;
+  /* avviksfeltet er glatt: rekn det per halve rute og interpoler */
+  const GW=NI*2+1,GH=NJ*2+1,gxm=new Float32Array(GW*GH),gym=new Float32Array(GW*GH);
+  for(let b=0;b<GH;b++)for(let a=0;a<GW;a++){const gi=i0-.5+a*.5,gj=j0-.5+b*.5,p=applyH(Hm,gi,gj),r=resAt(gi,gj);gxm[b*GW+a]=p[0]+r[0];gym[b*GW+a]=p[1]+r[1]}
+  for(let y=0;y<oh;y++){const fb=Math.min(GH-1.001,((y+.5)/C)*2),b0=fb|0,tb=fb-b0;
+    for(let x=0;x<ow;x++){const fa=Math.min(GW-1.001,((x+.5)/C)*2),a0=fa|0,ta=fa-a0,k0=b0*GW+a0,k1=k0+GW;
+      const sx=(gxm[k0]*(1-ta)+gxm[k0+1]*ta)*(1-tb)+(gxm[k1]*(1-ta)+gxm[k1+1]*ta)*tb,sy=(gym[k0]*(1-ta)+gym[k0+1]*ta)*(1-tb)+(gym[k1]*(1-ta)+gym[k1+1]*ta)*tb,qo=(y*ow+x)*4;od[qo+3]=255;
+      if(sx<0||sy<0||sx>W-1.001||sy>H-1.001){od[qo]=od[qo+1]=od[qo+2]=255;continue}
+      const ix=sx|0,iy=sy|0,tx=sx-ix,ty=sy-iy,p=(iy*W+ix)*4,p2=p+W*4;
+      for(let ch=0;ch<3;ch++)od[qo+ch]=(src[p+ch]*(1-tx)+src[p+4+ch]*tx)*(1-ty)+(src[p2+ch]*(1-tx)+src[p2+4+ch]*tx)*ty}}
+  ox.putImageData(id,0,0);
+  const r=readCells(o,NI,NJ,C);free(o);return r;
+}
+/* Finn fargemarkerte storleikslinjer langs sidene i eit oppretta diagram */
+function findOutlines(c,G,C){
+  const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,minC=Math.max(5,Math.round(C*.4));
+  const cols=[['Oransje','#e08a3c',8,36,.2],['Grøn','#7cb342',52,116,.133],['Blå','#4a90c2',170,250,.133],['Lilla','#9c5fb5',290,360,.133]];
+  const cnt=(j,i,lo,hi,ms)=>{let n=0;const x=i*C;for(let y=j*C+2;y<j*C+C-2;y++)for(let xx=Math.max(0,x-4);xx<=Math.min(W-1,x+4);xx++){
+    const q=(y*W+xx)*4,r=d[q],g=d[q+1],b=d[q+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx<80||mx>215||mx-mn<ms*mx)continue;
+    const dl=mx-mn;let hh=mx===r?((g-b)/dl)%6:mx===g?(b-r)/dl+2:(r-g)/dl+4;hh=(hh*60+360)%360;if(hh>=lo&&hh<=hi)n++}return n};
+  const out=[];
+  for(const[name,color,lo,hi,ms]of cols){
+    const L=[],R=[];let okL=0,okR=0;
+    for(let j=0;j<G.n;j++){const row=G.rows[j],a=row.length-row.trimStart().length,b=row.trimEnd().length;let bl=-1,bn=0,br=-1,bm=0;
+      if(b>a){for(let i=a;i<=Math.min(a+9,G.m);i++){const n=cnt(j,i,lo,hi,ms);if(n>bn){bn=n;bl=i}}for(let i=Math.max(0,b-9);i<=b;i++){const n=cnt(j,i,lo,hi,ms);if(n>bm){bm=n;br=i}}}
+      L.push(bn>=minC?bl:-1);R.push(bm>=minC?br:-1);if(bn>=minC)okL++;if(bm>=minC)okR++}
+    if(okL<.6*G.n||okR<.6*G.n)continue;
+    /* manglande verdiar: spegl den andre sida (symmetrisk felling), elles næraste rad */
+    const both=[];for(let j=0;j<G.n;j++)if(L[j]>=0&&R[j]>=0)both.push(j);if(!both.length)continue;
+    for(let j=0;j<G.n;j++){if(L[j]>=0&&R[j]>=0)continue;let ref=both[0];for(const q of both)if(Math.abs(q-j)<Math.abs(ref-j))ref=q;
+      if(L[j]<0&&R[j]>=0)L[j]=L[ref]+(R[ref]-R[j]);else if(R[j]<0&&L[j]>=0)R[j]=R[ref]-(L[j]-L[ref]);else{L[j]=L[ref];R[j]=R[ref]}}
+    const med=A=>A.map((_,j)=>medianOf(A.slice(Math.max(0,j-2),j+3)));const L2=med(L),R2=med(R);
+    if(L2.some((v,j)=>R2[j]-v<2))continue;
+    out.push({name,color,L:L2,R:R2});
+  }
+  return out;
+}
+function cropOutline(c,G,C,o){
+  const a=Math.min(...o.L),b=Math.max(...o.R),rows=G.rows.map((s,j)=>' '.repeat(o.L[j]-a)+s.slice(o.L[j],o.R[j]).replace(/ /g,'0')+' '.repeat(b-o.R[j]));
+  const e=document.createElement('canvas');e.width=(b-a)*C;e.height=c.height;e.getContext('2d').drawImage(c,a*C,0,e.width,e.height,0,0,e.width,e.height);
+  return{canvas:e,grid:{n:G.n,m:b-a,rows}};
+}
+let LASTWARP=false,LASTROWS=0,LASTGRID=null;
+function warp(c,P,u0,u1){
+  const W=c.width,H=c.height,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  let ow=Math.max(dist(P[0],P[1]),dist(P[3],P[2]))*(u1-u0),oh=Math.max(dist(P[0],P[3]),dist(P[1],P[2]));
+  const sc=Math.min(1,2600/Math.max(ow,oh));ow=Math.max(8,Math.round(ow*sc));oh=Math.max(8,Math.round(oh*sc));
+  const [x0,y0]=P[0],[x1,y1]=P[1],[x2,y2]=P[2],[x3,y3]=P[3];
+  const dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1||1e-9;
+  const g=(sx*dy2-dx2*sy)/den,hh=(dx1*sy-sx*dy1)/den,a=x1-x0+g*x1,b=x3-x0+hh*x3,d=y1-y0+g*y1,e=y3-y0+hh*y3;
+  const src=c.getContext('2d').getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=ow;o.height=oh;
+  const ox=o.getContext('2d'),id=ox.createImageData(ow,oh),od=id.data;
+  for(let j=0;j<oh;j++){const v=j/(oh-1);for(let i=0;i<ow;i++){
+    const u=u0+(u1-u0)*i/(ow-1),w=g*u+hh*v+1,fx=(a*u+b*v+x0)/w,fy=(d*u+e*v+y0)/w,k=(j*ow+i)*4;
+    od[k+3]=255;
+    if(!(w>0)||fx<0||fy<0||fx>W-1.001||fy>H-1.001){od[k]=od[k+1]=od[k+2]=255;continue}
+    const ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,p=(iy*W+ix)*4,q=p+W*4;
+    for(let ch=0;ch<3;ch++)od[k+ch]=(src[p+ch]*(1-tx)+src[p+4+ch]*tx)*(1-ty)+(src[q+ch]*(1-tx)+src[q+4+ch]*tx)*ty;
+  }}
+  ox.putImageData(id,0,0);return o;
+}
+/* Rettar opp ut frå to liner: topplina (T0–T1) og botnlina (B0–B1). Radene blir vassrette og jamt fordelte. */
+function rectify(c,pts){
+  const W=c.width-1,H=c.height-1,[T0,T1,B1,B0]=pts.map(([x,y])=>[x*W,y*H]);
+  let bx=B1[0]-B0[0],by=B1[1]-B0[1];const bl=Math.hypot(bx,by);if(bl<4)return c;bx/=bl;by/=bl;
+  const nx=by,ny=-bx,tx=T1[0]-T0[0],ty=T1[1]-T0[1],det=-nx*ty+tx*ny;if(Math.abs(det)<1e-6)return c;
+  const hit=B=>{const rx=T0[0]-B[0],ry=T0[1]-B[1],s=(-rx*ty+tx*ry)/det;return[B[0]+s*nx,B[1]+s*ny]};
+  const Q0=hit(B0),Q1=hit(B1),qx=Q1[0]-Q0[0],qy=Q1[1]-Q0[1],ql=qx*qx+qy*qy||1,uo=T=>((T[0]-Q0[0])*qx+(T[1]-Q0[1])*qy)/ql;
+  if(Math.hypot(Q0[0]-B0[0],Q0[1]-B0[1])<4)return c;
+  const u0=Math.min(0,uo(T0),uo(T1))-.03,u1=Math.max(1,uo(T0),uo(T1))+.03;
+  const o=warp(c,[Q0,Q1,B1,B0],u0,u1);o._uc=(.5-u0)/(u1-u0)*(o.width-1);return o;
+}
+function scanSheet(file,chart){
   return new Promise(async res=>{
     let img;try{img=await readImg(file)}catch(e){toast('Kunne ikkje lese biletet');return res(null)}
     sheet((box,close)=>{
       box._c=()=>res(null);
-      let rot=0,mode='scan',busy=false;const cr={t:0,b:0,l:0,r:0};
-      const cv=h('canvas',{class:'scan'});
-      const make=max=>enhance(cropCanvas(rotCanvas(img,max,rot),cr),mode);
-      const draw=()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;const c=make(900);cv.width=c.width;cv.height=c.height;cv.getContext('2d').drawImage(c,0,0)})};
-      const sl=(l,k)=>h('label',{class:'fld'},h('span',{},l),h('input',{type:'range',min:0,max:45,step:1,value:0,oninput:e=>{cr[k]=+e.target.value;draw()}}));
-      box.append(grab(),shead('Skann oppskrift',close),cv,
+      let rot=0,mode='scan',busy=false,base=null,ext={t:.1,b:.9,l:0,r:1},auto=true,DG=null,OL=[],sel=-1;
+      const cv=h('canvas',{class:'scan'}),lp=h('canvas',{class:'loupe',width:110,height:110}),wrap=h('div',{class:'cropw'},cv),status=h('p',{class:'hint',style:'margin:0 0 8px'});
+      const mk=(k,cls)=>{const e=h('div',{class:'hl '+cls});
+        const mv=ev=>{const r=wrap.getBoundingClientRect();let v=Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height));if(k==='t')v=Math.min(v,ext.b-.02);else v=Math.max(v,ext.t+.02);ext[k]=v;lay();loupe(k,(ev.clientX-r.left)/r.width)};
+        e.addEventListener('pointerdown',ev=>{ev.preventDefault();try{e.setPointerCapture(ev.pointerId)}catch(_){}
+          const up=()=>{e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',up);lp.style.display='none'};
+          e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)});
+        return e};
+      const hT=mk('t','t'),hB=mk('b','');
+      if(chart)wrap.append(hT,hB,lp);
+      function lay(){hT.style.top=ext.t*100+'%';hB.style.top=ext.b*100+'%'}
+      function loupe(k,fx){
+        const x=lp.getContext('2d'),px=Math.max(.1,Math.min(.9,fx))*cv.width,py=ext[k]*cv.height,R=20;
+        lp.style.display='block';lp.style.top=ext[k]<.4?'auto':'8px';lp.style.bottom=ext[k]<.4?'8px':'auto';
+        x.fillStyle='#fff';x.fillRect(0,0,110,110);x.drawImage(cv,px-R,py-R,2*R,2*R,0,0,110,110);
+        x.strokeStyle=k==='t'?'#1565c0':'#c2185b';x.lineWidth=2;x.beginPath();x.moveTo(0,55);x.lineTo(110,55);x.stroke();
+      }
+      const draw=()=>{if(busy||!base)return;busy=true;requestAnimationFrame(()=>{busy=false;const s=Math.min(1,1200/base.width),o=document.createElement('canvas');o.width=Math.round(base.width*s);o.height=Math.round(base.height*s);o.getContext('2d').drawImage(base,0,0,o.width,o.height);const c=enhance(o,mode);cv.width=c.width;cv.height=c.height;cv.getContext('2d').drawImage(c,0,0);free(o);lay()})};
+      function prep(){
+        free(base);base=null;status.textContent=chart&&auto?'Finn strekane og rettar opp …':'';
+        setTimeout(()=>{
+          let c=rotCanvas(img,chart?2600:2000,rot);DG=null;
+          if(chart&&auto){try{DG=digitizePhoto(c)}catch(e){DG=null}}
+          hT.style.display=hB.style.display=rowsFld.style.display=DG?'none':'';
+          OL=[];sel=-1;if(DG){try{OL=findOutlines(DG.canvas,DG.grid,DG.canvas.height/DG.grid.n)}catch(e){OL=[]}}drawSizes();
+          if(DG){free(c);c=DG.canvas;status.textContent='Fann rutenettet: '+DG.grid.n+' rader × '+DG.grid.m+' masker. Diagrammet er retta opp og lese av digitalt.'}
+          else if(chart&&auto){try{c=autoStraighten(c);ext=gridExtent(c);status.textContent='Strekane er retta opp. Sjekk at den blå lina ligg på øvste kant av øvste rad og den raude på nedste kant av rad 1 – dra dei om nødvendig.'}catch(e){status.textContent='Klarte ikkje å rette opp automatisk ('+(e&&e.message||e)+'). Set linene sjølv.'}}
+          else if(chart)status.textContent='Utan automatisk oppretting. Set linene sjølv.';
+          base=c;draw();
+        },30);
+      }
+      const rowsIn=h('input',{inputMode:'numeric',placeholder:'T.d. 97'});
+      const sizeRow=h('div',{style:'display:none'});
+      const drawSizes=()=>{sizeRow.replaceChildren();if(!DG||!OL.length){sizeRow.style.display='none';return}sizeRow.style.display='';
+        sizeRow.append(h('p',{class:'hint',style:'margin:0 0 6px'},'Diagrammet har storleikar markerte med farga liner. Vel fargen for din storleik:'),h('div',{class:'chips',style:'margin:0 0 12px;padding:0'},h('button',{class:'chip'+(sel<0?' on':''),type:'button',onclick:()=>{sel=-1;drawSizes()}},'Heile'),OL.map((o,k)=>h('button',{class:'chip'+(sel===k?' on':''),type:'button',onclick:()=>{sel=k;drawSizes()}},h('i',{class:'key',style:'background:'+o.color+';width:12px;height:12px;border-radius:50%'}),o.name+' ('+(o.R[o.R.length-1]-o.L[o.L.length-1])+' m)'))))};
+      const rowsFld=h('label',{class:'fld',style:chart?'':'display:none'},h('span',{},'Tal på rader (valfritt – elles tel appen sjølv)'),rowsIn);
+      box.append(grab(),shead(chart?'Skann diagram':'Skann side',close),status,wrap,
+        sizeRow,rowsFld,
         seg([['scan','Forbetra'],['bw','Svart-kvitt'],['orig','Original']],mode,k=>{mode=k;draw()}),
-        h('div',{class:'btnrow tight'},btn('Roter',()=>{rot=(rot+1)%4;draw()})),
-        h('details',{},h('summary',{},'Skjer til'),sl('Topp','t'),sl('Botn','b'),sl('Venstre','l'),sl('Høgre','r')),
-        h('div',{class:'btnrow'},btn('Avbryt',close),btn('Bruk',()=>{const c=make(1800);box._c=null;res(c.toDataURL('image/jpeg',.82));close()},'primary')));
-      draw();
+        h('div',{class:'btnrow tight'},btn('Roter',()=>{rot=(rot+1)%4;prep()}),chart?btn('Av/på automatisk',()=>{auto=!auto;ext={t:.1,b:.9,l:0,r:1};prep()}):null),
+        h('div',{class:'btnrow'},btn('Avbryt',close),btn('Bruk',()=>{
+          if(!base)return;let c=base;LASTWARP=false;LASTROWS=0;LASTGRID=null;
+          if(chart&&DG){let R=DG;if(sel>=0&&OL[sel])R=cropOutline(DG.canvas,DG.grid,DG.canvas.height/DG.grid.n,OL[sel]);LASTGRID=R.grid;LASTROWS=R.grid.n;LASTWARP=true;const e=document.createElement('canvas');e.width=R.canvas.width;e.height=R.canvas.height;e.getContext('2d').drawImage(R.canvas,0,0);c=e}
+          else if(chart){
+            const x0=Math.round(ext.l*c.width),y0=Math.round(ext.t*c.height),w=Math.max(8,Math.round((ext.r-ext.l)*c.width)),hh=Math.max(8,Math.round((ext.b-ext.t)*c.height)),o=document.createElement('canvas');o.width=w;o.height=hh;o.getContext('2d').drawImage(c,x0,y0,w,hh,0,0,w,hh);c=o;
+            const ks=[];for(let k=-.5;k<=.501;k+=.02)ks.push(k);const f=fitProfile(rowProfile(c,Math.min(1200,c.height)),parseInt(rowsIn.value)||0,ks);
+            LASTROWS=f.N;LASTWARP=true;c=unpersp(c,f.k,null);
+            try{
+              let r=rot90(c,1);
+              for(let it=0;it<4;it++){const co=slopeFit(grayOf(r,900));if(!co)break;const o2=dewarp(r,co);free(r);r=o2;if(Math.abs(co[0])+Math.abs(co[1])+Math.abs(co[2])+Math.abs(co[3])<.002)break}
+              const e2=gridExtent(r,.1,.1),y0=Math.round(e2.t*r.height),y1=Math.round(e2.b*r.height),core=document.createElement('canvas');core.width=r.width;core.height=Math.max(8,y1-y0);core.getContext('2d').drawImage(r,0,y0,r.width,core.height,0,0,r.width,core.height);
+              const f2=fitProfile(rowProfile(core,Math.min(1200,core.height)),0,ks);free(core);
+              const lt=lattice(r,y0,y1,f2.N,f2.k);free(r);
+              let full=rot90(lt.c,-1);free(lt.c);
+              const e=document.createElement('canvas');e.width=full.width;e.height=full.height;e.getContext('2d').drawImage(full,0,0);
+              const g=digitize(enhance(e,'scan'),f.N,lt.M);free(e);
+              let qa=g.m,qb=-1;for(let q=0;q<g.m;q++){let n=0;for(let rr=0;rr<g.n;rr++)if(g.rows[rr][q]!==' ')n++;if(n){if(q<qa)qa=q;qb=q}}
+              if(qb>=qa){const cw=full.width/g.m,o4=document.createElement('canvas');o4.width=Math.round((qb-qa+1)*cw);o4.height=full.height;o4.getContext('2d').drawImage(full,Math.round(qa*cw),0,o4.width,o4.height,0,0,o4.width,o4.height);free(full);full=o4;
+                LASTGRID={n:g.n,m:qb-qa+1,rows:g.rows.map(s=>s.slice(qa,qb+1))}}
+              c=full;
+            }catch(err){LASTGRID=null}
+          }
+          c=enhance(c,DG&&mode==='scan'?'orig':mode);box._c=null;const url=c.toDataURL('image/jpeg',.82);free(base);base=null;res(url);close();
+        },'primary')));
+      prep();
     });
   });
+}
+/* Finn radtal N og perspektiv k ut frå kor periodisk rad-profilen er. */
+function fitProfile(prof,N0,ks){
+  const n=prof.length,d=new Float32Array(n),R=Math.max(4,Math.round(n/16));
+  const cs=new Float64Array(n+1);for(let i=0;i<n;i++)cs[i+1]=cs[i]+prof[i];
+  for(let i=0;i<n;i++){const a=Math.max(0,i-R),b=Math.min(n,i+R+1);d[i]=prof[i]-(cs[b]-cs[a])/(b-a)}
+  const V=new Float64Array(n),wt=new Float64Array(n),maxN=Math.max(6,Math.floor(n/6));
+  const sc=N=>{let re=0,im=0;const f=2*Math.PI*N;for(let i=0;i<n;i++){const a=f*V[i];re+=wt[i]*Math.cos(a);im+=wt[i]*Math.sin(a)}return Math.hypot(re,im)};
+  const prep=k=>{for(let i=0;i<n;i++){const v=i/(n-1);V[i]=v/(1+k-k*v)}for(let i=0;i<n;i++)wt[i]=d[i]*((V[Math.min(n-1,i+1)]-V[Math.max(0,i-1)])/2)};
+  const med=a=>{if(!a.length)return 0;a.sort((x,y)=>x-y);return a[a.length>>1]};
+  let best={s:-1,k:0,N:N0||0},half=null;
+  for(const k of ks){prep(k);
+    if(N0){const s=sc(N0);if(s>best.s)best={s,k,N:N0};continue}
+    const S=[];for(let N=4;N<=maxN;N++)S[N]=sc(N);
+    const P=[];for(let N=4;N<=maxN;N++){const nb=[];for(let j=N-8;j<=N+8;j++)if(j>=4&&j<=maxN&&Math.abs(j-N)>=3)nb.push(S[j]);P[N]=S[N]/(med(nb)+1e-9)}
+    for(let N=6;N<=maxN;N++)if(P[N]>best.s){best={s:P[N],k,N};half=P}
+  }
+  if(!N0&&half){for(const dv of [2,3]){const m=Math.round(best.N/dv);let c=0,cv=0;for(const q of [m-1,m,m+1])if(q>=6&&(half[q]||0)>cv){cv=half[q];c=q}if(c&&cv>=.15*best.s&&cv>=3){best.N=c;break}}
+    let bk=best.k,bs=-1;for(const k of ks){prep(k);const s=sc(best.N);if(s>bs){bs=s;bk=k}}best.k=bk;best.s=bs}
+  if(ks.length>1){let bk=best.k,bs=-1;for(let k=best.k-.018;k<=best.k+.0181;k+=.004){prep(k);const s=sc(best.N);if(s>bs){bs=s;bk=k}}best.k=bk}
+  return best;
+}
+function rowProfile(c,n){
+  const w=240,o=document.createElement('canvas');o.width=w;o.height=n;const x=o.getContext('2d');x.drawImage(c,0,0,w,n);
+  const d=x.getImageData(0,0,w,n).data,p=new Float32Array(n);
+  for(let y=0;y<n;y++){let s=0;for(let i=0;i<w;i++){const q=(y*w+i)*4;s+=255-(d[q]*.299+d[q+1]*.587+d[q+2]*.114)}p[y]=s/w}
+  free(o);return p;
+}
+function unpersp(c,k,uc){
+  if(Math.abs(k)<.008)return c;
+  const W=c.width,H=c.height,src=c.getContext('2d').getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=W;o.height=H;
+  const ox=o.getContext('2d'),id=ox.createImageData(W,H),od=id.data;
+  for(let j=0;j<H;j++){const Vv=j/(H-1),den=1+k*Vv,fy=Math.min(H-1.001,Math.max(0,Vv*(1+k)/den*(H-1))),sx=uc==null?1:(1+k)/den,iy=fy|0,ty=fy-iy;
+    for(let i=0;i<W;i++){const fx=uc==null?i:uc+(i-uc)*sx,q=(j*W+i)*4;od[q+3]=255;
+      if(fx<0||fx>W-1.001){od[q]=od[q+1]=od[q+2]=255;continue}
+      const ix=fx|0,tx=fx-ix,p=(iy*W+ix)*4,p2=p+W*4;
+      for(let ch=0;ch<3;ch++)od[q+ch]=(src[p+ch]*(1-tx)+src[p+4+ch]*tx)*(1-ty)+(src[p2+ch]*(1-tx)+src[p2+4+ch]*tx)*ty;}}
+  ox.putImageData(id,0,0);return o;
+}
+function period(prof){
+  const n=prof.length,d=new Float32Array(n),R=12;
+  for(let i=0;i<n;i++){let s=0,k=0;for(let j=Math.max(0,i-R);j<=Math.min(n-1,i+R);j++){s+=prof[j];k++}d[i]=prof[i]-s/k}
+  const ac=l=>{let s=0;for(let i=0;i+l<n;i++)s+=d[i]*d[i+l];return s/(n-l)};
+  const maxL=Math.floor(n/4),r=new Float32Array(maxL+2);let mx=0,st=0;
+  for(let l=1;l<=maxL;l++){r[l]=ac(l);if(!st&&r[l]<=0)st=l}
+  if(!st)return 0;
+  for(let l=st;l<=maxL;l++)if(r[l]>mx)mx=r[l];
+  if(mx<=0)return 0;
+  let L=0;for(let l=st+1;l<maxL;l++)if(r[l]>=.75*mx&&r[l]>=r[l-1]&&r[l]>=r[l+1]){L=l;break}
+  if(!L)return 0;
+  let p=L;
+  for(const m of [4,10,24]){if(m*p>n*.6)break;const c=Math.round(m*p),w=Math.max(2,Math.round(m*.5));let b=c,bv=-1e9;for(let l=c-w;l<=c+w;l++){const v=ac(l);if(v>bv){bv=v;b=l}}p=b/m}
+  return p;
 }
 function findLines(prof){
   const n=prof.length,c=new Float32Array(n),R=8;
@@ -342,16 +797,19 @@ function gridFrom(L){
   const first=best[0],last=best[best.length-1],n=Math.round((last-first)/med);
   return{first,last,n,cell:(last-first)/n};
 }
-function analyze(img){
-  const W=Math.min(900,img.naturalWidth),s=W/img.naturalWidth,H=Math.round(img.naturalHeight*s),c=document.createElement('canvas');c.width=W;c.height=H;
+function analyze(img,full){
+  const W=Math.min(full?1500:900,img.naturalWidth),s=W/img.naturalWidth,H=Math.round(img.naturalHeight*s),c=document.createElement('canvas');c.width=W;c.height=H;
   const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
   const d=x.getImageData(0,0,W,H).data,lum=new Uint8Array(W*H),hist=new Uint32Array(256);
   for(let i=0;i<W*H;i++){const l=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;lum[i]=l;hist[l]++}
   const T=Math.min(200,otsu(hist,W*H)+30),rowP=new Float32Array(H),colP=new Float32Array(W);
   for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const v=(255-lum[y*W+xx])/255;rowP[y]+=v;colP[xx]+=v}
   for(let y=0;y<H;y++)rowP[y]/=W;for(let xx=0;xx<W;xx++)colP[xx]/=H;
-  const gr=gridFrom(findLines(rowP)),gc=gridFrom(findLines(colP));
-  if(!gr||!gc)return{found:false,text:'Fann ikkje eit tydeleg rutenett. Prøv «Forbetra» eller «Svart-kvitt» når du skannar, eller still inn sjølv.'};
+  let gr,gc;
+  if(full){const n=fitProfile(rowP,0,[0]).N;if(n)gr={first:0,last:H,n,cell:H/n}}
+  if(full&&gr)return{found:true,rows:gr.n,cols:gc?gc.n:0,mt:0,mb:0,text:'Fann '+gr.n+' rader.'};
+  if(!gr)gr=gridFrom(findLines(rowP));if(!gc)gc=gridFrom(findLines(colP));
+  if(!gr||!gc)return{found:false,text:'Fann ikkje eit tydeleg rutenett. Ta biletet på nytt og dra hjørna til kanten av rutenettet, eller skriv inn talet på rader sjølv.'};
   const n=Math.min(gr.n,300),m=Math.min(gc.n,300),K=[];let colored=0,ink=0;
   const hues=[];
   for(let r=0;r<n;r++){K.push([]);for(let cc=0;cc<m;cc++){
@@ -387,7 +845,7 @@ function analyze(img){
   if(repH)parts.push('og kvar '+repH+'. rad');
   return{found:true,rows:n,cols:m,mt:+Math.min(40,gr.first/H*100).toFixed(1),mb:+Math.min(40,(H-gr.last)/H*100).toFixed(1),kind,colors,repW,repH,text:parts.join(', ').replace(', og ',' og ')+'.'};
 }
-function analyzeChart(url){return new Promise(res=>{const img=new Image();img.onerror=()=>res(null);img.onload=()=>{try{res(analyze(img))}catch(e){res(null)}};img.src=url})}
+function analyzeChart(url,full){return new Promise(res=>{const img=new Image();img.onerror=()=>res(null);img.onload=()=>{try{res(analyze(img,full))}catch(e){res(null)}};img.src=url})}
 function photoPicker(arr,label,opt){
   opt=opt||{};const gal=h('div',{class:'gal'});
   const draw=()=>{gal.replaceChildren();arr.forEach((u,i)=>gal.append(h('div',{class:'gi'},h('img',{src:u,alt:''}),h('button',{type:'button','aria-label':'Fjern',onclick:()=>{arr.splice(i,1);draw()}},ic('x',14)))))};
@@ -510,7 +968,7 @@ function ask(msg,yes='Slett',danger=true){
 
 /* ---------- visning ---------- */
 let tab='patterns',lastTab=null,q='',cat='',pf='all',ZOOM=1;
-const head=(t,right,small)=>h('header',{class:'head'},h('div',{},h('div',{class:'eyebrow'},S.settings.appName+(META.profiles.length>1?' · '+curName():'')),h('h1',{class:small?'sm':''},t)),right||null);
+const head=(t,right,small)=>h('header',{class:'head'},h('div',{},h('div',{class:'eyebrow'},S.settings.appName+(META.profiles.length>1?' · '+curName():'')+(tab==='settings'?' · v'+VERSION:'')),h('h1',{class:small?'sm':''},t)),right||null);
 const empty=(t,p,acts)=>h('div',{class:'empty'},h('h2',{},t),h('p',{},p),h('div',{class:'btnrow'},acts));
 const thumb=(src,title)=>h('div',{class:'th'},src?h('img',{src,alt:''}):h('span',{class:'ph'},(title||'?').slice(0,1).toUpperCase()));
 const projImg=P=>(P.photos&&P.photos[0])||coverOf(patOf(P));
@@ -589,11 +1047,12 @@ function editChart(c,onSave,onDelete){
   sheet((box,close)=>{
     const name=h('input',{value:d.name,placeholder:'T.d. Bol – str. M'});
     const sug=h('div',{class:'chips'},['Bol','Erme','Berestykke','Hals','Vrangbord','Lue'].map(s=>h('button',{class:'chip',type:'button',onclick:()=>{name.value=s;name.focus()}},s)));
-    const take=async files=>{const f=files[0];if(!f)return;const u=await scanSheet(f);if(u){d.image=u;d.analysis=null;sync();runAna()}};
+    const take=async files=>{const f=files[0];if(!f)return;const u=await scanSheet(f,true);if(u){d.image=u;d.full=LASTWARP;d.off=0;d.anc=null;d.grid=LASTGRID;d.analysis=null;if(d.full){d.mt=0;d.mb=0;mtIn.value=0;mbIn.value=0}
+      if(d.full&&LASTROWS){totalIn.value=LASTROWS;d.analysis={found:true,rows:LASTROWS,mt:0,mb:0,text:'Diagrammet er retta opp med '+LASTROWS+' rader'+(d.grid?' × '+d.grid.m+' masker, og lese av til ein digital versjon.':'.')};sync()}else{sync();runAna()}}};
     const cam=h('input',{type:'file',accept:'image/*',capture:'environment',hidden:true,onchange:e=>{take(e.target.files);e.target.value=''}});
     const gal=h('input',{type:'file',accept:'image/*',hidden:true,onchange:e=>{take(e.target.files);e.target.value=''}});
     const pimg=h('img',{alt:''}),ov=h('div',{class:'gridov'}),wrap=h('div',{class:'imgwrap'},pimg,ov);
-    const rm=btn('Fjern',()=>{d.image='';d.analysis=null;sync()},'danger');
+    const rm=btn('Fjern',()=>{d.image='';d.analysis=null;d.grid=null;sync()},'danger');
     const tools=h('div',{class:'btnrow tight',style:'margin-bottom:12px'},btn('Ta bilete',()=>cam.click(),'primary'),btn('Vel bilete',()=>gal.click()),rm);
     const totalIn=h('input',{inputMode:'numeric',placeholder:'T.d. 48',value:d.rows||'',oninput:()=>paint()});
     const mtIn=h('input',{type:'range',min:0,max:40,step:.5,value:d.mt,oninput:e=>{d.mt=+e.target.value;paint()}});
@@ -606,25 +1065,27 @@ function editChart(c,onSave,onDelete){
     function showAna(){
       ana.replaceChildren();if(!d.image){ana.style.display='none';return}
       ana.style.display='';const a=d.analysis;
-      ana.append(h('p',{},a?a.text+(a.found?' Rutenettet er lagt inn – juster om nødvendig.':''):'Ikkje analysert enno.'),h('div',{class:'btnrow tight'},btn('Analyser på nytt',()=>runAna())));
+      if(d.grid){const pc=gridPreview(d.grid,4);pc.className='gprev';ana.append(pc)}
+      ana.append(h('p',{},a?a.text+(a.found?' Stemmer ikkje talet på rader, skriv rett tal i feltet under.':''):'Ikkje analysert enno.'),h('div',{class:'btnrow tight'},btn('Analyser på nytt',()=>runAna())));
     }
     async function runAna(){
       ana.style.display='';ana.replaceChildren(h('p',{},'Analyserer …'));
-      const a=await analyzeChart(d.image);d.analysis=a||{found:false,text:'Klarte ikkje å analysere biletet.'};
+      const a=await analyzeChart(d.image,d.full);d.analysis=a||{found:false,text:'Klarte ikkje å analysere biletet.'};
       if(d.analysis.found)applyAna(d.analysis);showAna();
     }
-    function sync(){const has=!!d.image;wrap.style.display=marg.style.display=rm.style.display=has?'':'none';if(has)pimg.src=d.image;paint();showAna()}
+    function sync(){const has=!!d.image;wrap.style.display=rm.style.display=has?'':'none';marg.style.display=has&&!d.full?'':'none';if(has)pimg.src=d.image;paint();showAna()}
     const dirSel=sel([['','Som i innstillingar'],['up','Nedanfrå og opp'],['down','Ovanfrå og ned']],d.dir||'');
     box.append(grab(),shead(c?'Rediger diagram':'Nytt diagram',close),
       h('label',{class:'fld'},h('span',{},'Namn (del og storleik)'),name),sug,
-      h('p',{class:'hint'},'Ta bilete av berre dette diagrammet. Det blir skanna, og rutenettet blir lese av.'),
+      h('p',{class:'hint'},'Ta bilete rett ovanfrå i godt lys. Appen finn strekane og rettar dei opp sjølv.'),
       cam,gal,tools,wrap,ana,marg,
       h('label',{class:'fld'},h('span',{},'Tal på rader i diagrammet'),totalIn),
       h('label',{class:'fld'},h('span',{},'Les diagrammet'),dirSel),
       h('div',{class:'btnrow'},
+        d.grid?btn('Eksporter',()=>{const nm=name.value.trim()||'Diagram';sendFile(slug(nm)+'-diagram.json','application/json',JSON.stringify({kind:'strikkeboka',version:VERSION,id:uid()+uid(),settings:{},patterns:[{id:uid(),title:nm,category:'',image:'',instructions:'',values:{},pages:[],charts:[Object.assign({},d,{name:nm,rows:d.grid.n})],created:Date.now()}],projects:[]}),nm)}):null,
         onDelete?btn('Slett',async()=>{if(await ask('Slette diagrammet?')){close();onDelete()}},'danger'):null,
         btn('Lagre',()=>{
-          d.name=name.value.trim()||'Diagram';d.rows=parseInt(totalIn.value)||'';d.dir=dirSel.value;
+          d.name=name.value.trim()||'Diagram';d.rows=parseInt(totalIn.value)||'';if(d.grid&&d.rows!==d.grid.n)d.grid=null;d.dir=dirSel.value;
           if(!d.image&&!d.rows){toast('Legg til eit bilete eller tal på rader');return}
           close();onSave(d);
         },'primary')));
@@ -698,7 +1159,9 @@ function projectPicker(){
     const act=S.projects.filter(P=>!isDone(P));
     box.append(grab(),shead('Vel prosjekt',close),
       act.length?act.map(P=>h('button',{class:'item',type:'button',onclick:()=>{S.activeId=P.id;save();close();render()}},thumb(projImg(P),P.title),h('div',{class:'tx'},h('b',{},P.title),h('small',{},S.settings.unit+' '+P.row)),P.id===S.activeId?h('span',{class:'pill'},'Aktiv'):null)):h('p',{class:'hint'},'Ingen prosjekt på gang.'),
-      h('div',{class:'btnrow'},btn('Ny strikking',()=>{close();newProject()},'primary')));
+      h('div',{class:'btnrow'},btn('Ny strikking',()=>{close();newProject()},'primary')),
+      (()=>{const P=S.projects.find(x=>x.id===S.activeId),pat=P&&!isDone(P)&&patOf(P);if(!pat)return null;const ch=chartOf(P);
+        return h('div',{class:'btnrow tight'},ch?btn('Rediger diagram',()=>{close();editChart(ch,nc=>{Object.assign(ch,nc);save();render()})}):null,btn('Legg til diagram',()=>{close();editChart(null,nc=>{pat.charts.push(nc);save();setChart(P,nc.id)})}))})());
   });
 }
 async function finishProject(P){
@@ -708,7 +1171,7 @@ async function finishProject(P){
     save();tab='done';render();toast('Gratulerer – ferdig strikka!');
   }
 }
-let FULL=false;
+let FULL=false,EDIT=false;
 function vCounter(){
   const P=S.projects.find(x=>x.id===S.activeId);
   const v=h('div',{class:'view cview'});
@@ -720,14 +1183,9 @@ function vCounter(){
   }
   const pat=patOf(P),cs=chartsOf(pat),ch=chartOf(P);
   if(ch&&P.chartId!==ch.id)P.chartId=ch.id;
-  const lines=linesOf(pat),unit=S.settings.unit||'Runde',dir=(ch&&ch.dir)||S.settings.dir,RH=46;
+  const lines=linesOf(pat),unit=S.settings.unit||'Runde',dir=(ch&&ch.dir)||S.settings.dir,SZ=S.settings.sz||1,RH=Math.round(40*SZ),HS=7*RH,BT=3*RH;
   v.append(head(P.title,ibtn('yarn',projectPicker,'','Vel prosjekt'),true));
-  if(pat){
-    const chip=(l,on,fn)=>h('button',{class:'chip'+(on?' on':''),type:'button',onclick:fn},l);
-    v.append(h('div',{class:'chips'},cs.map(c=>chip(c.name,c.id===ch.id,()=>{if(c.id!==ch.id)setChart(P,c.id)})),
-      ch?chip('Juster',false,()=>editChart(ch,nc=>{Object.assign(ch,nc);save();render()})):null,
-      chip('+ Diagram',false,()=>editChart(null,nc=>{pat.charts.push(nc);save();setChart(P,nc.id)}))));
-  }
+  if(cs.length>1)v.append(h('div',{class:'chips'},cs.map(c=>h('button',{class:'chip'+(c.id===ch.id?' on':''),type:'button',onclick:()=>{if(c.id!==ch.id)setChart(P,c.id)}},c.name))));
   const scroll=h('div',{class:'cscroll'});
   const num=h('button',{class:'cnum',type:'button',onclick:jump,'aria-label':'Hopp til runde'});
   const sub=h('div',{class:'cunit'}),bar=h('i'),line=h('div',{class:'cline'});
@@ -738,41 +1196,63 @@ function vCounter(){
     const ex=d=>{P.extra=Math.max(0,(P.extra||0)+d);ev.textContent=P.extra;if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(8);save()};
     scroll.append(h('div',{class:'extra'},h('span',{},S.settings.extraLabel||'Teljar'),h('div',{class:'ex'},ibtn('minus',()=>ex(-1),'s'),ev,ibtn('plus',()=>ex(1),'s'),ibtn('undo',()=>{P.extra=0;ev.textContent=0;save()},'s','Nullstill'))));
   }
-  const pos=()=>{const t=totalOf(P),mt=+ch.mt||0,mb=+ch.mb||0,c=(100-mt-mb)/t,r=Math.min(Math.max(P.row,1),t),up=dir==='up';return{t,mt,mb,c,up,top:mt+(up?t-r:r-1)*c}};
+  const offAt=r=>{const a=ch.anc;if(!a)return 0;const ks=Object.keys(a).map(Number).sort((x,y)=>x-y);if(!ks.length)return 0;
+    if(r<=ks[0])return a[ks[0]];if(r>=ks[ks.length-1])return a[ks[ks.length-1]];
+    for(let i=1;i<ks.length;i++)if(r<=ks[i]){const f=(r-ks[i-1])/(ks[i]-ks[i-1]);return a[ks[i-1]]*(1-f)+a[ks[i]]*f}return 0};
+  const pos=()=>{const t=totalOf(P),mt=+ch.mt||0,mb=+ch.mb||0,c=(100-mt-mb)/t,r=Math.min(Math.max(P.row,1),t),up=dir==='up';return{t,mt,mb,c,up,top:mt+(up?t-r:r-1)*c-offAt(r)*c}};
   let place=()=>{},placeStrip=()=>{};
-  if(ch&&ch.image){
-    /* forstørra rad */
-    const simg=h('img',{src:ch.image,alt:'Rada du er på'}),sc=h('div',{class:'stripsc'},simg),strip=h('div',{class:'strip'},sc,h('div',{class:'sdim top'}),h('div',{class:'sdim bot'}),h('div',{class:'sband'}));
-    const slbl=h('div',{class:'lbl'},'Denne rada');let first=true;
-    scroll.append(slbl,strip);
+  if(ch&&ch.grid&&!ch.photo){
+    const G=ch.grid,cvs=h('canvas',{}),sc=h('div',{class:'winsc'},cvs),dA=h('div',{class:'wdim'}),band=h('div',{class:'wband',style:'top:'+BT+'px;height:'+RH+'px'});
+    const zs=z=>{S.settings.sz=Math.min(2.5,Math.max(.5,+(SZ+z).toFixed(2)));save();render()};
+    const eb=ibtn('check',()=>{EDIT=!EDIT;eb.classList.toggle('on',EDIT);hint.textContent=htxt()},'s'+(EDIT?' on':''),'Rett ruter');
+    const win=h('div',{class:'win',style:'height:'+HS+'px'},sc,dA,band,h('div',{class:'wz'},ch.image?h('button',{class:'ib s',type:'button',style:'width:auto;padding:0 10px;font-size:12px',onclick:()=>{ch.photo=true;save();render()}},'Foto'):null,eb,ibtn('minus',()=>zs(-.25),'s','Mindre'),ibtn('plus',()=>zs(.25),'s','Større')));
+    const htxt=()=>EDIT?'Rettemodus: trykk på ei rute for å byte mellom fylt og tom':'Trykk på ei rad for å gjere ho aktiv · dra sidelengs for å sjå heile rada';
+    const hint=h('p',{class:'whint'},htxt());
+    scroll.append(win,hint);
+    const dpr=Math.min(window.devicePixelRatio||1,8000/(G.m*RH));let first=true;
+    const idx=()=>{const t=G.n,r=Math.min(Math.max(P.row,1),t);return dir==='up'?t-r:r-1};
     placeStrip=()=>{
-      const t=totalOf(P);strip.style.display=slbl.style.display=t?'':'none';
+      cvs.width=Math.round(G.m*RH*dpr);cvs.height=Math.round(HS*dpr);cvs.style.width=G.m*RH+'px';cvs.style.height=HS+'px';
+      const x=cvs.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#f6f1f5';x.fillRect(0,0,G.m*RH,HS);const i0=idx();
+      for(let k=-3;k<=3;k++){const r=i0+k;if(r<0||r>=G.n)continue;const y=(k+3)*RH,row=G.rows[r];
+        for(let q=0;q<G.m;q++){const v=row[q];if(v===' ')continue;x.fillStyle='#fff';x.fillRect(q*RH,y,RH,RH);
+          if(v==='1'){x.fillStyle='#3b2f3c';const p=RH*.14;x.fillRect(q*RH+p,y+p,RH-2*p,RH-2*p)}
+          x.strokeStyle='#cfc6d1';x.lineWidth=1;x.strokeRect(q*RH+.5,y+.5,RH-1,RH-1)}}
+      x.strokeStyle='#8f8494';x.lineWidth=2;for(let q=G.m;q>=0;q-=10){x.beginPath();x.moveTo(q*RH,0);x.lineTo(q*RH,HS);x.stroke()}
+      if(dir==='up'){dA.style.top=(BT+RH)+'px';dA.style.height=(HS-BT-RH)+'px'}else{dA.style.top='0';dA.style.height=BT+'px'}
+      if(first){first=false;requestAnimationFrame(()=>{sc.scrollLeft=sc.scrollWidth})}
+    };
+    sc.addEventListener('click',e=>{const r0=cvs.getBoundingClientRect(),k=Math.round((e.clientY-r0.top-BT-RH/2)/RH),q=Math.floor((e.clientX-r0.left)/RH);
+      if(EDIT){const r=idx()+k;if(r<0||r>=G.n||q<0||q>=G.m)return;const s=G.rows[r],v=s[q]==='1'?'0':'1';G.rows[r]=s.slice(0,q)+v+s.slice(q+1);save();placeStrip();return}
+      if(!k)return;P.row=Math.min(G.n,Math.max(1,P.row+(dir==='up'?-k:k)));P.updated=Date.now();if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(10);save();upd(true)});
+  }else if(ch&&ch.image){
+    const simg=h('img',{src:ch.image,alt:'Diagram',draggable:false}),sc=h('div',{class:'winsc'},simg),dA=h('div',{class:'wdim'}),band=h('div',{class:'wband',style:'top:'+BT+'px;height:'+RH+'px'});
+    const zs=z=>{S.settings.sz=Math.min(2.5,Math.max(.5,+(SZ+z).toFixed(2)));save();render()};
+    const win=h('div',{class:'win',style:'height:'+HS+'px'},sc,dA,band,h('div',{class:'wz'},ch.grid?h('button',{class:'ib s',type:'button',style:'width:auto;padding:0 10px;font-size:12px',onclick:()=>{ch.photo=false;save();render()}},'Digital'):null,ibtn('minus',()=>zs(-.25),'s','Mindre'),ibtn('plus',()=>zs(.25),'s','Større')));
+    const hint=h('p',{class:'whint'},'Trykk på ei rad for å gjere ho aktiv · dra opp/ned for å rette inn mot streken');
+    scroll.append(win,hint);
+    let first=true,sK=1,baseY=0;
+    placeStrip=()=>{
+      const t=totalOf(P);win.style.display=hint.style.display=t?'':'none';
       if(!t||!simg.naturalWidth)return;
-      const p=pos(),nat=simg.naturalHeight*p.c/100;let s=RH/nat;if(simg.naturalWidth*s>8000)s=8000/simg.naturalWidth;
-      simg.style.width=simg.naturalWidth*s+'px';simg.style.height=simg.naturalHeight*s+'px';
-      const rh=nat*s;simg.style.transform='translateY('+(RH+(RH-rh)/2-p.top/100*simg.naturalHeight*s)+'px)';
+      const p=pos(),nat=simg.naturalHeight*p.c/100;sK=RH/nat;if(simg.naturalWidth*sK>12000)sK=12000/simg.naturalWidth;
+      simg.style.width=simg.naturalWidth*sK+'px';simg.style.height=simg.naturalHeight*sK+'px';
+      const rh=nat*sK;baseY=BT+(RH-rh)/2-p.top/100*simg.naturalHeight*sK;simg.style.transition='transform .18s';simg.style.transform='translateY('+baseY+'px)';
+      if(p.up){dA.style.top=(BT+RH)+'px';dA.style.height=(HS-BT-RH)+'px'}else{dA.style.top='0';dA.style.height=BT+'px'}
       if(first){first=false;requestAnimationFrame(()=>{sc.scrollLeft=sc.scrollWidth})}
     };
     simg.addEventListener('load',placeStrip);
-    /* heile diagrammet */
-    const inner=h('div',{class:'chartin'}),img=h('img',{src:ch.image,alt:'Diagram'}),band=h('div',{class:'band'}),done=h('div',{class:'doneov'});
-    inner.append(img,done,band);
-    const box=h('div',{class:'chartbox'},inner);
-    const setZ=z=>{ZOOM=Math.min(3,Math.max(1,z));inner.style.width=ZOOM*100+'%';place(true)};
-    const det=h('details',{class:'full',open:FULL,ontoggle:()=>{FULL=det.open;place(true)}},h('summary',{},'Heile diagrammet'),h('div',{class:'zoom'},'Zoom',ibtn('minus',()=>setZ(ZOOM-.5),'s','Zoom ut'),ibtn('plus',()=>setZ(ZOOM+.5),'s','Zoom inn')),box);
-    scroll.append(det);
-    inner.style.width=ZOOM*100+'%';
-    place=sc2=>{
-      const t=totalOf(P);
-      if(!t){band.style.display=done.style.display='none';return}
-      band.style.display=done.style.display='';
-      const p=pos();
-      band.style.top=p.top+'%';band.style.height=p.c+'%';
-      if(p.up){done.style.top=(p.top+p.c)+'%';done.style.height=Math.max(0,100-p.mb-p.top-p.c)+'%'}
-      else{done.style.top=p.mt+'%';done.style.height=Math.max(0,p.top-p.mt)+'%'}
-      if(sc2&&det.open)requestAnimationFrame(()=>box.scrollTo({top:Math.max(0,band.offsetTop+band.offsetHeight/2-box.clientHeight/2),behavior:'smooth'}));
-    };
-    img.addEventListener('load',()=>place(true));
+    let st=null;
+    sc.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,drag:false,id:e.pointerId}});
+    sc.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+      if(!st.drag&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){st.drag=true;try{sc.setPointerCapture(st.id)}catch(_){}}
+      if(st.drag){simg.style.transition='none';simg.style.transform='translateY('+(baseY+dy)+'px)'}});
+    const end=e=>{if(!st)return;const s0=st,dy=e.clientY-s0.y,dx=e.clientX-s0.x;st=null;
+      const t=totalOf(P);if(!t)return;
+      if(s0.drag){const r=Math.min(Math.max(P.row,1),t);ch.anc=ch.anc||{};ch.anc[r]=Math.max(-8,Math.min(8,offAt(r)+dy/RH));save();placeStrip();return}
+      if(e.type==='pointerup'&&Math.abs(dx)<6&&Math.abs(dy)<6){const r0=win.getBoundingClientRect(),k=Math.round((e.clientY-r0.top-BT-RH/2)/RH);if(!k)return;
+        P.row=Math.min(t,Math.max(1,P.row+(pos().up?-k:k)));P.updated=Date.now();if(navigator.vibrate&&S.settings.haptics)navigator.vibrate(10);save();upd(true)}};
+    sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',()=>{if(st&&st.drag)placeStrip();st=null});
   }
   const pi=ic('plus',36),pt=h('span',{},'Ferdig'),plus=h('button',{class:'plus',type:'button',onclick:()=>step(1),'aria-label':'Neste runde'},pi,pt);
   const minus=h('button',{class:'minus',type:'button',onclick:()=>step(-1),'aria-label':'Førre runde'},ic('minus',32));
@@ -1064,6 +1544,8 @@ function vSettings(){
   return v;
 }
 
+window.addEventListener('error',e=>{try{toast('Feil: '+(e.message||'ukjend')+' (v'+VERSION+')')}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{toast('Feil: '+((e.reason&&e.reason.message)||e.reason||'ukjend')+' (v'+VERSION+')')}catch(_){}});
 /* ---------- oppstart ---------- */
 (async()=>{
   await Store.init();
